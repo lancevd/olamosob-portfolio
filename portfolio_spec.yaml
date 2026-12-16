@@ -1,0 +1,641 @@
+# =====================================================================
+# PORTFOLIO BUILD SPEC (v1)
+# Hand this file to a coding agent.
+# Anything marked TODO is personal content the owner has not supplied
+# yet. Use clearly labelled placeholders for it. Never invent real
+# claims, metrics, testimonials, or employers.
+# =====================================================================
+
+spec_version: 1
+
+# ---------------------------------------------------------------------
+# 1. PROJECT
+# ---------------------------------------------------------------------
+project:
+  name: portfolio
+  summary: >
+    Personal portfolio for a fullstack developer with a frontend/UX edge,
+    built to land a full-time role. The site is itself the strongest case
+    study: a polished product-style UI that is fast and accessible, with
+    a real admin dashboard, database, and API behind it.
+  goal: land_full_time_role
+  audience:
+    - hiring managers
+    - engineering leads
+    - recruiters and technical screeners
+  first_impression_rule: >
+    Within 10 seconds a visitor must see who the owner is and what they
+    build, one link to a live project, and how to get in touch.
+  owner:
+    name: TODO
+    title: TODO              # e.g. "Fullstack Developer"
+    location: TODO
+    public_email: TODO       # shown on the site
+    domain: TODO
+    socials:
+      github: TODO
+      linkedin: TODO
+
+# ---------------------------------------------------------------------
+# 2. STACK
+# ---------------------------------------------------------------------
+stack:
+  language: TypeScript (strict mode, no implicit any)
+  framework: Next.js App Router, latest stable at install time
+  package_manager: pnpm
+  ui:
+    styling: Tailwind CSS
+    primitives: Radix UI (shadcn/ui pattern)
+    icons: lucide-react
+    fonts: Geist Sans and Geist Mono via next/font (self-hosted)
+    theme: next-themes (system default, no flash on first paint)
+    motion: motion (Framer Motion successor) using LazyMotion + domAnimation
+    command_palette: cmdk
+  forms: react-hook-form + zod (one shared schema for client and server)
+  rich_text: Tiptap (dashboard only, dynamically imported)
+  database: MongoDB Atlas + Mongoose
+  auth: Auth.js (next-auth v5), Credentials provider, JWT sessions
+  password_hashing: bcryptjs
+  media_storage: Cloudflare R2 via @aws-sdk/client-s3 and presigned URLs
+  email: Resend, behind an EmailProvider interface so it can be swapped
+  analytics: Google Analytics 4 via @next/third-parties
+  testing: Vitest, Testing Library, mongodb-memory-server
+  hosting: Vercel
+  ci: GitHub Actions
+  rules:
+    - Pin exact versions at install time.
+    - Before using any library API, check the docs for the installed
+      version instead of relying on memory. Next.js caching and
+      view-transition APIs in particular change between versions.
+
+# ---------------------------------------------------------------------
+# 3. DESIGN
+# ---------------------------------------------------------------------
+design:
+  direction: >
+    Polished product-style. The site should feel like a well-made app:
+    crisp surfaces, hairline borders, considered spacing, small refined
+    details. Restraint over decoration.
+  never_do:
+    - heavy 3D hero scenes
+    - autoplaying audio or video
+    - skill bars or logo walls
+    - generic template look (default gradients, stock hero blobs)
+  layout:
+    max_width: 1120px
+    grid: 12 columns on desktop, 4 on mobile
+    spacing_unit: 4px
+    radius: { sm: 8px, md: 12px, lg: 16px }
+  color:
+    approach: >
+      Semantic CSS variables (bg, surface, border, text, muted, accent).
+      One accent color. Every text/background pair must pass WCAG AA
+      (4.5:1 body, 3:1 large text) in both themes.
+    accent: TODO             # owner picks one; agent verifies contrast
+    light:
+      bg: "#FAFAFA"
+      surface: "#FFFFFF"
+      border: "#E4E4E7"
+      text: "#18181B"
+      muted: "#71717A"
+    dark:
+      bg: "#09090B"
+      surface: "#111113"
+      border: "#27272A"
+      text: "#FAFAFA"
+      muted: "#A1A1AA"
+  themes:
+    modes: [system, light, dark]
+    default: system
+    toggle: header control with three states, choice persisted
+  typography:
+    sans: Geist Sans
+    mono: Geist Mono
+    scale: fluid sizes via clamp(), tight tracking on large headings
+    numbers: tabular figures for metrics and dates
+  surfaces: >
+    Cards use a 1px border plus a subtle inner highlight. Elevation comes
+    from border and background steps, not heavy shadows. In dark mode use
+    lighter surface steps instead of shadows.
+  images: >
+    next/image everywhere, AVIF/WebP, explicit sizes, blur placeholders,
+    reserved aspect ratios so nothing shifts layout.
+
+# ---------------------------------------------------------------------
+# 4. MOTION AND INTERACTION
+# ---------------------------------------------------------------------
+motion:
+  level: rich
+  principles:
+    - Animate transform and opacity only.
+    - Micro-interactions 120-240ms, transitions 300-450ms.
+    - Default easing cubic-bezier(0.22, 1, 0.36, 1); springs for layout motion.
+    - Motion must explain something (continuity, feedback, hierarchy), never decorate.
+    - prefers-reduced-motion disables shared-element, scroll, and spotlight effects.
+    - No motion may reduce Lighthouse performance below the quality bar.
+  shared_element_transitions:
+    where: project card on /work and Home to the matching /work/[slug] header
+    shared_elements: [cover image, title]
+    implementation: >
+      Prefer the browser View Transitions API (via Next.js built-in support
+      if stable in the installed version, otherwise next-view-transitions)
+      with unique view-transition-name values per project slug.
+      Progressive enhancement: unsupported browsers navigate normally.
+  micro_interactions:
+    - buttons: press scale 0.98, visible focus ring
+    - cards: hover lift, border highlight, and a subtle cursor-follow spotlight (fine pointers only)
+    - nav links: animated active indicator that slides between items
+    - theme toggle: icon morph
+    - availability pill: soft pulsing dot
+    - contact form: inline validation, animated success check, disabled-while-submitting state
+    - lists and images: skeletons and fade-in on load, no layout shift
+    - page content: staggered reveal on first load, once per view
+  command_palette:
+    trigger: Cmd/Ctrl+K, plus a visible button in the header
+    groups:
+      navigate: [Home, Work, About, Contact]
+      projects: searchable list of published projects (slug, title, tagline passed from the server layout)
+      actions: [toggle theme, copy email, download resume, open GitHub, open LinkedIn, cookie preferences]
+    accessibility: focus trap, aria roles, Esc closes, focus returns to trigger
+
+# ---------------------------------------------------------------------
+# 5. PAGES
+# ---------------------------------------------------------------------
+pages:
+  global:
+    header: name/logo, nav (Work, About, Contact), command palette button, theme toggle
+    footer: socials, email, resume link, copyright
+    extras: [skip-to-content link, custom 404, error boundaries, loading skeletons]
+  public:
+    - route: /
+      name: Home
+      sections:
+        - id: hero
+          content: headline, subhead, availability pill, CTAs (View work, Contact, Resume)
+        - id: featured_projects
+          content: up to 4 published projects where featured is true, ordered by "order"
+        - id: stack_line
+          content: one short line of the stack actually used (no logo wall, no bars)
+        - id: about_short
+          content: photo, 2-3 sentences, link to /about
+        - id: testimonials
+          content: 2-3 quotes from config
+        - id: closing_cta
+          content: short prompt linking to /contact
+    - route: /work
+      name: Work
+      content: grid of all published projects with cover, title, tagline, stack chips
+      features: [optional client-side filter by stack tag, empty state]
+    - route: /work/[slug]
+      name: Case study
+      layout:
+        header: title, tagline, meta row (role, year, ownership, stack, links), cover
+        metrics_strip: key numbers from the project's metrics array
+        body_order: [problem, audience, architecture, decisions, challenges, results]
+        extras: [gallery, sticky table of contents on desktop, next-project link]
+      rendering: static with on-demand revalidation (see caching)
+    - route: /about
+      name: About
+      content: longer bio, what the owner is looking for, stack, resume download, socials
+    - route: /contact
+      name: Contact
+      content: form (name, email, message, hidden honeypot) beside direct email and socials
+      states: [idle, validating, submitting, success, error]
+    - route: /sitemap.xml
+    - route: /robots.txt
+      note: disallow /dashboard and /api/admin
+  dashboard:
+    note: all routes noindex, protected, never in sitemap
+    routes:
+      - route: /dashboard/login
+      - route: /dashboard
+        content: counts (projects, unread messages) and recent messages
+      - route: /dashboard/projects
+      - route: /dashboard/projects/new
+      - route: /dashboard/projects/[id]
+      - route: /dashboard/projects/[id]/preview
+        note: renders the unsaved or draft project with the public case-study component
+      - route: /dashboard/messages
+      - route: /dashboard/messages/[id]
+
+# ---------------------------------------------------------------------
+# 6. SITE CONTENT (typed config, not in the database)
+# ---------------------------------------------------------------------
+content:
+  location: src/content/site.ts, validated with zod
+  note: >
+    Editing this file requires a redeploy. Open question for the owner:
+    move availability into the dashboard if it changes often.
+  hero:
+    headline: TODO           # one line: what you build and for whom
+    subhead: TODO
+  availability:
+    status: available        # available | open | unavailable
+    label: "Open to full-time roles"
+    detail: TODO
+  stack_line: [TODO]
+  about_short: TODO
+  testimonials:
+    - quote: TODO
+      name: TODO
+      role: TODO
+      company: TODO
+  resume:
+    file: public/resume.pdf  # owner supplies the PDF; committed to the repo
+    download_name: TODO
+
+# ---------------------------------------------------------------------
+# 7. DATA MODELS (Mongoose)
+# ---------------------------------------------------------------------
+models:
+  Project:
+    fields:
+      slug: string, unique, kebab-case, generated from title, editable
+      title: string
+      tagline: string, max 140 chars
+      status: draft | published
+      featured: boolean
+      order: number
+      year: number
+      role: string
+      ownership: string               # e.g. "Solo" or "Team of 4"
+      stack: string[]
+      links: { live: url, repo: url, video: url }   # all optional
+      cover: Media
+      gallery: Media[]
+      architecture_diagram: Media     # optional
+      sections:
+        problem: RichText
+        audience: RichText
+        architecture: RichText
+        decisions: RichText           # include alternatives rejected and why
+        challenges: RichText          # what broke and how it was fixed
+        results: RichText
+      metrics: "{ label: string, value: string, note?: string }[]"
+      seo: { "title?": string, "description?": string }
+      publishedAt: date
+      timestamps: createdAt, updatedAt
+    indexes: ["slug unique", "status + order"]
+  ContactMessage:
+    fields:
+      name: string
+      email: string
+      message: string
+      status: new | read | archived
+      ipHash: string                  # sha256 with server salt, never the raw IP
+      userAgent: string
+      emailNotified: boolean
+      emailError: string              # optional
+      createdAt: date
+    indexes: ["status + createdAt desc"]
+  RateLimit:
+    fields: { key: string, count: number, expiresAt: date }
+    indexes: ["key unique", "expiresAt TTL"]
+  types:
+    Media: "{ key, url, alt (required), width, height, blurDataURL }"
+    RichText: Tiptap/ProseMirror JSON document
+  admin_user: >
+    No users collection. A single admin is defined by ADMIN_EMAIL and
+    ADMIN_PASSWORD_HASH environment variables.
+  db_connection: >
+    Cache the Mongoose connection on globalThis for serverless reuse.
+    Keep pool size small. Set the Vercel function region to match the
+    Atlas cluster region (TODO).
+
+# ---------------------------------------------------------------------
+# 8. API ROUTES (Next.js route handlers)
+# ---------------------------------------------------------------------
+api:
+  rule: >
+    Public pages never call their own API routes. Server components read
+    through the data-access layer in src/lib. Routes exist for the contact
+    form and the dashboard.
+  validation: every input parsed with zod, return typed errors with correct status codes
+  public:
+    - POST /api/contact
+  auth:
+    - "/api/auth/[...nextauth]"
+  admin:
+    note: every handler checks the session itself, in addition to proxy/middleware
+    routes:
+      - GET, POST /api/admin/projects
+      - GET, PATCH, DELETE "/api/admin/projects/[id]"
+      - PATCH /api/admin/projects/reorder
+      - GET /api/admin/messages
+      - PATCH, DELETE "/api/admin/messages/[id]"
+      - POST /api/admin/messages/[id]/resend   # retry a failed notification email
+      - POST /api/admin/uploads/presign
+  misc:
+    - GET /api/health
+
+# ---------------------------------------------------------------------
+# 9. CONTACT FLOW
+# ---------------------------------------------------------------------
+contact:
+  steps:
+    - Visitor submits the form.
+    - Server validates with zod, checks the honeypot and minimum time-to-submit, then applies the rate limit.
+    - Save the message to MongoDB FIRST.
+    - Send a notification email to CONTACT_TO_EMAIL with Reply-To set to the visitor's address.
+    - Return success to the visitor.
+  failure_behaviour: >
+    If the email send fails, the message stays saved with emailNotified
+    false and the error recorded. The visitor still sees success. The
+    dashboard shows a "notification failed" badge with a resend action.
+  replies: >
+    Notify only. The owner replies from their own mail app. The dashboard
+    never sends mail to visitors. The message detail page offers a
+    "Reply by email" mailto: link with subject and recipient prefilled.
+  email:
+    provider: Resend
+    interface: EmailProvider { send({ to, replyTo, subject, html, text }) }
+    from: notifications@<owner domain>    # requires SPF, DKIM, DMARC DNS records
+    to: CONTACT_TO_EMAIL                  # personal address now, business mailbox later
+    rules: escape all visitor content in the HTML body, always include a plain-text part
+  spam_protection:
+    - hidden honeypot field
+    - minimum 3 seconds between render and submit
+    - rate limit by hashed IP, 5 per hour, backed by the RateLimit collection
+    - optional Cloudflare Turnstile behind a feature flag (off by default)
+
+# ---------------------------------------------------------------------
+# 10. DASHBOARD
+# ---------------------------------------------------------------------
+dashboard:
+  auth:
+    method: Credentials login, single admin, Auth.js with JWT sessions
+    password: bcryptjs hash compared in the authorize function, generic error message
+    protection: proxy/middleware redirect AND a session check inside every handler and server action
+    login_rate_limit: 5 attempts per 15 minutes per IP + email
+  projects:
+    list: search, status badge, featured toggle, drag-to-reorder
+    editor:
+      structure: structured form with one field group per Project field
+      long_text: Tiptap editor for each RichText section
+      tiptap_allowed: [h2, h3, paragraph, bold, italic, inline code, code block, bullet list, ordered list, blockquote, link, image, horizontal rule]
+      media: drag-and-drop upload to R2, alt text required, cover and gallery reorderable
+      autosave: draft autosave with an unsaved-changes guard
+      preview: live preview route using the public case-study component
+      actions: [save draft, publish, unpublish, delete with confirmation]
+  messages:
+    list: filters (new, read, archived), unread count, search
+    detail: full message, sender, time, notification status, status controls, "Reply by email" mailto link
+  ui: >
+    Same design system as the public site, desktop-first but usable on
+    mobile, keyboard accessible, toasts for every mutation result.
+
+# ---------------------------------------------------------------------
+# 11. MEDIA STORAGE (Cloudflare R2)
+# ---------------------------------------------------------------------
+media:
+  flow:
+    - Dashboard calls POST /api/admin/uploads/presign with filename, contentType, size.
+    - Server validates and returns { uploadUrl, key, publicUrl }.
+    - Browser PUTs the file directly to R2.
+    - Browser generates width, height, and a tiny blur placeholder, then sends them with the key on save.
+  validation: [image/png, image/jpeg, image/webp, image/avif only, max 5 MB, session required, 60 presigns per hour]
+  keys: projects/{yyyy}/{uuid}.{ext}
+  serving: public bucket on a custom domain, allowed in next.config remotePatterns
+  cleanup: best-effort delete from R2 when media is removed or a project is deleted
+  bucket_cors: allow PUT from the site origin and localhost
+  note: SVG uploads are not allowed. Export diagrams as PNG or WebP.
+
+# ---------------------------------------------------------------------
+# 12. CACHING AND REVALIDATION
+# ---------------------------------------------------------------------
+caching:
+  goal: public pages are statically rendered and fast, while the dashboard stays the source of truth
+  rules:
+    - Use the current stable Next.js tag-based caching APIs for the installed version.
+    - Tag data reads "projects" and "project:{slug}".
+    - generateStaticParams for /work/[slug] with on-demand revalidation.
+    - Dashboard pages and /api/admin are never cached.
+  on_project_mutation:
+    revalidate_tags: [projects, "project:{slug}"]
+    revalidate_paths: [/, /work, "/work/{slug}", /sitemap.xml]
+    note: on slug change, also revalidate the old slug
+
+# ---------------------------------------------------------------------
+# 13. ANALYTICS AND CONSENT
+# ---------------------------------------------------------------------
+analytics:
+  provider: Google Analytics 4 via @next/third-parties
+  consent: >
+    Opt-in. GA does not load until the visitor accepts a small consent
+    banner. The choice is stored in localStorage and can be changed from
+    the footer and the command palette ("Cookie preferences").
+  env: NEXT_PUBLIC_GA_ID
+  rule: GA must not load in development or in the dashboard
+
+# ---------------------------------------------------------------------
+# 14. SEO AND METADATA
+# ---------------------------------------------------------------------
+seo:
+  baseline: [per-page title and description, canonical URLs, sitemap.xml, robots.txt, one static OG image, semantic HTML landmarks]
+  resume: downloadable PDF linked from Home, About, footer, and the command palette
+  disabled_for_now:
+    json_ld: false
+    llms_txt: false
+    dynamic_og_images: false
+  note: keep the disabled items behind simple flags so they can be added later
+
+# ---------------------------------------------------------------------
+# 15. SECURITY
+# ---------------------------------------------------------------------
+security:
+  - Validate every input with zod on the server.
+  - Render rich text from JSON through a whitelist renderer into React elements. Never use dangerouslySetInnerHTML for user content.
+  - Syntax-highlight code blocks on the server (e.g. shiki), no client JS.
+  - Allow only http, https, and mailto link protocols. External links get rel="noopener noreferrer".
+  - Admin mutations check the session, require JSON content type, and verify the Origin header.
+  - Security headers set in next.config (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame-ancestors none).
+  - Secrets only in environment variables. Validate env at startup with zod and fail fast.
+  - Commit .env.example, never .env.
+  - Do not log message bodies, passwords, or raw IPs.
+
+# ---------------------------------------------------------------------
+# 16. ENVIRONMENT VARIABLES
+# ---------------------------------------------------------------------
+env:
+  - MONGODB_URI
+  - AUTH_SECRET
+  - ADMIN_EMAIL
+  - ADMIN_PASSWORD_HASH
+  - RESEND_API_KEY
+  - EMAIL_FROM
+  - CONTACT_TO_EMAIL
+  - R2_ACCOUNT_ID
+  - R2_ACCESS_KEY_ID
+  - R2_SECRET_ACCESS_KEY
+  - R2_BUCKET
+  - R2_PUBLIC_URL
+  - IP_HASH_SALT
+  - NEXT_PUBLIC_SITE_URL
+  - NEXT_PUBLIC_GA_ID
+  - TURNSTILE_SECRET_KEY        # optional
+
+# ---------------------------------------------------------------------
+# 17. TESTING AND CI
+# ---------------------------------------------------------------------
+testing:
+  runner: Vitest
+  must_cover:
+    - zod schemas (contact, project, upload request)
+    - "POST /api/contact cases: valid, invalid, honeypot hit, rate limited, email failure still saves the message"
+    - rate limiter logic
+    - slug generation and uniqueness handling
+    - project data-access functions against mongodb-memory-server
+    - "Credentials authorize cases: correct password, wrong password, unknown email"
+    - "presign handler cases: allowed type, rejected type, oversize, no session"
+    - "rich text renderer cases: allowed nodes render, disallowed nodes and protocols are dropped"
+    - component tests with Testing Library for ContactForm and CommandPalette
+ci:
+  provider: GitHub Actions
+  runs_on: pull requests and pushes to main
+  steps: [install, typecheck, lint, vitest, next build]
+  notes:
+    - Typecheck and lint are included as a free baseline.
+    - Production deploys come from main only, with branch protection requiring green CI.
+    - Lighthouse and accessibility audits are manual verification, not CI gates (see quality_bar).
+
+# ---------------------------------------------------------------------
+# 18. QUALITY BAR (verify manually before calling it done)
+# ---------------------------------------------------------------------
+quality_bar:
+  performance:
+    lighthouse_mobile_performance: ">= 95 on Home, Work, and a case study"
+    lcp: "< 2.0s"
+    cls: "< 0.05"
+    inp: "< 200ms"
+    bundle_rules:
+      - Tiptap, dashboard code, and R2 SDK never ship in public bundles.
+      - Use server components by default, client components only for interactivity.
+      - Fonts self-hosted with next/font, no layout shift.
+  accessibility:
+    target: WCAG 2.2 AA
+    checks:
+      - full keyboard navigation including the command palette and dashboard
+      - visible focus-visible rings
+      - form labels, errors linked with aria-describedby, status announced via a live region
+      - contrast verified in both themes
+      - reduced-motion respected everywhere
+      - alt text required for all uploaded images
+      - Lighthouse accessibility score of 100 on public pages
+
+# ---------------------------------------------------------------------
+# 19. REPO STRUCTURE
+# ---------------------------------------------------------------------
+repo_structure: |
+  src/
+    app/
+      (site)/            home, work, work/[slug], about, contact
+      (dashboard)/dashboard/   login, projects, messages
+      api/               contact, admin/*, auth, health
+    components/          ui, site, dashboard, motion
+    lib/                 db, auth, email, storage, rate-limit, env, revalidate, richtext
+    models/              Project, ContactMessage, RateLimit
+    schemas/             zod schemas shared by client and server
+    content/site.ts      typed site content
+  scripts/seed.ts        seeds placeholder projects
+  tests/
+  public/resume.pdf
+  .github/workflows/ci.yml
+  .env.example
+  README.md
+
+# ---------------------------------------------------------------------
+# 20. SEED DATA (placeholders until the owner supplies real projects)
+# ---------------------------------------------------------------------
+seed_projects:
+  count: 4
+  template:
+    title: TODO
+    tagline: TODO
+    role: TODO
+    ownership: TODO
+    stack: [TODO]
+    links: { live: TODO, repo: TODO }
+    metrics:
+      - { label: TODO, value: TODO }
+    sections: 'placeholder paragraphs labelled "TODO: write this section"'
+  note: seed script must be idempotent and clearly mark all content as placeholder
+
+# ---------------------------------------------------------------------
+# 21. BUILD ORDER
+# ---------------------------------------------------------------------
+build_order:
+  - phase: 1
+    name: Scaffold and tooling
+    do: Next.js + TypeScript strict, ESLint, Prettier, Vitest, zod env validation, GitHub Actions CI, .env.example
+    exit: CI green on an empty app
+  - phase: 2
+    name: Design system and shell
+    do: tokens, theme provider, fonts, header, footer, motion primitives, command palette shell
+    exit: light and dark themes work with no flash, nav is keyboard accessible
+  - phase: 3
+    name: Data layer
+    do: Mongoose models, cached connection, zod schemas, data-access functions, seed script
+    exit: data-access tests pass against mongodb-memory-server
+  - phase: 4
+    name: Public pages on seed data
+    do: Home, Work, case study, About, Contact UI, 404, loading and error states
+    exit: all pages render from the database and are responsive
+  - phase: 5
+    name: Contact backend
+    do: POST /api/contact, rate limiter, honeypot, EmailProvider with Resend, failure handling
+    exit: contact tests pass and a real email arrives with the correct Reply-To
+  - phase: 6
+    name: Auth and dashboard shell
+    do: Auth.js Credentials, route protection, login page, dashboard layout
+    exit: unauthenticated requests are rejected at both the proxy and handler level
+  - phase: 7
+    name: Project management
+    do: project CRUD, Tiptap fields, R2 presigned uploads, reorder, preview, tag revalidation
+    exit: publishing a project updates the public site without a redeploy
+  - phase: 8
+    name: Messages inbox
+    do: list, filters, detail view, status controls, resend notification, mailto reply link
+    exit: a submitted contact message appears in the inbox
+  - phase: 9
+    name: Motion and command palette
+    do: shared-element transitions, micro-interactions, full palette with project search
+    exit: everything degrades cleanly with reduced motion and in unsupported browsers
+  - phase: 10
+    name: Polish and launch
+    do: SEO baseline, GA with consent banner, resume PDF, security headers, accessibility and performance pass
+    exit: quality_bar met, deployed to Vercel with environment variables set
+  - phase: 11
+    name: Docs
+    do: README with setup steps, env table, architecture diagram (Mermaid), DNS notes for email, decisions log
+    exit: a stranger can clone, configure, and run the project from the README alone
+
+# ---------------------------------------------------------------------
+# 22. AGENT RULES
+# ---------------------------------------------------------------------
+agent_rules:
+  - Follow build_order. Finish and verify a phase before starting the next, and commit once per phase with a clear message.
+  - Prefer server components. Add "use client" only where interactivity requires it.
+  - No any types, no unused dependencies, no dead code.
+  - Keep components small and named for what they do.
+  - Use placeholders for every TODO. Never fabricate content or claims.
+  - If a decision is blocked or ambiguous, stop and ask rather than guess.
+  - Verify library APIs against the installed version's documentation.
+  - Write the tests listed in testing.must_cover alongside the code they cover.
+
+definition_of_done:
+  - All phases complete and CI green.
+  - Every route in pages works on desktop and mobile in light and dark themes.
+  - Publishing from the dashboard updates the public site without a redeploy.
+  - A contact submission is saved, appears in the inbox, and sends a notification email.
+  - quality_bar targets met and recorded in the README.
+  - README lets a new developer run the project in under 15 minutes.
+
+# ---------------------------------------------------------------------
+# 23. OUT OF SCOPE FOR NOW
+# ---------------------------------------------------------------------
+out_of_scope:
+  - Writing or blog section
+  - Inbound email threading in the dashboard
+  - JSON-LD, llms.txt, dynamic OG images
+  - Multiple admin users
+  - Internationalization

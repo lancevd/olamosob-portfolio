@@ -1,0 +1,36 @@
+phase: phase_0
+name: Project initialization
+goal: Establish the repository, workflow state and developer decisions before application coding.
+prerequisite: None; inspect repository before initialization.
+read_first:
+- portfolio_workflow.yml (protocol)
+- portfolio_spec.yaml
+- progress.md (if present)
+- docs/decisions.md (if present)
+- Applicable repository instructions and existing code
+spec_sections:
+- project
+- stack
+- design
+- agent_rules
+- repo_structure
+- env
+frontend:
+- Inspect repository and git status; identify existing frontend, theme, assets and conventions. Do not scaffold
+  over existing work.
+- Record owner content gaps and provisional theme choices; no application UI required.
+backend:
+- Check Node/pnpm availability and repository setup; record intended runtime and service dependencies.
+- Create progress.md and docs/decisions.md; inventory existing configuration and missing credentials without
+  reading or logging secret values.
+verification:
+  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+    outcomes. For phase 0 record not applicable where appropriate.
+  manual_milestones:
+  - Repository inventory and implementation plan recorded; no application code overwritten.
+  - Owner can review phase order, stack and pending decisions.
+  owner_test_handoff: Provide exact setup commands, routes, steps, expected results and any external prerequisites.
+completion:
+  update_progress: Follow workflow protocol; include evidence, files, remaining tasks and blockers.
+  stop: Do not start the next phase. Await explicit owner approval.
+  next_phase: phase_1

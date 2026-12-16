@@ -1,0 +1,42 @@
+phase: phase_4
+name: Public pages on seed data
+goal: Deliver responsive public portfolio routes backed by real data access.
+prerequisite: phase_3 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+  before writing code.
+read_first:
+- portfolio_workflow.yml (protocol)
+- portfolio_spec.yaml
+- progress.md (if present)
+- docs/decisions.md (if present)
+- Applicable repository instructions and existing code
+spec_sections:
+- pages.public
+- pages.global
+- content
+- design
+- models
+- security
+- caching
+- seed_projects
+frontend:
+- Build Home sections, Work grid and optional stack filter, case study layout with metrics, gallery, desktop
+  TOC and next project, About, Contact UI, 404/loading/error boundaries.
+- Use shared design system and next/image with reserved dimensions; hide unavailable resume, links or testimonials
+  rather than invent claims.
+- Implement safe rich-text renderer and server-side code highlighting; validate link protocols. Contact UI
+  must clearly indicate submission is not connected until phase 5.
+backend:
+- Use server components and direct data access, not internal HTTP calls. Implement published-only slug lookup,
+  static params and version-appropriate cache boundaries; missing/draft slugs return 404.
+- Handle empty DB and connection errors without exposing secrets; test rich-text whitelist and unsafe links.
+verification:
+  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+    outcomes. For phase 0 record not applicable where appropriate.
+  manual_milestones:
+  - Home, Work, case study, About and Contact render at mobile and desktop widths in both themes.
+  - Seed content renders from DB; draft/missing routes return 404; unsafe rich text is rejected.
+  owner_test_handoff: Provide exact setup commands, routes, steps, expected results and any external prerequisites.
+completion:
+  update_progress: Follow workflow protocol; include evidence, files, remaining tasks and blockers.
+  stop: Do not start the next phase. Await explicit owner approval.
+  next_phase: phase_5

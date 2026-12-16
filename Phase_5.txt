@@ -1,0 +1,40 @@
+phase: phase_5
+name: Contact backend
+goal: Connect the contact form to durable message storage and notification.
+prerequisite: phase_4 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+  before writing code.
+read_first:
+- portfolio_workflow.yml (protocol)
+- portfolio_spec.yaml
+- progress.md (if present)
+- docs/decisions.md (if present)
+- Applicable repository instructions and existing code
+spec_sections:
+- contact
+- models.ContactMessage
+- models.RateLimit
+- api.public
+- testing
+- security
+frontend:
+- Wire react-hook-form and shared Zod schema; implement idle, validating, submitting, success and error states,
+  accessible announcements and honeypot.
+backend:
+- Implement POST /api/contact with server validation, honeypot, server-verifiable minimum three-second submission
+  time and atomic hashed-IP rate limit (5/hour).
+- Persist message before email; implement EmailProvider and Resend adapter with escaped HTML, plain text, Reply-To
+  and failure tracking. Never send automatic visitor replies.
+- Implement optional Turnstile flag off by default. Test validation, spam, timing, rate limit, persistence
+  and email failure.
+verification:
+  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+    outcomes. For phase 0 record not applicable where appropriate.
+  manual_milestones:
+  - Valid submission saves a message; invalid/spam/rate-limited requests follow documented responses.
+  - Email failure still returns visitor success after persistence; real notification and Reply-To verified
+    by owner with configured Resend.
+  owner_test_handoff: Provide exact setup commands, routes, steps, expected results and any external prerequisites.
+completion:
+  update_progress: Follow workflow protocol; include evidence, files, remaining tasks and blockers.
+  stop: Do not start the next phase. Await explicit owner approval.
+  next_phase: phase_6

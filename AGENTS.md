@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Portfolio coding agent instructions
+
+Read `portfolio_workflow.yml` first and follow its protocol for all build work. Read `portfolio_spec.yaml` and the selected `Phase_N.txt` (YAML syntax) in full. Do not execute all phases at once. The owner must approve each milestone. Resume from `progress.md`; preserve owner edits and existing code style. Never infer approval. If an existing AGENTS.md is present, merge these instructions with it rather than replacing it.

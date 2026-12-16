@@ -1,0 +1,41 @@
+phase: phase_6
+name: Auth and dashboard shell
+goal: Secure single-admin access and establish dashboard layout.
+prerequisite: phase_5 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+  before writing code.
+read_first:
+- portfolio_workflow.yml (protocol)
+- portfolio_spec.yaml
+- progress.md (if present)
+- docs/decisions.md (if present)
+- Applicable repository instructions and existing code
+spec_sections:
+- dashboard.auth
+- dashboard.ui
+- pages.dashboard
+- api.auth
+- api.admin
+- models.admin_user
+- security
+- testing
+frontend:
+- Build login page, generic errors, accessible dashboard navigation, responsive shell and logout. Show truthful
+  counts/recent messages or clear not-yet-implemented states.
+backend:
+- Implement Auth.js Credentials JWT sessions, bcryptjs password comparison, generic failures and atomic login
+  throttling (5 attempts/15 min per IP + email).
+- Protect dashboard with version-appropriate proxy/middleware plus server session checks in all protected routes/actions;
+  login remains reachable.
+- Add reusable admin mutation guard for session, JSON and trusted Origin; noindex and no caching. Test credential
+  cases and unauthorized direct access.
+verification:
+  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+    outcomes. For phase 0 record not applicable where appropriate.
+  manual_milestones:
+  - Valid admin logs in/out; wrong and unknown credentials fail without account disclosure.
+  - Unauthenticated dashboard navigation redirects and protected handler access is rejected; noindex verified.
+  owner_test_handoff: Provide exact setup commands, routes, steps, expected results and any external prerequisites.
+completion:
+  update_progress: Follow workflow protocol; include evidence, files, remaining tasks and blockers.
+  stop: Do not start the next phase. Await explicit owner approval.
+  next_phase: phase_7

@@ -1,0 +1,54 @@
+# Portfolio decisions · 16 December 2026
+
+## First impression
+
+The owner wants a highly graphical portfolio that makes recruiters curious about the engineering. Proposed art direction for review follows. No UI has been built in this phase.
+
+**One project, three layers.** Open on oversized, tightly set Geist type opposite a large cutaway drawing of the strongest shipped project. Show the real interface in full color. Behind it, draw two offset planes in fine cobalt linework. Trace one recognizable action from the clicked control to its endpoint and stored record. Use actual project details once supplied. Keep the name, role, what the owner builds, a direct live demo link and Contact visible within ten seconds, with Work and Résumé close by.
+
+**Let visitors inspect it.** A visible “Explode view” button separates the planes and reveals short, numbered Geist Mono annotations. Selecting a layer highlights the corresponding part of the drawing and explains one engineering decision. Carry the selected cover and title into the case study, where the same drawing expands into the architecture section. Give each project its own illustration based on its signature interaction.
+
+**Small screens and accessibility.** Stack the headline and links above a compact crop. Use tap and keyboard controls with a readable caption. Provide a complete static illustration on first paint and instant state changes for reduced motion. Reserve image dimensions, use optimized screenshots and lightweight authored vector lines, and animate only transform and opacity. Avoid heavy 3D, autoplay, logo walls, generic gradients and scroll hijacking. Target mobile performance ≥95, accessibility 100, LCP <2s, CLS <0.05 and INP <200ms.
+
+**Provisional palette.** Follow the spec’s zinc neutrals, system preference and persisted light/dark override. One electric blue accent, #2345ED on light and #91AFFF on dark, pending owner choice. Calculated text contrast on background and surface respectively is 6.40 and 6.68 to 1 in light mode, 9.27 and 8.78 to 1 in dark mode. Check actual controls and focus states in Phase 2. Use the specified 1120px grid, 12/4 columns, 4px spacing unit, hairlines and 8/12/16px radii.
+
+## Existing repository and migration
+
+- Git root is olamosob-portfolio, master at 50eba8b, no remote configured. Preserve local package.json and package-lock.json edits adding Mongoose and Zod. Resolve branch alignment with the specified main-only deployment before enabling CI.
+- Existing Create Next App starter uses Next 16.5.2, React/DOM 19.3.1, strict TypeScript 5 range, root @/* alias and Tailwind 4.3.3 via Turbopack. Cache Components and partial prefetching enabled. Double quotes and semicolons in source.
+- app/layout.tsx loads Geist Sans and Mono via next/font/google. globals.css sets Arial on body and switches neutrals by system preference. app/page.tsx is starter content. Favicon and five stock SVGs only. No portfolio components, API, tests, CI or custom media. README is starter guidance. Only dev, build and start scripts exist.
+- Use Node 24 (observed 24.11.0) and pnpm 11.25.0. Existing install is npm-based. In Phase 1 reconcile the npm lock and owner changes with exact pins and a pnpm lock. Adapt the existing app into src/app, update aliases, retain working config and consult installed Next docs. Allow .env.example through the current .env* ignore rule then.
+
+## Implementation order
+
+| Phase | Deliverable and verification |
+| --- | --- |
+| 0 | Inventory, decisions and baseline evidence for owner review |
+| 1 | Scaffold, health route, Zod env checks, ESLint, Prettier, Vitest, Testing Library and GitHub Actions |
+| 2 | Tailwind tokens, Geist, Radix primitives, Lucide, next-themes, navigation and accessible shell |
+| 3 | Atlas, Mongoose models, shared schemas, server reads, four labeled seeds and repeatable mongodb-memory-server tests |
+| 4 | Responsive public routes, cutaway composition, safe case studies, React Hook Form and Zod contact UI |
+| 5 | Persist contact messages before Resend notification, verify rate limits and delivery |
+| 6 | Auth.js v5 credentials, bcryptjs, JWT, protected dashboard and handler tests |
+| 7 | Project editing, dashboard-only Tiptap, R2 presigned uploads via AWS SDK, preview, publish and revalidate |
+| 8 | Inbox filters, message actions, notification retries and mailto replies |
+| 9 | Motion LazyMotion, layer interactions, shared transitions, cmdk search and fallbacks |
+| 10 | SEO, opt-in GA4, security, accessibility, performance and Vercel launch checks |
+| 11 | README, architecture, DNS, fresh setup and final acceptance evidence |
+
+## Inputs still needed
+
+- Confirm accent, name, job title, location, domain, public email, GitHub, LinkedIn, headline, subhead, availability details and real stack. Keep availability in typed src/content/site.ts unless frequent changes warrant dashboard editing.
+- Supply portrait, bios, desired role, résumé PDF and download name, and 2–3 approved testimonials with attribution. Identify a flagship live demo and provide project covers, gallery, alt text, links, role, ownership, year, stack, architecture, decisions, challenges and supported results. Label all gaps as TODO.
+- Choose matching Atlas and Vercel regions, GitHub remote and branch plan, sending domain with SPF/DKIM/DMARC, R2 public domain and upload CORS origins. Turnstile stays off by default.
+
+No root .env files or matching process variable names were found. External service configuration is unverified. Only names were checked. No credentials are needed for Phase 0.
+
+| Service | Missing local names |
+| --- | --- |
+| Database and rate limits | MONGODB_URI, IP_HASH_SALT |
+| Admin | AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD_HASH |
+| Email | RESEND_API_KEY, EMAIL_FROM, CONTACT_TO_EMAIL |
+| Storage | R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL |
+| Site and analytics | NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_GA_ID |
+| Optional spam check | TURNSTILE_SECRET_KEY |

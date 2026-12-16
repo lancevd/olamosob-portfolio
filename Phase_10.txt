@@ -1,0 +1,45 @@
+phase: phase_10
+name: Polish and launch
+goal: Complete SEO, consent, security and production verification.
+prerequisite: phase_9 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+  before writing code.
+read_first:
+- portfolio_workflow.yml (protocol)
+- portfolio_spec.yaml
+- progress.md (if present)
+- docs/decisions.md (if present)
+- Applicable repository instructions and existing code
+spec_sections:
+- seo
+- analytics
+- security
+- quality_bar
+- env
+- ci
+- definition_of_done
+- out_of_scope
+frontend:
+- Implement opt-in cookie banner/preferences and GA only after consent, never in dev/dashboard; connect palette
+  and footer preference controls.
+- Add real owner-provided resume links, metadata/OG image, accessibility refinements, responsive checks and
+  performance optimization. Never fabricate missing assets.
+backend:
+- Implement canonical metadata, sitemap published-only, robots exclusions and noindex; retain disabled SEO
+  features behind flags.
+- Configure security headers/CSP compatible with actual integrations; validate production env, audit bundle
+  separation and run full regression suite.
+- Document and verify Vercel/Atlas region, R2, Resend DNS and production configuration; deploy only with owner
+  authorization. Do not fabricate remote verification.
+verification:
+  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+    outcomes. For phase 0 record not applicable where appropriate.
+  manual_milestones:
+  - Lighthouse mobile performance >=95 and accessibility 100 on specified public pages; LCP <2s, CLS <0.05,
+    INP <200ms with measurement method recorded (field INP pending if unavailable).
+  - Consent/network, security, publishing and contact smoke tests pass; real deployment and required owner
+    content verified.
+  owner_test_handoff: Provide exact setup commands, routes, steps, expected results and any external prerequisites.
+completion:
+  update_progress: Follow workflow protocol; include evidence, files, remaining tasks and blockers.
+  stop: Do not start the next phase. Await explicit owner approval.
+  next_phase: phase_11

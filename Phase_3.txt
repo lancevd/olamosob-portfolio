@@ -1,0 +1,39 @@
+phase: phase_3
+name: Data layer
+goal: Implement validated database models and reusable server data access.
+prerequisite: phase_2 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+  before writing code.
+read_first:
+- portfolio_workflow.yml (protocol)
+- portfolio_spec.yaml
+- progress.md (if present)
+- docs/decisions.md (if present)
+- Applicable repository instructions and existing code
+spec_sections:
+- models
+- api.rule
+- seed_projects
+- testing
+- security
+- caching
+frontend:
+- Define shared TypeScript data contracts and loading/empty/error primitives as needed; no new public page
+  implementation yet.
+backend:
+- Implement cached Mongoose connection, Project, ContactMessage and RateLimit models and indexes; shared Zod
+  schemas and slug handling.
+- Implement published-only project queries, featured ordering and admin data-access boundaries; keep DB modules
+  server-only.
+- Create idempotent four-project development seed; explicitly label placeholders and never seed production
+  automatically. Test with mongodb-memory-server.
+verification:
+  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+    outcomes. For phase 0 record not applicable where appropriate.
+  manual_milestones:
+  - Seed runs twice without duplicates; model indexes and slug uniqueness tested.
+  - Published queries exclude drafts; data-access tests pass.
+  owner_test_handoff: Provide exact setup commands, routes, steps, expected results and any external prerequisites.
+completion:
+  update_progress: Follow workflow protocol; include evidence, files, remaining tasks and blockers.
+  stop: Do not start the next phase. Await explicit owner approval.
+  next_phase: phase_4

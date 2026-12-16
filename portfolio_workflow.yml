@@ -1,0 +1,183 @@
+name: Portfolio - Build Workflow
+version: 1.0.0
+description: Sequential AI-agent instructions for a fullstack developer portfolio. This is an instruction manifest,
+  not an executable CI workflow.
+initial_phase: phase_0
+protocol:
+  entrypoint: portfolio_workflow.yml
+  specification: portfolio_spec.yaml
+  progress_file: progress.md
+  decisions_file: docs/decisions.md
+  execution_mode: one phase per explicit owner approval
+  rules:
+  - Read this workflow, portfolio_spec.yaml, progress.md (if present), docs/decisions.md and applicable repository
+    instructions before any edits. Read the selected phase instruction file in full. Paths are relative to
+    the workflow root.
+  - Phase 0 is first. For every phase from phase_1 onward inspect actual repository tree, git status/diff,
+    relevant frontend/backend source, tests, config and current dependencies before coding. Compare with prior
+    progress and record findings. Never reset, stash, discard or overwrite owner changes. Reuse current naming,
+    architecture, formatting, components, tokens, theme, spacing, typography and color scheme. Original visual
+    defaults are only fallback for missing choices; owner edits take precedence. If owner edits conflict with
+    functional/security requirements, document and ask before changing them.
+  - Implement only the selected phase. Follow original specification and installed-version docs; no unrelated
+    refactors or dependency upgrades. No fabricated personal data or test results. Keep secrets out of source
+    and logs.
+  - Create progress.md at phase 0; update at start, after meaningful checkpoints, on interruption/blocker,
+    after tests and after owner approval. Maintain a current state summary and append-only phase history; record
+    actual commands/results, manual steps, changed paths, decisions, owner edits, known issues, blockers, remaining
+    tasks and next exact action. Never store secrets.
+  - Run relevant automated tests and regression checks; report exact results including not run. Give owner
+    reproducible milestone testing steps, URLs, expected results and setup prerequisites. Mark awaiting_review
+    only when implementation is ready; blocked if mandatory criteria cannot be verified. Stop after reporting.
+    No automatic transition, even if tests pass.
+  - Only explicit owner approval of the current phase permits recording approved and advancing. On requested
+    fixes remain in phase and rerun affected checks. Commit once per approved phase if authorized and safe;
+    never stage unrelated owner changes, push or deploy without permission. Record commit hash or reason not
+    committed.
+  - On resume, reconcile progress with git and real code. If progress missing outside phase 0 or inconsistent,
+    reconstruct evidence and ask owner to confirm approval state; never infer approval from code or passing
+    tests. Resume first unapproved phase, do not redo completed work unless requested.
+  - Use original requirements as acceptance baseline; if blocked by missing credentials, content, network or
+    external service, record exact blocker and local evidence. Owner may explicitly revise requirements, but
+    never silently waive mandatory criteria.
+phases:
+  phase_0:
+    name: Project initialization
+    goal: Establish the repository, workflow state and developer decisions before application coding.
+    instruction_file: Phase_0.txt
+    prerequisite: None; inspect repository before initialization.
+    milestone:
+    - Repository inventory and implementation plan recorded; no application code overwritten.
+    - Owner can review phase order, stack and pending decisions.
+    on_success: phase_1
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_1:
+    name: Scaffold and tooling
+    goal: Create a runnable, tested Next.js foundation.
+    instruction_file: Phase_1.txt
+    prerequisite: phase_0 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - pnpm dev renders minimal home; health endpoint responds.
+    - Typecheck, lint, tests and build pass; CI workflow exists and remote CI status recorded if available.
+    on_success: phase_2
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_2:
+    name: Design system and shell
+    goal: Build reusable visual foundations and navigation.
+    instruction_file: Phase_2.txt
+    prerequisite: phase_1 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - Both themes render without flash; system preference and persisted selection work.
+    - Keyboard navigation, mobile layout and contrast checks pass.
+    on_success: phase_3
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_3:
+    name: Data layer
+    goal: Implement validated database models and reusable server data access.
+    instruction_file: Phase_3.txt
+    prerequisite: phase_2 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - Seed runs twice without duplicates; model indexes and slug uniqueness tested.
+    - Published queries exclude drafts; data-access tests pass.
+    on_success: phase_4
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_4:
+    name: Public pages on seed data
+    goal: Deliver responsive public portfolio routes backed by real data access.
+    instruction_file: Phase_4.txt
+    prerequisite: phase_3 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - Home, Work, case study, About and Contact render at mobile and desktop widths in both themes.
+    - Seed content renders from DB; draft/missing routes return 404; unsafe rich text is rejected.
+    on_success: phase_5
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_5:
+    name: Contact backend
+    goal: Connect the contact form to durable message storage and notification.
+    instruction_file: Phase_5.txt
+    prerequisite: phase_4 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - Valid submission saves a message; invalid/spam/rate-limited requests follow documented responses.
+    - Email failure still returns visitor success after persistence; real notification and Reply-To verified
+      by owner with configured Resend.
+    on_success: phase_6
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_6:
+    name: Auth and dashboard shell
+    goal: Secure single-admin access and establish dashboard layout.
+    instruction_file: Phase_6.txt
+    prerequisite: phase_5 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - Valid admin logs in/out; wrong and unknown credentials fail without account disclosure.
+    - Unauthenticated dashboard navigation redirects and protected handler access is rejected; noindex verified.
+    on_success: phase_7
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_7:
+    name: Project management
+    goal: Enable full project editing, publishing and media management.
+    instruction_file: Phase_7.txt
+    prerequisite: phase_6 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - Owner can create, edit, preview, reorder, feature, publish, unpublish and delete a project.
+    - Publishing updates public pages without redeploy; draft preview stays private; R2 upload verified with
+      real credentials.
+    on_success: phase_8
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_8:
+    name: Messages inbox
+    goal: Provide an authenticated inbox for contact messages.
+    instruction_file: Phase_8.txt
+    prerequisite: phase_7 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - A contact submission appears in inbox; read/archive/delete and filters work.
+    - Failed email can be retried; reply opens mail app and does not send from dashboard.
+    on_success: phase_9
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_9:
+    name: Motion and command palette
+    goal: Complete polished interactions with graceful fallback.
+    instruction_file: Phase_9.txt
+    prerequisite: phase_8 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - Palette opens by shortcut and button, searches projects and restores focus.
+    - Transitions degrade cleanly in unsupported browsers and reduced-motion mode; no layout shift.
+    on_success: phase_10
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_10:
+    name: Polish and launch
+    goal: Complete SEO, consent, security and production verification.
+    instruction_file: Phase_10.txt
+    prerequisite: phase_9 must be explicitly approved in progress.md; inspect existing codebase and owner edits
+      before writing code.
+    milestone:
+    - Lighthouse mobile performance >=95 and accessibility 100 on specified public pages; LCP <2s, CLS <0.05,
+      INP <200ms with measurement method recorded (field INP pending if unavailable).
+    - Consent/network, security, publishing and contact smoke tests pass; real deployment and required owner
+      content verified.
+    on_success: phase_11
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+  phase_11:
+    name: Documentation and handoff
+    goal: Produce complete reproducible developer documentation and final verification.
+    instruction_file: Phase_11.txt
+    prerequisite: phase_10 must be explicitly approved in progress.md; inspect existing codebase and owner
+      edits before writing code.
+    milestone:
+    - A new developer can follow README to configure and run the app; target under 15 minutes with prerequisites
+      stated.
+    - All phase approvals, CI and definition-of-done evidence recorded; remaining blockers explicitly identified.
+    on_success: done
+    transition_condition: Explicit owner approval after milestone verification; never automatic.
+done:
+  name: Build Complete
+  condition: All phases explicitly approved and original definition_of_done satisfied; report unresolved requirements
+    instead of claiming completion.
