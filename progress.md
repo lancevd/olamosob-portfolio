@@ -1,12 +1,12 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_0
+- Current phase: phase_1
 - Status: awaiting_review
-- Last approved phase: none
-- Next action: await explicit Phase 0 approval before Phase 1
+- Last approved phase: phase_0
+- Next action: await explicit Phase 1 approval before Phase 2
 - Last updated: 2026-12-16
-- Remaining phases: phase_0 through phase_11
+- Remaining phases: phase_1 through phase_11
 - Open blockers: none recorded
 
 ## Phase history
@@ -45,3 +45,37 @@ Review the inventory, design and phase sequence. Expect the existing package edi
 ### Phase 0 — Approved 2026-12-16 16:07 WAT
 
 Owner replied “Proceed” to the Phase 1 handoff. Phase 0 approved.
+
+### Phase 1 — Started 2026-12-16 16:08 WAT
+
+Phase 0 committed as b082697. Reviewed manifest, source, installed docs and Git changes. Original Mongoose and Zod additions retained. No remote. Preparing pnpm migration.
+
+### Phase 1 — Scope update 2026-12-16 16:09 WAT
+
+Owner instructed “In the instructions, ignore anything lint or prettier”. This overrides all workflow references for this and subsequent phases. Interrupted the initial dependency install and removed the scripts. Preserved concurrent workflow and decisions edits.
+
+### Phase 1 — Verification 2026-12-16 16:15 WAT
+
+- Status: awaiting_review. Moved app/ to src/app/, preserved favicon and font setup, replaced starter copy with a minimal Portfolio page and static layered SVG. Added api/health, src/instrumentation.ts, src/lib/env/{public,server}.ts, .env.example, .gitignore update, tsconfig.json alias, package.json, pnpm-lock.yaml, pnpm-workspace.yaml, tests/*.test.{ts,tsx}, vitest.config.mts and .github/workflows/ci.yml. Replaced package-lock.json after backing up original npm state. See docs/decisions.md for versions and integration switches.
+- pnpm install --frozen-lockfile passed after earlier registry retries. pnpm peers check passed after updating Node types. pnpm typecheck passed twice, pnpm test passed 11/11 across three files, pnpm build passed with five generated pages. Confirmed .env.local ignored and .env.example visible to Git. No remote CI run possible without a remote.
+- pnpm dev --port 3106 initially refused a second server. Existing port 3000 served stale 404s following the app move. Restarted this project's server with pnpm dev --port 3000. Direct GET / returned 200 with Portfolio heading and SVG. GET /api/health returned 200 and only {"status":"ok"}. Verified rendered markup and component behavior, no visual browser review.
+- No scaffold blockers. Personal content and live services remain pending for later phases. No Phase 1 commit until approval. Concurrent edits to workflow instructions and decisions remain unstaged. No push or deployment.
+
+#### Review from the workspace
+
+Use Node 24, pnpm 11.25.0, registry and Google Fonts access. No .env file needed. The development server is running on port 3000. For a fresh session with the port free run these PowerShell commands.
+
+~~~powershell
+Set-Location .\olamosob-portfolio
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd typecheck
+pnpm.cmd test
+pnpm.cmd build
+pnpm.cmd dev --port 3000
+~~~
+
+Open http://localhost:3000/ for the in-progress heading and blue illustration. Open http://localhost:3000/api/health for the JSON above. Stop a foreground server with Ctrl+C. Owner approval pending. On explicit approval record the exact instruction, reconcile the working tree and proceed with Phase_2.txt only.
+
+### Phase 1 — Approved 2026-12-16 16:38 WAT
+
+Owner replied “Continue” to the Phase 1 handoff. Phase 1 approved.
