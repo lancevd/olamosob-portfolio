@@ -114,3 +114,7 @@ With the server running, use a second terminal in the repo for pnpm.cmd exec pla
 ### Phase 2 — Owner content received 2026-12-16 18:27 WAT
 
 Saved [profile and stack](docs/owner-content.md) and [complete project notes](docs/project-notes.txt). Verified the attachment copy by SHA-256. These update the earlier content inventory. Read both before project data, public pages and launch work. Documentation only. No UI change or phase approval.
+
+### Phase 2 — Approved 2026-12-16 18:29 WAT
+
+Owner instructed “Proceed to phase 3”. Phase 2 approved.
