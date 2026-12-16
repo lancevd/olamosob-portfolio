@@ -31,7 +31,7 @@ backend:
   drafts leaking through cache.
 - Test presign authorization/type/size, slug conflicts, publish/unpublish and reorder.
 verification:
-  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+  automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - Owner can create, edit, preview, reorder, feature, publish, unpublish and delete a project.

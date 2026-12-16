@@ -29,7 +29,7 @@ backend:
 - Add reusable admin mutation guard for session, JSON and trusted Origin; noindex and no caching. Test credential
   cases and unauthorized direct access.
 verification:
-  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+  automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - Valid admin logs in/out; wrong and unknown credentials fail without account disclosure.

@@ -30,7 +30,7 @@ backend:
   static params and version-appropriate cache boundaries; missing/draft slugs return 404.
 - Handle empty DB and connection errors without exposing secrets; test rich-text whitelist and unsafe links.
 verification:
-  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+  automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - Home, Work, case study, About and Contact render at mobile and desktop widths in both themes.

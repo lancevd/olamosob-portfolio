@@ -1,12 +1,12 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_1
+- Current phase: phase_2
 - Status: awaiting_review
-- Last approved phase: phase_0
-- Next action: await explicit Phase 1 approval before Phase 2
+- Last approved phase: phase_1
+- Next action: await explicit Phase 2 approval before Phase 3
 - Last updated: 2026-12-16
-- Remaining phases: phase_1 through phase_11
+- Remaining phases: phase_2 through phase_11
 - Open blockers: none recorded
 
 ## Phase history
@@ -79,3 +79,38 @@ Open http://localhost:3000/ for the in-progress heading and blue illustration. O
 ### Phase 1 — Approved 2026-12-16 16:38 WAT
 
 Owner replied “Continue” to the Phase 1 handoff. Phase 1 approved.
+### Phase 2 — Started 2026-12-16 16:39 WAT
+
+Reviewed existing app, configs, owner workflow edits and dependencies. Phase 1 commit 22aefcc. Preserving blue accent and excluding lint and Prettier.
+
+### Phase 2 — Browser checkpoint 2026-12-16 16:45 WAT
+
+Shell, theme controls, site schema, visual preview, command dialog and responsive layout implemented. Initial checks found inconsistent ring depth ordering during hydration and misaligned mobile markers. Corrected both. Dev-server reconnects interrupted the first keyboard and system theme checks. Retesting with a fresh process.
+
+### Phase 2 — Review 2026-12-16 16:48 WAT
+
+- Status: awaiting_review. No Phase 2 blockers. See docs/decisions.md for versions, editable accent, provisional copy, missing credentials/content and preview limits.
+- Changes in src/app/{layout.tsx,page.tsx,globals.css,icon.svg}, src/components/site/{shell,footer,figure}.tsx, src/components/ui/button.tsx, src/content/site.ts, package.json, pnpm-lock.yaml, tests/home.test.tsx, tests/contrast.test.ts, playwright.config.ts, e2e/shell.spec.ts, docs/decisions.md and progress.md. Preserved existing owner workflow edits.
+- pnpm install --frozen-lockfile, pnpm typecheck, pnpm test (14/14 including both palettes), pnpm build (6/6 static pages) and pnpm exec playwright test --reporter=list (1/1 Chrome) passed. git diff --check on tracked source, tests, manifest and progress passed. No remote CI available.
+- Reviewed desktop light and mobile dark screenshots. Fixed 320px overflow from the rotated SVG by clipping the drawing area. Fresh dev server resolved repeated reloads. Final Chrome runs verified first-frame theme and persistence, system changes, keyboard skip, command search and focus restoration, figure control, mobile menu and horizontal fit at 320, 390, 760, 768, 1024 and 1440px with reduced motion enabled. No real-device or cross-browser audit yet.
+
+#### Review from the workspace
+
+Use Node 24, pnpm 11.25.0, installed Chrome, internet for registry and Google Fonts. No credentials. For fresh setup in PowerShell with port 3000 free run
+
+~~~powershell
+Set-Location .\olamosob-portfolio
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd typecheck
+pnpm.cmd test
+pnpm.cmd build
+pnpm.cmd dev --port 3000
+~~~
+
+With the server running, use a second terminal in the repo for pnpm.cmd exec playwright test --reporter=list. Visit http://localhost:3000/ and cycle figures. Select light or dark and reload, then select system and change OS appearance. Expect the correct initial background and a visibly selected theme. Tab to skip, press Enter to focus main, use Ctrl/Cmd+K to search, then Escape to return focus. On mobile open the menu and select a preview. /api/health is unchanged. Stop a foreground server with Ctrl+C.
+
+- Approval pending. Phase 2 is uncommitted pending approval. No push or deployment. After explicit owner approval record the instruction and date, reconcile Git changes and follow Phase_3.txt only.
+
+### Phase 2 — Owner content received 2026-12-16 18:27 WAT
+
+Saved [profile and stack](docs/owner-content.md) and [complete project notes](docs/project-notes.txt). Verified the attachment copy by SHA-256. These update the earlier content inventory. Read both before project data, public pages and launch work. Documentation only. No UI change or phase approval.

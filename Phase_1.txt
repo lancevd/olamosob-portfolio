@@ -19,20 +19,20 @@ spec_sections:
 frontend:
 - Initialize Next.js App Router, strict TypeScript, minimal home route and global styles; preserve existing
   files if present.
-- Configure ESLint, Prettier, path aliases and pnpm lockfile.
+- Configure ES Prettier, path aliases and pnpm lockfile.
 backend:
 - Set up Vitest and Testing Library, environment schemas separated into server and public values, .env.example
   and gitignore.
 - Validate required service variables when their feature is enabled; fail fast in production for required integrations.
   Add health route without sensitive data.
-- Create GitHub Actions for frozen install, typecheck, lint, tests and production build; pin dependencies and
+- Create GitHub Actions for frozen install, typecheck,  tests and production build; pin dependencies and
   record installed versions.
 verification:
-  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+  automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - pnpm dev renders minimal home; health endpoint responds.
-  - Typecheck, lint, tests and build pass; CI workflow exists and remote CI status recorded if available.
+  - Typecheck,  tests and build pass; CI workflow exists and remote CI status recorded if available.
   owner_test_handoff: Provide exact setup commands, routes, steps, expected results and any external prerequisites.
 completion:
   update_progress: Follow workflow protocol; include evidence, files, remaining tasks and blockers.

@@ -1,0 +1,308 @@
+1. TenurePage — Academic Website Builder
+
+
+Category: SaaS · EdTech · Website Builder
+
+Ownership: Solo developer — 100%
+
+Visit TenurePage
+
+
+Name and one-line pitch
+
+TenurePage — A customizable, no-code website builder that enables academics and researchers to create, manage and publish professional academic websites.
+
+Who it's for and what problem it solves
+
+Built for professors, lecturers, researchers and academic professionals who need a professional online presence without having to develop or maintain a website themselves.
+
+It brings academic content into one centralized platform while allowing users to personalize the appearance and structure of their websites.
+
+Your role
+
+Solo fullstack developer. I independently designed and developed the entire platform, owning the product architecture, UI/UX, frontend, backend, database design and deployment.
+
+Stack
+
+Next.js PostgreSQL Prisma
+
+Key features
+- Academic profile management dashboard.
+- Customizable website themes and layouts.
+- Research, publication and teaching management.
+- Student and collaborator profiles.
+- Awards, grants and academic announcements.
+- Individual websites with dedicated subdomains.
+- No-code website publishing. 
+  TenurePage
+The hardest UX or technical decision
+
+Suggested angle — confirm against your implementation:
+
+Separating academic content from its visual presentation so that users can switch themes, rearrange sections and customize their websites without duplicating or losing their information.
+
+Another significant architectural challenge is serving independently managed academic websites through individual subdomains while maintaining a centralized application and database.
+
+The UX challenge was making website customization accessible to academics with little or no technical experience.
+
+Any real numbers
+- Six major academic content areas showcased on the website.
+- Development team size: 1.
+- Registered academics: TODO.
+- Published websites: TODO.
+- Lighthouse performance score: TODO.
+- Average page load time: TODO.
+Links
+- Live: https://www.tenurepage.com/
+- Repository: Not provided.
+- Video walkthrough: Not provided.
+2. Eval Hive — Online Assessment Platform
+
+
+Category: SaaS · EdTech · Assessment Management
+
+Ownership: Solo developer — 100%
+
+Visit Eval Hive
+
+
+Name and one-line pitch
+
+Eval Hive — A multi-tenant online assessment platform that enables educators and training organizations to create, deliver, grade and manage assessments within independent workspaces.
+
+Who it's for and what problem it solves
+
+Built for independent tutors, bootcamps, online educators, training providers and educational organizations.
+
+It addresses the fragmentation of assessment workflows, where educators rely on separate tools for examination delivery, student management, grading and feedback.
+
+Eval Hive brings these processes into one integrated platform.
+
+Your role
+
+Solo fullstack developer. I independently built the entire application, including the frontend experience, backend APIs, database architecture, assessment workflows, organization management and deployment.
+
+Stack
+
+Next.js Node.js Express.js PostgreSQL Prisma
+
+Key features
+- Independent organization workspaces.
+- Tutor and learner management.
+- Cohort-based assessment distribution.
+- Multiple assessment question formats.
+- Reusable question banks.
+- Automated and manual grading.
+- Rubric-based evaluation and feedback.
+- Automatic saving of assessment responses.
+- Timed assessments and controlled device transfers.
+- Assessment integrity monitoring.
+- Bulk student import. 
+  See what they really know
+The hardest UX or technical decision
+
+Suggested angle — confirm against your implementation:
+
+Designing a reliable assessment-taking experience that preserves students' responses during interruptions and device changes without compromising assessment integrity.
+
+When a student changes devices, the platform must invalidate the previous session, preserve saved responses and maintain the original assessment deadline.
+
+Another major architectural consideration was organizing data around independent organizations while supporting different user roles, cohorts and assessment lifecycles.
+
+The UX challenge was simplifying these complex workflows for both educators and learners.
+
+Any real numbers
+Metric	Value
+Supported assessment question formats	4
+Maximum students per bulk import	1,500
+Supported bulk import formats	2 (CSV and XLSX)
+Development team size	1
+Registered organizations	TODO
+Assessments conducted	TODO
+Concurrent assessment participants	TODO
+API response time	TODO
+The import capacity and assessment formats are documented on the live website. They represent supported functionality, not measured usage. 
+See what they really know
+
+
+Links
+- Live: https://evalhive.ng/
+- Application: https://app.evalhive.ng/
+- Repository: Not provided.
+- Video walkthrough: Not provided.
+3. KingDrumz Empire — Entertainment and Events Platform
+Category: Entertainment · Events · Brand Experience
+
+Ownership: Solo developer — 100%
+
+Visit KingDrumz
+
+
+Name and one-line pitch
+
+KingDrumz Empire — A digital entertainment platform that connects Afrobeats audiences with live events, tours, cultural experiences and multimedia content.
+
+Who it's for and what problem it solves
+
+Built for an Afrobeats entertainment brand operating in the United Kingdom, its audience, event attendees and prospective partners.
+
+It provides a centralized digital presence where visitors can discover upcoming events, explore previous experiences, view galleries and subscribe to event announcements.
+
+It reduces reliance on fragmented social media announcements as the primary source of event and brand information.
+
+Your role
+
+Solo fullstack developer. I independently designed and built the entire website, including the visual identity of the web experience, responsive interfaces, backend functionality, database architecture and deployment.
+
+Stack
+
+Next.js MongoDB Mongoose
+
+Key features
+- Upcoming event discovery.
+- Previous event archives.
+- Tour listings.
+- Multimedia galleries.
+- Newsletter subscriptions.
+- Consent-based email signup.
+- Brand storytelling.
+- Social media integration.
+- Contact and enquiry pages. 
+  KingDrumz Empire
+The hardest UX or technical decision
+
+Suggested angle — confirm against your implementation:
+
+Balancing a visually expressive, media-rich entertainment experience with performance, responsiveness and usability.
+
+The website needed to communicate the energy of live Afrobeats events through imagery, typography and visual composition without making the interface overwhelming or difficult to navigate.
+
+Another interesting UX consideration was maintaining an engaging homepage even when there were no upcoming events, using event archives and galleries to keep the experience relevant.
+
+Any real numbers
+- Six primary navigation destinations.
+- Development team size: 1.
+- Events showcased: TODO.
+- Newsletter subscribers: TODO.
+- Monthly visitors: TODO.
+- Image optimization savings: TODO.
+- Mobile Lighthouse score: TODO.
+Links
+- Live: https://www.kingdrumz.com/
+- Repository: Not provided.
+- Video walkthrough: Not provided.
+4. Nimmart — Multi-Vendor E-commerce Marketplace
+Category: E-commerce · Marketplace · Payment Workflows
+
+Ownership: Solo developer — 100%
+
+Visit Nimmart
+
+
+Name and one-line pitch
+
+Nimmart — A multi-vendor e-commerce marketplace that connects artisans and businesses with customers through verified storefronts, custom-order workflows and escrow-protected transactions.
+
+Who it's for and what problem it solves
+
+Built for artisans, fashion businesses, independent vendors and customers purchasing ready-made or customized products, particularly within the Nigerian market.
+
+Traditional social-commerce transactions often involve informal messaging, uncertain delivery timelines, payment risks and disagreements about custom-order specifications.
+
+Nimmart addresses these problems by bringing product discovery, buyer-seller communication, custom-order agreements, payments and fulfillment into one marketplace.
+
+Your role
+
+Solo fullstack developer. I independently designed and developed the entire marketplace, including the customer-facing storefront, vendor workflows, backend services, relational database architecture, payment-related workflows and containerized infrastructure.
+
+Stack
+
+Next.js Node.js Express.js PostgreSQL Prisma Docker
+
+Key features
+- Multi-vendor storefronts.
+- Vendor verification.
+- Product catalogues and categories.
+- Ready-made and made-to-order products.
+- Buyer-seller messaging.
+- Custom-order proposals.
+- Escrow-protected transactions.
+- Seller wallets and fund release.
+- Order fulfillment tracking.
+- Delivery confirmation.
+- Dispute management and returns.
+- Customer notifications.
+- Shopping cart and checkout. 
+  nimmart.com
+The hardest UX or technical decision
+
+Suggested angle — confirm against your implementation:
+
+Designing an order and payment lifecycle that protects both buyers and sellers while accommodating customized products.
+
+Unlike conventional e-commerce, where customers purchase predefined products, custom orders require buyers and sellers to negotiate specifications, pricing and delivery expectations before completing a transaction.
+
+The challenge was translating these conversations into structured, checkout-ready proposals and coordinating payment, fulfillment, delivery confirmation and fund release as one consistent workflow.
+
+From a technical perspective, this provides an opportunity to discuss database consistency, transaction state management, authorization and preventing invalid order or payment transitions, depending on how you implemented them.
+
+Any real numbers
+- Seven product categories visible on the marketplace.
+- Two supported product models: ready-made and made-to-order.
+- Development team size: 1.
+- Registered vendors: TODO.
+- Completed orders: TODO.
+- Transaction volume: TODO.
+- API response time: TODO.
+- Database query performance: TODO.
+Links
+- Live: https://nimmart.com/
+- Repository: Not provided.
+- Video walkthrough: Not provided.
+How I would feature these projects on your portfolio
+I would not present these as four ordinary website projects. Each demonstrates a different aspect of your fullstack engineering and product design capabilities.
+
+
+01 · Flagship engineering projectNimmart
+Marketplace architecture, financial workflows, complex business logic and containerization.
+
+
+
+
+02 · Flagship SaaS projectEval Hive
+Multi-tenancy, complex application state, assessment reliability and role-based workflows.
+
+
+
+
+03 · Flagship product and UX projectTenurePage
+Website generation, dynamic theming, customization and subdomain publishing.
+
+
+
+
+04 · Flagship frontend projectKingDrumz Empire
+Visual design, brand experience, multimedia presentation and responsive frontend development.
+
+
+
+Your collective technical experience
+Across these four projects, your portfolio can demonstrate:
+Engineering competency	Project
+Fullstack development	All four
+Independent product ownership	All four
+Multi-tenant SaaS architecture	Eval Hive, TenurePage
+Relational database design	Nimmart, Eval Hive, TenurePage
+NoSQL database design	KingDrumz
+REST API development	Nimmart, Eval Hive
+E-commerce and financial workflows	Nimmart
+Complex application state management	Eval Hive, Nimmart
+Dynamic website generation	TenurePage
+Containerization	Nimmart
+Media-rich frontend development	KingDrumz
+Product design and UX	All four
+Suggested portfolio headline
+I design experiences. I engineer the systems behind them.
+I'm a fullstack developer with a strong frontend and UX focus, building complete digital products from concept to deployment.
+
+My work spans SaaS platforms, educational technology, multi-vendor marketplaces and brand experiences. I combine thoughtful interfaces with backend architecture, database design and real-world business logic to build software that is both intuitive to use and technically sound.

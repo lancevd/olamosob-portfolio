@@ -25,7 +25,7 @@ backend:
   update notification fields without logging message body.
 - Test auth, filtering, status changes, delete, resend success/failure and safe mailto encoding.
 verification:
-  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+  automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - A contact submission appears in inbox; read/archive/delete and filters work.

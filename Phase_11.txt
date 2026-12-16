@@ -27,7 +27,7 @@ backend:
   in a separate safe directory if possible.
 - Audit every original requirement and phase approval; do not mark complete if mandatory checks remain blocked.
 verification:
-  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+  automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - A new developer can follow README to configure and run the app; target under 15 minutes with prerequisites

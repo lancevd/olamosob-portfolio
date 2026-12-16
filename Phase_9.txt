@@ -28,7 +28,7 @@ backend:
 - Verify installed Next.js transition APIs; add dependency only if required. Test command palette keyboard
   and search behavior.
 verification:
-  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+  automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - Palette opens by shortcut and button, searches projects and restores focus.

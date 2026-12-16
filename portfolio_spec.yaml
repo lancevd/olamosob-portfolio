@@ -28,9 +28,9 @@ project:
     build, one link to a live project, and how to get in touch.
   owner:
     name: TODO
-    title: TODO              # e.g. "Fullstack Developer"
+    title: TODO # e.g. "Fullstack Developer"
     location: TODO
-    public_email: TODO       # shown on the site
+    public_email: TODO # shown on the site
     domain: TODO
     socials:
       github: TODO
@@ -91,7 +91,7 @@ design:
       Semantic CSS variables (bg, surface, border, text, muted, accent).
       One accent color. Every text/background pair must pass WCAG AA
       (4.5:1 body, 3:1 large text) in both themes.
-    accent: TODO             # owner picks one; agent verifies contrast
+    accent: TODO # owner picks one; agent verifies contrast
     light:
       bg: "#FAFAFA"
       surface: "#FFFFFF"
@@ -155,7 +155,15 @@ motion:
     groups:
       navigate: [Home, Work, About, Contact]
       projects: searchable list of published projects (slug, title, tagline passed from the server layout)
-      actions: [toggle theme, copy email, download resume, open GitHub, open LinkedIn, cookie preferences]
+      actions:
+        [
+          toggle theme,
+          copy email,
+          download resume,
+          open GitHub,
+          open LinkedIn,
+          cookie preferences,
+        ]
     accessibility: focus trap, aria roles, Esc closes, focus returns to trigger
 
 # ---------------------------------------------------------------------
@@ -165,7 +173,8 @@ pages:
   global:
     header: name/logo, nav (Work, About, Contact), command palette button, theme toggle
     footer: socials, email, resume link, copyright
-    extras: [skip-to-content link, custom 404, error boundaries, loading skeletons]
+    extras:
+      [skip-to-content link, custom 404, error boundaries, loading skeletons]
   public:
     - route: /
       name: Home
@@ -191,8 +200,10 @@ pages:
       layout:
         header: title, tagline, meta row (role, year, ownership, stack, links), cover
         metrics_strip: key numbers from the project's metrics array
-        body_order: [problem, audience, architecture, decisions, challenges, results]
-        extras: [gallery, sticky table of contents on desktop, next-project link]
+        body_order:
+          [problem, audience, architecture, decisions, challenges, results]
+        extras:
+          [gallery, sticky table of contents on desktop, next-project link]
       rendering: static with on-demand revalidation (see caching)
     - route: /about
       name: About
@@ -227,10 +238,10 @@ content:
     Editing this file requires a redeploy. Open question for the owner:
     move availability into the dashboard if it changes often.
   hero:
-    headline: TODO           # one line: what you build and for whom
+    headline: TODO # one line: what you build and for whom
     subhead: TODO
   availability:
-    status: available        # available | open | unavailable
+    status: available # available | open | unavailable
     label: "Open to full-time roles"
     detail: TODO
   stack_line: [TODO]
@@ -241,7 +252,7 @@ content:
       role: TODO
       company: TODO
   resume:
-    file: public/resume.pdf  # owner supplies the PDF; committed to the repo
+    file: public/resume.pdf # owner supplies the PDF; committed to the repo
     download_name: TODO
 
 # ---------------------------------------------------------------------
@@ -258,18 +269,18 @@ models:
       order: number
       year: number
       role: string
-      ownership: string               # e.g. "Solo" or "Team of 4"
+      ownership: string # e.g. "Solo" or "Team of 4"
       stack: string[]
-      links: { live: url, repo: url, video: url }   # all optional
+      links: { live: url, repo: url, video: url } # all optional
       cover: Media
       gallery: Media[]
-      architecture_diagram: Media     # optional
+      architecture_diagram: Media # optional
       sections:
         problem: RichText
         audience: RichText
         architecture: RichText
-        decisions: RichText           # include alternatives rejected and why
-        challenges: RichText          # what broke and how it was fixed
+        decisions: RichText # include alternatives rejected and why
+        challenges: RichText # what broke and how it was fixed
         results: RichText
       metrics: "{ label: string, value: string, note?: string }[]"
       seo: { "title?": string, "description?": string }
@@ -282,10 +293,10 @@ models:
       email: string
       message: string
       status: new | read | archived
-      ipHash: string                  # sha256 with server salt, never the raw IP
+      ipHash: string # sha256 with server salt, never the raw IP
       userAgent: string
       emailNotified: boolean
-      emailError: string              # optional
+      emailError: string # optional
       createdAt: date
     indexes: ["status + createdAt desc"]
   RateLimit:
@@ -323,7 +334,7 @@ api:
       - PATCH /api/admin/projects/reorder
       - GET /api/admin/messages
       - PATCH, DELETE "/api/admin/messages/[id]"
-      - POST /api/admin/messages/[id]/resend   # retry a failed notification email
+      - POST /api/admin/messages/[id]/resend # retry a failed notification email
       - POST /api/admin/uploads/presign
   misc:
     - GET /api/health
@@ -349,8 +360,8 @@ contact:
   email:
     provider: Resend
     interface: EmailProvider { send({ to, replyTo, subject, html, text }) }
-    from: notifications@<owner domain>    # requires SPF, DKIM, DMARC DNS records
-    to: CONTACT_TO_EMAIL                  # personal address now, business mailbox later
+    from: notifications@<owner domain> # requires SPF, DKIM, DMARC DNS records
+    to: CONTACT_TO_EMAIL # personal address now, business mailbox later
     rules: escape all visitor content in the HTML body, always include a plain-text part
   spam_protection:
     - hidden honeypot field
@@ -372,7 +383,22 @@ dashboard:
     editor:
       structure: structured form with one field group per Project field
       long_text: Tiptap editor for each RichText section
-      tiptap_allowed: [h2, h3, paragraph, bold, italic, inline code, code block, bullet list, ordered list, blockquote, link, image, horizontal rule]
+      tiptap_allowed:
+        [
+          h2,
+          h3,
+          paragraph,
+          bold,
+          italic,
+          inline code,
+          code block,
+          bullet list,
+          ordered list,
+          blockquote,
+          link,
+          image,
+          horizontal rule,
+        ]
       media: drag-and-drop upload to R2, alt text required, cover and gallery reorderable
       autosave: draft autosave with an unsaved-changes guard
       preview: live preview route using the public case-study component
@@ -393,7 +419,16 @@ media:
     - Server validates and returns { uploadUrl, key, publicUrl }.
     - Browser PUTs the file directly to R2.
     - Browser generates width, height, and a tiny blur placeholder, then sends them with the key on save.
-  validation: [image/png, image/jpeg, image/webp, image/avif only, max 5 MB, session required, 60 presigns per hour]
+  validation:
+    [
+      image/png,
+      image/jpeg,
+      image/webp,
+      image/avif only,
+      max 5 MB,
+      session required,
+      60 presigns per hour,
+    ]
   keys: projects/{yyyy}/{uuid}.{ext}
   serving: public bucket on a custom domain, allowed in next.config remotePatterns
   cleanup: best-effort delete from R2 when media is removed or a project is deleted
@@ -431,7 +466,15 @@ analytics:
 # 14. SEO AND METADATA
 # ---------------------------------------------------------------------
 seo:
-  baseline: [per-page title and description, canonical URLs, sitemap.xml, robots.txt, one static OG image, semantic HTML landmarks]
+  baseline:
+    [
+      per-page title and description,
+      canonical URLs,
+      sitemap.xml,
+      robots.txt,
+      one static OG image,
+      semantic HTML landmarks,
+    ]
   resume: downloadable PDF linked from Home, About, footer, and the command palette
   disabled_for_now:
     json_ld: false
@@ -472,7 +515,7 @@ env:
   - IP_HASH_SALT
   - NEXT_PUBLIC_SITE_URL
   - NEXT_PUBLIC_GA_ID
-  - TURNSTILE_SECRET_KEY        # optional
+  - TURNSTILE_SECRET_KEY # optional
 
 # ---------------------------------------------------------------------
 # 17. TESTING AND CI
@@ -492,7 +535,7 @@ testing:
 ci:
   provider: GitHub Actions
   runs_on: pull requests and pushes to main
-  steps: [install, typecheck, lint, vitest, next build]
+  steps: [install, typecheck, vitest, next build]
   notes:
     - Typecheck and lint are included as a free baseline.
     - Production deploys come from main only, with branch protection requiring green CI.
@@ -566,7 +609,7 @@ seed_projects:
 build_order:
   - phase: 1
     name: Scaffold and tooling
-    do: Next.js + TypeScript strict, ESLint, Prettier, Vitest, zod env validation, GitHub Actions CI, .env.example
+    do: Next.js + TypeScript strict, ES Prettier, Vitest, zod env validation, GitHub Actions CI, .env.example
     exit: CI green on an empty app
   - phase: 2
     name: Design system and shell

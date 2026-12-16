@@ -26,7 +26,7 @@ backend:
   URLs.
 - Keep theme persistence client-side and avoid unnecessary backend endpoints.
 verification:
-  automated: Run phase-specific tests plus available typecheck, lint, test and build checks; record actual
+  automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - Both themes render without flash; system preference and persisted selection work.

@@ -15,26 +15,26 @@ The owner wants a highly graphical portfolio that makes recruiters curious about
 ## Existing repository and migration
 
 - Git root is olamosob-portfolio, master at 50eba8b, no remote configured. Preserve local package.json and package-lock.json edits adding Mongoose and Zod. Resolve branch alignment with the specified main-only deployment before enabling CI.
-- Existing Create Next App starter uses Next 16.5.2, React/DOM 19.3.1, strict TypeScript 5 range, root @/* alias and Tailwind 4.3.3 via Turbopack. Cache Components and partial prefetching enabled. Double quotes and semicolons in source.
+- Existing Create Next App starter uses Next 16.5.2, React/DOM 19.3.1, strict TypeScript 5 range, root @/\* alias and Tailwind 4.3.3 via Turbopack. Cache Components and partial prefetching enabled. Double quotes and semicolons in source.
 - app/layout.tsx loads Geist Sans and Mono via next/font/google. globals.css sets Arial on body and switches neutrals by system preference. app/page.tsx is starter content. Favicon and five stock SVGs only. No portfolio components, API, tests, CI or custom media. README is starter guidance. Only dev, build and start scripts exist.
-- Use Node 24 (observed 24.11.0) and pnpm 11.25.0. Existing install is npm-based. In Phase 1 reconcile the npm lock and owner changes with exact pins and a pnpm lock. Adapt the existing app into src/app, update aliases, retain working config and consult installed Next docs. Allow .env.example through the current .env* ignore rule then.
+- Use Node 24 (observed 24.11.0) and pnpm 11.25.0. Existing install is npm-based. In Phase 1 reconcile the npm lock and owner changes with exact pins and a pnpm lock. Adapt the existing app into src/app, update aliases, retain working config and consult installed Next docs. Allow .env.example through the current .env\* ignore rule then.
 
 ## Implementation order
 
-| Phase | Deliverable and verification |
-| --- | --- |
-| 0 | Inventory, decisions and baseline evidence for owner review |
-| 1 | Scaffold, health route, Zod env checks, ESLint, Prettier, Vitest, Testing Library and GitHub Actions |
-| 2 | Tailwind tokens, Geist, Radix primitives, Lucide, next-themes, navigation and accessible shell |
-| 3 | Atlas, Mongoose models, shared schemas, server reads, four labeled seeds and repeatable mongodb-memory-server tests |
-| 4 | Responsive public routes, cutaway composition, safe case studies, React Hook Form and Zod contact UI |
-| 5 | Persist contact messages before Resend notification, verify rate limits and delivery |
-| 6 | Auth.js v5 credentials, bcryptjs, JWT, protected dashboard and handler tests |
-| 7 | Project editing, dashboard-only Tiptap, R2 presigned uploads via AWS SDK, preview, publish and revalidate |
-| 8 | Inbox filters, message actions, notification retries and mailto replies |
-| 9 | Motion LazyMotion, layer interactions, shared transitions, cmdk search and fallbacks |
-| 10 | SEO, opt-in GA4, security, accessibility, performance and Vercel launch checks |
-| 11 | README, architecture, DNS, fresh setup and final acceptance evidence |
+| Phase | Deliverable and verification                                                                                        |
+| ----- | ------------------------------------------------------------------------------------------------------------------- |
+| 0     | Inventory, decisions and baseline evidence for owner review                                                         |
+| 1     | Scaffold, health route, Zod env checks, ES Prettier, Vitest, Testing Library and GitHub Actions                     |
+| 2     | Tailwind tokens, Geist, Radix primitives, Lucide, next-themes, navigation and accessible shell                      |
+| 3     | Atlas, Mongoose models, shared schemas, server reads, four labeled seeds and repeatable mongodb-memory-server tests |
+| 4     | Responsive public routes, cutaway composition, safe case studies, React Hook Form and Zod contact UI                |
+| 5     | Persist contact messages before Resend notification, verify rate limits and delivery                                |
+| 6     | Auth.js v5 credentials, bcryptjs, JWT, protected dashboard and handler tests                                        |
+| 7     | Project editing, dashboard-only Tiptap, R2 presigned uploads via AWS SDK, preview, publish and revalidate           |
+| 8     | Inbox filters, message actions, notification retries and mailto replies                                             |
+| 9     | Motion LazyMotion, layer interactions, shared transitions, cmdk search and fallbacks                                |
+| 10    | SEO, opt-in GA4, security, accessibility, performance and Vercel launch checks                                      |
+| 11    | README, architecture, DNS, fresh setup and final acceptance evidence                                                |
 
 ## Inputs still needed
 
@@ -44,11 +44,26 @@ The owner wants a highly graphical portfolio that makes recruiters curious about
 
 No root .env files or matching process variable names were found. External service configuration is unverified. Only names were checked. No credentials are needed for Phase 0.
 
-| Service | Missing local names |
-| --- | --- |
-| Database and rate limits | MONGODB_URI, IP_HASH_SALT |
-| Admin | AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD_HASH |
-| Email | RESEND_API_KEY, EMAIL_FROM, CONTACT_TO_EMAIL |
-| Storage | R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL |
-| Site and analytics | NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_GA_ID |
-| Optional spam check | TURNSTILE_SECRET_KEY |
+| Service                  | Missing local names                                                             |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| Database and rate limits | MONGODB_URI, IP_HASH_SALT                                                       |
+| Admin                    | AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD_HASH                                   |
+| Email                    | RESEND_API_KEY, EMAIL_FROM, CONTACT_TO_EMAIL                                    |
+| Storage                  | R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL |
+| Site and analytics       | NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_GA_ID                                         |
+| Optional spam check      | TURNSTILE_SECRET_KEY                                                            |
+
+## Phase 1 · 16 December 2026
+
+- Owner excludes lint and Prettier across phases. This supersedes older checklists.
+- Use pnpm 11.25.0 with Node 24.11.0. Exact versions in package.json and pnpm-lock.yaml. Next 16.5.2, React and React DOM 19.3.1, Tailwind and its Turbopack loader 4.3.3, Mongoose 9.13.6, Zod 4.6.7, TypeScript 5.9.3. Vitest 5.1.2 requires newer Node types, now 24.19.5. React types 19.3.4, React DOM types 19.3.0, Testing Library React 16.3.3 and DOM 10.4.2, jsdom 31.3.0.
+- Retained the existing Next and Mongoose pins. pnpm generated version-specific minimum release age exceptions in pnpm-workspace.yaml for these and Next binaries. The prior npm installation, manifest and edited lock are saved outside Git in ../portfolio-npm-backup.
+- Server startup validates configured values in every environment. The scaffold runs without credentials. Set the relevant ENABLE_* flags in .env.local when enabling services. Contact and auth also require MongoDB and an IP salt. Public URL and analytics ID are optional until configured. Revisit mandatory production flags as features ship. Health indicates application availability only.
+- Main and PR CI is configured. Local branch remains master. No GitHub remote was available.
+
+## Phase 2 · 16 December 2026
+
+- Owner-editable accents in src/app/globals.css remain #2345ED and #91AFFF. Light muted text is #65656F for more contrast. The shell uses the existing Geist fonts, 4px spacing scale and 1120px responsive grid. The header offers light, dark and system with next-themes local persistence. No theme API or credentials.
+- The blue geometric figure is a temporary illustration for the shell. Its three shapes use projected cross sections of mathematical curves. The approved project material is still needed for the planned interactive cutaway. The role and introductory line are draft copy. Availability follows the supplied spec. Configure verified details in src/content/site.ts. Omit unconfirmed email, social and résumé links.
+- Work, About and Contact open previews until public routes ship in Phase 4. The command palette supports navigation and theme changes. Published project search and additional actions remain in Phase 9.
+- Added exact versions next-themes 0.4.6, Radix Dialog 1.3.4 and Toggle Group 1.2.4, cmdk 1.1.1, Motion 15.0.3, Lucide React 1.92.0 and Playwright Test 1.66.0. Browser verification uses installed Chrome on localhost. No additional CI requirement.
