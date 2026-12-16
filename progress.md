@@ -1,12 +1,12 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_2
+- Current phase: phase_3
 - Status: awaiting_review
-- Last approved phase: phase_1
-- Next action: await explicit Phase 2 approval before Phase 3
+- Last approved phase: phase_2
+- Next action: await explicit Phase 3 approval before Phase 4
 - Last updated: 2026-12-16
-- Remaining phases: phase_2 through phase_11
+- Remaining phases: phase_3 through phase_11
 - Open blockers: none recorded
 
 ## Phase history
@@ -118,3 +118,43 @@ Saved [profile and stack](docs/owner-content.md) and [complete project notes](do
 ### Phase 2 — Approved 2026-12-16 18:29 WAT
 
 Owner instructed “Proceed to phase 3”. Phase 2 approved.
+### Phase 3 — Started 2026-12-16 18:29 WAT
+
+Phase 2 committed as 11f56f3. Reviewed prior changes, project notes, existing environment validation, tests and app. Preserved mixed owner edits in decisions and workflow files. No local environment file.
+
+### Phase 3 — Data verification 2026-12-16 18:36 WAT
+
+- Git reconciliation correction. An intervening commit 342db43 (Pivot) already contained Phase 2 source, notes and workflow changes. Commit 11f56f3 recorded only Phase 2 approval. No owner changes reverted.
+- Added src/lib/db.ts, src/lib/projects/{public,admin}.ts, src/models/{project,contact-message,rate-limit}.ts, src/schemas/{project,contact}.ts, scripts/{development-projects,seed}.ts, tests/{database,project}.test.ts. Updated package.json, pnpm-lock.yaml, pnpm-workspace.yaml, docs/decisions.md and progress.md. No UI or endpoint changes.
+- pnpm initially reported ignored dependency scripts. Explicitly skipped both postinstalls and verified pnpm install --frozen-lockfile. Fixed recursive schema typing and URL parsing for the local cover. MongoDB exceeded its initial ten-second startup limit. Increased launch allowance to 90 seconds and verified a clean run.
+- pnpm typecheck passed. pnpm test passed 21/21 across six files. pnpm build passed with six static outputs. Actual MongoDB verified unique project slugs, status/order and inbox indexes, rate key uniqueness and TTL settings, insert-only seed behavior, retained edits, published-only access, admin guard and ordered featured limit. Vitest mocks the Next cache tag function and server-only marker. No live cache invalidation or Auth.js integration in this phase.
+- Independent pnpm seed CLI smoke test using a fresh temporary portfolio_dev database inserted 4 then 0. Both disposable instances shut down. No production or persistent database seeded.
+- pnpm exec playwright test --reporter=list passed 1/1 on Chrome against the existing development server. No remote CI run performed.
+
+#### Review from the workspace
+
+Use Node 24, pnpm 11.25.0, network access for packages, the first MongoDB binary download and Google Fonts. No Atlas credentials needed for tests.
+
+~~~powershell
+Set-Location .\olamosob-portfolio
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd typecheck
+pnpm.cmd test
+pnpm.cmd build
+~~~
+
+Expect 21 passing tests including a double seed and index checks. Optional persistent seed only with a dedicated local MongoDB listening on port 27017. In a fresh PowerShell session from the repo run
+
+~~~powershell
+$env:MONGODB_URI = 'mongodb://127.0.0.1:27017/portfolio_dev'
+pnpm.cmd seed
+pnpm.cmd seed
+~~~
+
+Expect 4 then 0 inserts on an empty database. For UI regression run pnpm.cmd dev --port 3000 if needed, then pnpm.cmd exec playwright test --reporter=list in a second terminal with Chrome installed. http://localhost:3000/ still shows the shell, http://localhost:3000/api/health still returns status ok. No project routes until Phase 4.
+
+- Status: awaiting_review. No Phase 3 blockers. Owner approval pending. No Phase 3 commit, push or deployment. After explicit approval record the instruction and date, reconcile Git changes and follow Phase_4.txt only. Persistent development configuration and missing owner content remain for later work.
+
+### Phase 3 — Approved 2026-12-16 20:30 WAT
+
+Owner instructed “Proceed to phase 4”. Phase 3 approved.
