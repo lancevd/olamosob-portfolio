@@ -10,25 +10,24 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
   if (!data) redirect("/dashboard/login");
   const { view } = await searchParams;
   if (view === "projects") redirect("/dashboard/projects");
-  const current = view === "messages" ? "Messages" : "Overview";
-  const home = current === "Overview";
+  if (view === "messages") redirect("/dashboard/messages");
   return <div className="desk-home">
-    <Sidebar current={current} unread={data.unread} />
+    <Sidebar current="Overview" unread={data.unread} />
     <div className="desk-body" id="content" tabIndex={-1}>
-      <p className="desk-path">Portfolio <span>/</span> {current}</p>
-      <h1>{home ? "Dashboard" : current}</h1>
-      {home && <div className="desk-stats">
+      <p className="desk-path">Portfolio <span>/</span> Overview</p>
+      <h1>Dashboard</h1>
+      <div className="desk-stats">
         <a href="/dashboard/projects">
           <FolderOpen aria-hidden />Total projects<ArrowUpRight aria-hidden />
           <strong>{data.projects}</strong>
         </a>
-        <a href="/dashboard?view=messages">
+        <a href="/dashboard/messages?status=new">
           <Mail aria-hidden />Unread messages<ArrowUpRight aria-hidden />
           <strong>{data.unread}</strong>
         </a>
-      </div>}
-      <div className={home ? "desk-panels" : undefined}>
-        {current !== "Messages" && <section>
+      </div>
+      <div className="desk-panels">
+        <section>
           <h2>Project overview</h2>
           {!data.items.length && <p className="desk-empty"><FolderOpen />No projects yet.</p>}
           {data.items.map(item => <div className="desk-row" key={item.slug}>
@@ -38,14 +37,14 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
             <small>{item.status}</small>
           </div>)}
           {data.projects > data.items.length && <p>Showing the first {data.items.length} projects.</p>}
-        </section>}
+        </section>
         <section>
-          <h2>Recent messages</h2>
+          <h2><a href="/dashboard/messages">Recent messages</a></h2>
           {!data.recent.length && <p className="desk-empty"><Inbox size={32} />No messages yet.</p>}
-          {data.recent.map(row => <article key={row.id}>
+          {data.recent.map(row => <article key={row.id}><a href={"/dashboard/messages/" + row.id}>
             <div className="desk-row"><strong>{row.name}</strong><small>{row.status}</small></div>
             <p>{row.excerpt}</p>
-          </article>)}
+          </a></article>)}
         </section>
       </div>
     </div>

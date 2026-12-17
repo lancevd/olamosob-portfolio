@@ -7,7 +7,7 @@ import { Logout } from "./controls";
 const links = [
   ["Overview", "/dashboard", LayoutDashboard],
   ["Projects", "/dashboard/projects", FolderOpen],
-  ["Messages", "/dashboard?view=messages", Inbox],
+  ["Messages", "/dashboard/messages", Inbox],
 ] as const;
 
 export function Sidebar({ current, unread }: { current: string; unread: number }) {

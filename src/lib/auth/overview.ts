@@ -10,7 +10,7 @@ export async function overview() {
   const [projects, unread, recent, items] = await Promise.all([
     ProjectModel.countDocuments(),
     ContactMessageModel.countDocuments({ status: "new" }),
-    ContactMessageModel.find().sort({ createdAt: -1 }).limit(3)
+    ContactMessageModel.find({ status: { $in: ["new", "read"] } }).sort({ createdAt: -1, _id: -1 }).limit(3)
       .select("name message status").lean(),
     ProjectModel.find().sort({ order: 1, slug: 1 }).limit(6).select("title slug status").lean(),
   ]);

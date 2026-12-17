@@ -1,12 +1,12 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_7
+- Current phase: phase_8
 - Status: awaiting_review
-- Last approved phase: phase_6
-- Next action: await explicit Phase 7 approval before Phase 8
+- Last approved phase: phase_7
+- Next action: await explicit Phase 8 approval before Phase 9
 - Last updated: 2026-12-17
-- Remaining phases: phase_7 through phase_11
+- Remaining phases: phase_8 through phase_11
 - Open blockers: none
 
 ## Phase history
@@ -299,3 +299,24 @@ Added project read/write, version checks, published validation, ordering, immedi
 - After the owner instructed continuation, rechecked for an existing CORS policy and added only the proposed localhost:3000 PUT permission for Content-Type and If-None-Match to the previously unconfigured bucket. ENABLE_STORAGE=true in ignored .env.local. Verified the policy by readback and signed preflight HTTP 204 with the requested origin. Production origins are not enabled. No second image upload performed. The signed PUT and browser permission check were verified separately.
 - Rebuilt with the configured published projects after isolated testing. Confirmed local /work 200, /dashboard/login 200, /dashboard/projects 307 signed out and anonymous upload presign 401. No test data written to the portfolio database. No code pushed or deployed. Phase 7 uncommitted pending approval.
 - Local owner handoff above remains current. Media tab supports file selection and drop after entering alt text. Use a genuine image for any further upload. No remaining Phase 7 blockers. Await owner approval before Phase 8.
+
+### Phase 7 — Approved 2026-12-17
+
+Owner instructed “Proceed to phase 8”. Phase 7 already committed as afdde2c. Clean working tree at entry.
+
+### Phase 8 — Started 2026-12-17
+
+Reuse MongoDB contactmessages, existing session and JSON/origin guards, responsive sidebar and dashboard overview. Preserve owner edits. Only temporary database for inbox test writes.
+
+### Phase 8 — Inbox checkpoint 2026-12-17
+
+- Added list and detail pages, status actions and mailto links, updated sidebar, overview and authenticated endpoints. Newest first with 20 messages per page. Manual read state and archive restoration to read. The dashboard excludes archived excerpts.
+- Initial typecheck found a Mongoose filter inference issue. Narrowed the status array and reran successfully. pnpm.cmd build passed with 28 outputs. pnpm.cmd test --maxWorkers=2 passed 45/45 including five new inbox tests. Isolated production Chrome check in progress.
+
+### Phase 8 — Review instructions and test evidence 2026-12-17
+
+- Changes in src/app/dashboard/messages, dashboard/page.tsx and sidebar.tsx, src/app/api/admin/messages, src/lib/messages, src/lib/auth/overview.ts, tests/messages.test.ts, scripts/check-admin.mjs, scripts/check-inbox.mjs, docs/decisions.md and progress.md.
+- Final pnpm.cmd typecheck passed. pnpm.cmd test --maxWorkers=2 passed 46/46 across 12 files, now including pagination. node scripts/check-admin.mjs passed against a temporary production server and MongoDB. Chrome exercised real form code, sidebar navigation, search, filters, message privacy, status updates, unread and recent counts, archive, restore, delete and reply intent. The click was intercepted before OS handoff. No external email or live database test writes. pnpm.cmd exec playwright test --reporter=list --workers=1 --timeout=180000 passed 7/7. Anonymous local inbox returned a 307 redirect to login. Git diff check passed.
+- From olamosob-portfolio use pnpm.cmd dev --hostname localhost --port 3000 if stopped. The existing admin, contact and MongoDB configuration is sufficient. Visit http://localhost:3000/dashboard/messages after signing in. Open a genuine inquiry, search for the sender, mark read or unread and verify the count. Archive, filter Archived, restore and confirm it appears in Read. Reply by email should open a configured mail app. Send only if desired. Permanent deletion asks for confirmation.
+- To reproduce the full isolated workflow without changing real inquiries, run pnpm.cmd build then node scripts/check-admin.mjs with Chrome installed and local permission to run temporary MongoDB. Rebuild before serving the production artifact. No changes pushed or deployed. Phase 8 uncommitted until approved.
+- Final pnpm.cmd build after the isolated checks passed with 28 outputs using the configured public catalog. No blockers. Awaiting explicit Phase 8 approval.

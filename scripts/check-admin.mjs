@@ -1,3 +1,4 @@
+import { checkInbox } from "./check-inbox.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -31,7 +32,7 @@ try {
     windowsHide: true, stdio: ["ignore", "ignore", "pipe"],
     env: {
       ...process.env, NODE_ENV: "production", MONGODB_URI: mongo.getUri("portfolio_test"),
-      ADMIN_ORIGIN: origin, ENABLE_STORAGE: "false", ENABLE_AUTH: "true", ADMIN_EMAIL: email, ADMIN_PASSWORD_HASH: digest.replaceAll("$", "\\".repeat(expandsHash) + "$"),
+      ADMIN_ORIGIN: origin, ENABLE_CONTACT: "true", ENABLE_TURNSTILE: "false", ENABLE_STORAGE: "false", ENABLE_AUTH: "true", ADMIN_EMAIL: email, ADMIN_PASSWORD_HASH: digest.replaceAll("$", "\\".repeat(expandsHash) + "$"),
       IP_HASH_SALT: random(), AUTH_SECRET: random(), AUTH_URL: origin, NEXTAUTH_URL: origin,
     },
   });
@@ -175,6 +176,7 @@ try {
   await menu.click();
   await sidebar.getByText("Messages").click();
   await expect(page.getByRole("heading", { name: "Messages", exact: true })).toBeVisible();
+  await checkInbox(page, browser, origin);
   await menu.click();
   await expect(sidebar).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
