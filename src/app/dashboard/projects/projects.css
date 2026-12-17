@@ -1,0 +1,57 @@
+.manage { min-width:0; }
+.manage-head,.project-search,.project-tools,.edit-actions,.edit-tabs,.rich-tools,.file-row,.preview-bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.manage-head,.preview-bar { justify-content:space-between; }
+.manage-head { margin-bottom:22px; }
+.manage-head h1 { margin:0; }
+.manage .button,.manage button,.manage select,.preview-bar a { padding:10px 15px; font-size:14px; font-weight:550; border-radius:9px; }
+.manage button:not(.primary),.manage select,.preview-bar a { background:var(--surface); border:1px solid var(--border); }
+.manage button:disabled { opacity:.42; cursor:default; }
+.manage button:enabled:hover,.manage button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); }
+.manage .primary:enabled:hover { color:var(--on-accent); filter:brightness(1.1); }
+.project-search input { flex:1 1 240px; }
+.manage-note,.manage [role=status] { font-size:14px; margin-block:12px; color:var(--muted); }
+.manage [role=status]:not(:empty) { color:var(--accent); font-weight:550; }
+.project-list,.edit-panel { border:1px solid var(--border); background:var(--surface); border-radius:16px; }
+.project-list > li { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:16px; align-items:center; padding:20px; }
+.project-list > li + li { border-top:1px solid var(--border); }
+.project-list [draggable=true] > svg { cursor:grab; color:var(--muted); }
+.project-name { font-weight:600; overflow-wrap:anywhere; }
+.project-name small { display:block; font-weight:400; color:var(--muted); }
+.state { display:inline-flex; align-items:center; padding:5px 10px; background:var(--bg); border:1px solid var(--border); color:var(--muted); border-radius:25px; text-transform:capitalize; font-size:13px; }
+.state.published { color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,var(--surface)); }
+.project-tools { gap:4px; }
+.project-tools button,.project-tools a { padding:10px; }
+.edit-actions { position:sticky; top:0; z-index:2; padding:12px 0; background:var(--bg); }
+.edit-actions p { flex-basis:100%; margin:0; }
+.edit-tabs { margin:12px 0 20px; }
+.edit-panel,.media-field { padding:clamp(14px,3vw,30px); display:grid; grid-template-columns:minmax(0,1fr); gap:22px; }
+.field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:end; }
+.edit-panel label,.media-field legend { font-weight:550; font-size:14px; }
+.edit-panel label::first-letter,.edit-panel h2 { text-transform:capitalize; }
+.edit-panel input { min-width:0; font-weight:400; font-size:16px; border-color:var(--border); }
+.edit-panel .feature-box { display:flex; align-items:center; }
+.feature-box input { width:18px; height:18px; }
+.media-field,.rich-box { border:1px solid var(--border); border-radius:10px; min-width:0; }
+.file-row label { flex:1 1 200px; }
+.drop { padding:18px; border:1px dashed var(--accent); border-radius:12px; }
+.rich-tools { padding:10px; gap:5px; border-bottom:1px solid var(--border); }
+.rich-tools button,.rich-tools select { font-size:13px; padding:7px; max-width:100%; }
+.rich-box .tiptap { min-height:130px; padding:18px; overflow-wrap:anywhere; }
+.rich-box :is(ul,ol) { list-style:revert; padding-left:2rem; }
+.rich-box h3 { font-weight:600; }
+.rich-box a { color:var(--accent); text-decoration:underline; }
+.rich-box blockquote { border-left:3px solid var(--accent); padding-left:1rem; }
+.manage .delete-project { margin-top:32px; color:var(--text); border-color:#de5050; }
+.preview-bar { position:sticky; top:0; background:var(--surface); z-index:4; padding:12px 5%; border-bottom:1px solid var(--border); }
+.live-preview { position:fixed; inset:0; z-index:10; background:var(--bg); overflow:auto; }
+@media(max-width:1060px) {
+  .project-list > li { grid-template-columns:auto minmax(0,1fr) auto; padding:14px; gap:10px; }
+  .project-tools { grid-column:2/-1; }
+}
+@media(max-width:640px) {
+  .field-grid { grid-template-columns:minmax(0,1fr); }
+  .edit-actions,.edit-tabs { gap:6px; }
+  .edit-actions button,.edit-tabs button { padding:8px; }
+  .edit-actions .state { display:none; }
+  .project-tools { grid-column:1/-1; }
+}

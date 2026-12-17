@@ -1,12 +1,12 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_6
+- Current phase: phase_7
 - Status: awaiting_review
-- Last approved phase: phase_5
-- Next action: await explicit Phase 6 approval before Phase 7
+- Last approved phase: phase_6
+- Next action: await explicit Phase 7 approval before Phase 8
 - Last updated: 2026-12-17
-- Remaining phases: phase_6 through phase_11
+- Remaining phases: phase_7 through phase_11
 - Open blockers: none
 
 ## Phase history
@@ -268,3 +268,34 @@ Owner requested a conventional sidebar dashboard. Retain authentication and real
 - Updated src/app/dashboard page, sidebar, controls, dashboard.css, src/lib/auth/overview.ts and scripts/check-admin.mjs. Persistent sidebar, active read-only views, linked counts, up to six project summaries, three recent messages and accessible mobile drawer. Editing and inbox management remain in later phases.
 - pnpm.cmd typecheck, pnpm.cmd test --maxWorkers=2 (37/37), pnpm.cmd build and node scripts/check-admin.mjs passed. Adjusted the isolated test hash for multiple environment files after an initial startup failure. Verified keyboard opening, Escape, focus restoration, active navigation, logout, desktop and mobile screenshots and four project links with owner content copied into temporary MongoDB. No live test writes. Public browser suite unchanged and not repeated for this sidebar revision.
 - Local sign-in now enabled (login page returned 200). Use existing credentials at http://localhost:3000/dashboard. Check Overview, Projects, Messages and Sign out. At phone width open navigation and close with Escape. No need to run setup again. Await approval.
+
+### Phase 6 — Approved 2026-12-17
+
+Owner instructed “Proceed to phase 7”. Phase 6 committed as 6fc5729.
+
+### Phase 7 — Started 2026-12-17
+
+Existing authenticated sidebar and overview, published readers and validated project schema in place. Storage settings absent. Requested owner input for live media check. Test writes limited to temporary MongoDB.
+
+### Phase 7 — Backend checkpoint
+
+Added project read/write, version checks, published validation, ordering, immediate invalidation, private preview, presign and R2 verification helpers. Extended atomic limiter for uploads. Owner will configure R2 and authorized one temporary upload and cleanup. Initial typecheck identified Mongoose conditional field typing, adjusted and pending retest.
+
+### Phase 7 — Verification checkpoint
+
+- Project editor and authenticated routes implemented. pnpm.cmd typecheck passed. pnpm.cmd test --maxWorkers=2 passed 40/40 after mocking the Next request boundary in the existing reader test. Tests include optimistic revision conflict, slug conflict, invalid publishing, CRUD, reorder, immediate invalidation, media type, size, 60/hour, byte verification and shared-reference cleanup.
+- pnpm.cmd build passed with 25 outputs. node scripts/check-admin.mjs passed using an isolated production process and temporary MongoDB. Fixed the test origin using validated ADMIN_ORIGIN and moved the interactive shared study layout out of a server action to fix the client manifest. Verified both private previews, anonymous denial, autosave, Tiptap persistence, deletion, search, reorder, feature, public slug change, Home and Work listings, unpublish and republish. First uncached missing detail can stream HTTP 200 with noindex, not-found view and no private content, then return 404. Chrome checks both.
+- R2 public URL corrected by owner. Bucket access succeeded. Preflight returned HTTP 403 and the authenticated bucket check returned NoSuchCORSConfiguration. No successful PUT. Awaiting configuration before verifying a real image.
+
+### Phase 7 — Local and storage results 2026-12-17
+
+- Changes span package.json and lockfile, .env.example and next.config.ts, project, media and upload schemas, model, storage and project handlers, session origin guard, limiter, dashboard project routes and sidebar, shared public study layout, tests/database.test.ts and tests/project-api.test.ts, scripts/check-admin.mjs, scripts/check-r2.ts, docs/r2.md, docs/decisions.md and progress.md.
+- Final pnpm.cmd typecheck and pnpm.cmd test --maxWorkers=2 passed 40/40. pnpm.cmd build passed (25 outputs). node scripts/check-admin.mjs passed including private drafts and public updates on an isolated server. Initial public Chrome run surfaced instant-navigation feedback on detail params. Marked detail navigation as allowed to block for publication checks before rendering the page. pnpm.cmd exec playwright test --reporter=list --workers=1 --timeout=180000 passed 7/7, including both 404s. Git diff check passed.
+- After bucket access checks confirmed the missing policy, used the authorized single live R2 object for node --conditions=react-server --import tsx scripts/check-r2.ts --storage-only with process-only ENABLE_STORAGE=true. Signed PUT returned 200, object dimensions and public bytes matched, and the temporary object was deleted. No portfolio database writes. Browser OPTIONS returned 403. Do not repeat the upload without new authorization. Use --preflight only for remaining checks.
+- Local review at http://localhost:3000/dashboard/projects uses existing admin login. If stopped run pnpm.cmd dev --hostname localhost --port 3000. Search for Eval Hive, open a project, try Preview and return to editor. Use genuine project content for new drafts since they save automatically. Publishing changes the live catalog. For disposable checks run pnpm.cmd build then node scripts/check-admin.mjs, then rebuild before starting production.
+
+### Phase 7 — Ready for review 2026-12-17
+
+- After the owner instructed continuation, rechecked for an existing CORS policy and added only the proposed localhost:3000 PUT permission for Content-Type and If-None-Match to the previously unconfigured bucket. ENABLE_STORAGE=true in ignored .env.local. Verified the policy by readback and signed preflight HTTP 204 with the requested origin. Production origins are not enabled. No second image upload performed. The signed PUT and browser permission check were verified separately.
+- Rebuilt with the configured published projects after isolated testing. Confirmed local /work 200, /dashboard/login 200, /dashboard/projects 307 signed out and anonymous upload presign 401. No test data written to the portfolio database. No code pushed or deployed. Phase 7 uncommitted pending approval.
+- Local owner handoff above remains current. Media tab supports file selection and drop after entering alt text. Use a genuine image for any further upload. No remaining Phase 7 blockers. Await owner approval before Phase 8.

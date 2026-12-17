@@ -6,7 +6,7 @@ import { Logout } from "./controls";
 
 const links = [
   ["Overview", "/dashboard", LayoutDashboard],
-  ["Projects", "/dashboard?view=projects", FolderOpen],
+  ["Projects", "/dashboard/projects", FolderOpen],
   ["Messages", "/dashboard?view=messages", Inbox],
 ] as const;
 

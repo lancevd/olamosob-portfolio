@@ -1,6 +1,5 @@
 import "server-only";
 import { Fragment, type ReactNode } from "react";
-import Image from "next/image";
 import { common, createLowlight } from "lowlight";
 import { richTextSchema, type RichText } from "@/schemas/project";
 
@@ -46,7 +45,7 @@ function render(node: RichText["content"][number], index: number): ReactNode {
     case "blockquote": return <blockquote key={index}>{children}</blockquote>;
     case "horizontalRule": return <hr key={index}/>;
     case "image": return attrs?.src && attrs.alt ?
-      <Image key={index} className="inline-image" src={attrs.src} alt={attrs.alt} width={960} height={600} unoptimized /> : null;
+      <img loading="lazy" key={index} className="inline-image" src={attrs.src} alt={attrs.alt} width={960} height={600} /> : null;
   }
 }
 

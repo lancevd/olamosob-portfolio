@@ -12,7 +12,7 @@ async function ensureIndexes() {
   await indexes;
 }
 
-export async function takeAttempt(key: string, windowMs: number) {
+export async function takeAttempt(key: string, windowMs: number, limit = 5) {
   await connectDB();
   await ensureIndexes();
   const now = new Date();
@@ -22,10 +22,10 @@ export async function takeAttempt(key: string, windowMs: number) {
     { key },
     [{ $set: {
       expiresAt: { $cond: [expired, new Date(now.getTime() + windowMs), "$expiresAt"] },
-      count: { $cond: [expired, 1, { $min: [6, { $add: ["$count", 1] }] }] },
+      count: { $cond: [expired, 1, { $min: [limit + 1, { $add: ["$count", 1] }] }] },
     } }],
     { upsert: true, returnDocument: "after", updatePipeline: true, setDefaultsOnInsert: false },
   ).lean();
   if (!row) throw new Error("Rate limit unavailable");
-  return row.count <= 5 ? 0 : Math.max(1, Math.ceil((row.expiresAt.getTime() - now.getTime()) / 1000));
+  return row.count <= limit ? 0 : Math.max(1, Math.ceil((row.expiresAt.getTime() - now.getTime()) / 1000));
 }

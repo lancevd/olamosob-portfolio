@@ -9,7 +9,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
   const data = await overview();
   if (!data) redirect("/dashboard/login");
   const { view } = await searchParams;
-  const current = view === "projects" ? "Projects" : view === "messages" ? "Messages" : "Overview";
+  if (view === "projects") redirect("/dashboard/projects");
+  const current = view === "messages" ? "Messages" : "Overview";
   const home = current === "Overview";
   return <div className="desk-home">
     <Sidebar current={current} unread={data.unread} />
@@ -17,7 +18,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
       <p className="desk-path">Portfolio <span>/</span> {current}</p>
       <h1>{home ? "Dashboard" : current}</h1>
       {home && <div className="desk-stats">
-        <a href="/dashboard?view=projects">
+        <a href="/dashboard/projects">
           <FolderOpen aria-hidden />Total projects<ArrowUpRight aria-hidden />
           <strong>{data.projects}</strong>
         </a>
@@ -38,14 +39,14 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
           </div>)}
           {data.projects > data.items.length && <p>Showing the first {data.items.length} projects.</p>}
         </section>}
-        {current !== "Projects" && <section>
+        <section>
           <h2>Recent messages</h2>
           {!data.recent.length && <p className="desk-empty"><Inbox size={32} />No messages yet.</p>}
           {data.recent.map(row => <article key={row.id}>
             <div className="desk-row"><strong>{row.name}</strong><small>{row.status}</small></div>
             <p>{row.excerpt}</p>
           </article>)}
-        </section>}
+        </section>
       </div>
     </div>
   </div>;

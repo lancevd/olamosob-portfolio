@@ -14,6 +14,7 @@ import { cacheTag } from "next/cache";
 const requireAdmin = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/guard", () => ({ requireAdmin }));
 vi.mock("server-only", () => ({}));
+vi.mock("next/server", () => ({ connection: async () => {} }));
 vi.mock("next/cache", () => ({ cacheTag: vi.fn() }));
 
 let mongo: MongoMemoryServer;

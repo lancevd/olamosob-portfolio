@@ -95,3 +95,33 @@ export const projectInputSchema = z.preprocess((value) => {
 }, projectSchema);
 
 export type Project = z.infer<typeof projectSchema>;
+
+export const editableSchema = projectSchema.extend({
+  tagline: z.string().trim().max(140),
+  role: z.string().trim(),
+  ownership: z.string().trim(),
+  cover: mediaSchema.optional(),
+});
+export type Editable = z.infer<typeof editableSchema>;
+export type RecordData = Editable & { id: string; revision: number };
+export const sectionNames = Object.keys(sectionsSchema.shape) as (keyof Editable["sections"])[];
+
+export function blankProject(): Editable {
+  return {
+    title: "", slug: "", tagline: "", status: "draft", order: 0, featured: false, year: null,
+    role: "", ownership: "", stack: [], links: {}, gallery: [], metrics: [], seo: {},
+    sections: sectionsSchema.parse(Object.fromEntries(sectionNames.map(key =>
+      [key, { type: "doc", content: [{ type: "paragraph" }] }]))),
+  };
+}
+
+export const publishSchema = projectSchema.superRefine((project, ctx) => {
+  function meaningful(n: RichNode): boolean {
+    return !!n.text?.trim() || n.type === "image" || !!n.content?.some(meaningful);
+  }
+  for (const key of sectionNames) {
+    if (!project.sections[key].content.some(meaningful)) {
+      ctx.addIssue({ code: "custom", path: ["sections", key], message: "Add content before publishing" });
+    }
+  }
+});

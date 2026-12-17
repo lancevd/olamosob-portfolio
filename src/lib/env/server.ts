@@ -10,6 +10,7 @@ const serverSchema = z.object({
   ENABLE_TURNSTILE: flag,
   MONGODB_URI: z.url({ protocol: /^mongodb(\+srv)?$/ }).optional(),
   IP_HASH_SALT: required.optional(),
+  ADMIN_ORIGIN: z.url({ protocol: /^https?$/ }).refine(value => new URL(value).origin === value).optional(),
   ADMIN_EMAIL: z.email().optional(),
   ADMIN_PASSWORD_HASH: z.string().regex(/^\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}$/).optional(),
   AUTH_SECRET: required.min(32).optional(),
