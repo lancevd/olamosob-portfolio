@@ -218,6 +218,7 @@ pages:
     note: all routes noindex, protected, never in sitemap
     routes:
       - route: /dashboard/login
+      - route: /dashboard/resume
       - route: /dashboard
         content: counts (projects, unread messages) and recent messages
       - route: /dashboard/projects
@@ -251,8 +252,8 @@ content:
       role: TODO
       company: TODO
   resume:
-    file: public/resume.pdf # owner supplies the PDF; committed to the repo
-    download_name: TODO
+    file: /resume.pdf # owner publishes the PDF from /dashboard/resume to R2
+    download_name: Olamide-Winner-Mosobalaje-Resume.pdf
 
 # ---------------------------------------------------------------------
 # 7. DATA MODELS (Mongoose)
@@ -560,7 +561,7 @@ repo_structure: |
     content/site.ts      typed site content
   scripts/seed.ts        seeds placeholder projects
   tests/
-  public/resume.pdf
+  src/app/resume.pdf/route.ts
   .github/workflows/ci.yml
   .env.example
   README.md

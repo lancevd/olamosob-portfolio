@@ -9,7 +9,7 @@ import type { Media } from "@/schemas/project";
 
 const owned = /^projects\/\d{4}\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(png|jpg|webp|avif)$/;
 
-function storage() {
+export function storage() {
   const env = readServerEnv(process.env);
   if (env.ENABLE_STORAGE !== "true") throw new Error("Storage unavailable");
   const client = new S3Client({

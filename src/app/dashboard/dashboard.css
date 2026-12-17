@@ -70,3 +70,13 @@
   .desk-stats { gap:12px; }
   .desk-stats strong { font-size:36px; }
 }
+
+.live-preview .study-title,.desk .study-title { color:inherit; }
+.resume-manager { max-width:720px; }
+.resume-manager > p { line-height:1.65; color:var(--muted); margin-top:16px; }
+.resume-manager label { margin-top:24px; font-size:14px; font-weight:550; }
+.resume-manager input { min-width:0; padding:24px; border:1px dashed var(--accent); cursor:pointer; }
+.resume-manager input::file-selector-button { padding:8px 12px; margin-right:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; cursor:pointer; }
+.resume-manager button:disabled { opacity:.55; cursor:default; }
+.resume-current { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.resume-manager [role=alert] { color:var(--accent); }

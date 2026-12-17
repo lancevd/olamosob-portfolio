@@ -27,6 +27,20 @@ const digest = await hash(password, 10);
 const mongo = await MongoMemoryServer.create({ instance: { launchTimeout: 90000 } });
 let server, browser;
 try {
+  const { ownerProjects } = await tsImport("./owner-projects.ts", import.meta.url);
+  if (process.argv.includes("--build")) {
+    const uri = mongo.getUri("portfolio_build");
+    const buildDB = await mongoose.createConnection(uri).asPromise();
+    try {
+      await buildDB.collection("projects").insertMany(ownerProjects());
+    } finally { await buildDB.close(); }
+    const build = spawn(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
+      windowsHide: true, stdio: "inherit",
+      env: { ...process.env, MONGODB_URI: uri, ENABLE_STORAGE: "false" },
+    });
+    const [status] = await once(build, "exit");
+    if (status !== 0) throw new Error("Isolated build failed");
+  }
   listener.close();
   server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port], {
     windowsHide: true, stdio: ["ignore", "ignore", "pipe"],
@@ -50,6 +64,7 @@ try {
   }
   const api = () => page.request.get("/api/admin/overview");
   expect((await api()).status()).toBe(401);
+  expect((await page.request.put("/api/admin/resume")).status()).toBe(401);
   const login = await page.goto("/dashboard");
   expect(page.url()).toBe(origin + "/dashboard/login");
   expect(login.headers()["x-robots-tag"]).toContain("noindex");
@@ -75,13 +90,19 @@ try {
   const home = await page.reload();
   expect(home.headers()["cache-control"]).toContain("no-store");
   expect(home.headers()["x-robots-tag"]).toContain("noindex");
-  const { ownerProjects } = await tsImport("./owner-projects.ts", import.meta.url);
   const projects = ownerProjects();
   const db = await mongoose.createConnection(mongo.getUri("portfolio_test")).asPromise();
   try {
     await db.collection("projects").insertMany(projects);
   } finally {
     await db.close();
+  }
+  if (process.argv.includes("--public")) {
+    const suite = spawn(process.execPath, ["node_modules/@playwright/test/cli.js", "test", "--workers=1", "--reporter=list"], {
+      windowsHide: true, stdio: "inherit", env: { ...process.env, PORTFOLIO_TEST_PORT: port },
+    });
+    const [status] = await once(suite, "exit");
+    if (status !== 0) process.exitCode = 1;
   }
   await page.reload();
   for (const project of projects) {
@@ -90,6 +111,9 @@ try {
   await page.screenshot({ path: ".next/dashboard-desktop.png" });
   const sidebar = page.getByRole("navigation");
   await expect(sidebar).toBeVisible();
+  await sidebar.getByText("Résumé").click();
+  await expect(page.getByRole("heading", { name: "Résumé", exact: true })).toBeVisible();
+  await expect(page.getByText("Enable Cloudflare R2 to manage your PDF.")).toBeVisible();
   await sidebar.getByText("Projects").click();
   await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
   await expect(sidebar.getByText("Projects")).toHaveAttribute("aria-current", "page");
@@ -149,6 +173,11 @@ try {
       expect(response.status()).toBe(200);
       expect(html).toContain(live.tagline);
     }
+    await anonymous.goto("/about");
+    await anonymous.getByLabel("Open commands").click();
+    await anonymous.getByRole("combobox").fill("isolated-publication-check");
+    await expect(anonymous.getByRole("option", { name: /Nimmart/ })).toHaveCount(expected === 200 ? 1 : 0);
+    await anonymous.keyboard.press("Escape");
     for (const path of ["/", "/work"]) {
       const listing = await (await anonymous.request.get(path)).text();
       expect(listing.includes("/work/isolated-publication-check")).toBe(expected === 200);

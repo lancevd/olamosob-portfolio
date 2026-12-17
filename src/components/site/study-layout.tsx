@@ -3,7 +3,7 @@ import { Cutaway } from "@/components/site/cutaway";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Artwork, External, Stack } from "@/components/site/projects";
-
+import { Shared } from "./project-motion";
 
 const sections = ["problem", "audience", "architecture", "decisions", "challenges", "results"] as const;
 
@@ -16,7 +16,7 @@ export function StudyLayout({ project, next, sectionsContent }: { sectionsConten
     ? flows[slug as keyof typeof flows] : null;
   return <div className="wrap inner study">
     <Link className="inline-link" href="/work"><ArrowLeft size={17}/> All work</Link>
-    <h1>{project.title}<span>.</span></h1>
+    <h1><Shared slug={slug} part="title"><span className="study-title">{project.title}</span></Shared><span>.</span></h1>
     <p className="intro">{project.tagline}</p>
     <div className="meta">
       <span>{[project.role, project.ownership, project.year].filter(Boolean).join(" / ")}</span>
@@ -26,7 +26,7 @@ export function StudyLayout({ project, next, sectionsContent }: { sectionsConten
       {links.video && <External href={links.video}>Watch demo</External>}
     </div>
     <Stack items={project.stack}/>
-    {project.cover && <div className="cover"><Artwork media={project.cover} wide /></div>}
+    {project.cover && <Shared slug={slug} part="cover"><div className="cover"><Artwork media={project.cover} wide /></div></Shared>}
     {project.cover?.key.startsWith("concept/") && <p className="eyebrow">Concept illustration</p>}
     {!!metrics.length && <dl className="metrics">{metrics.map(({ label, value, note }) =>
       <div key={label}><dt>{label}</dt><dd>{value}</dd>{note && <dd className="note">{note}</dd>}</div>)}</dl>}

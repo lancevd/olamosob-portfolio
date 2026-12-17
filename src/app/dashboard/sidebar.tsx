@@ -1,13 +1,14 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, FolderOpen, Inbox, LayoutDashboard, Menu, X } from "lucide-react";
+import { ArrowUpRight, FileText, FolderOpen, Inbox, LayoutDashboard, Menu, X } from "lucide-react";
 import { Logout } from "./controls";
 
 const links = [
   ["Overview", "/dashboard", LayoutDashboard],
   ["Projects", "/dashboard/projects", FolderOpen],
   ["Messages", "/dashboard/messages", Inbox],
+  ["Résumé", "/dashboard/resume", FileText],
 ] as const;
 
 export function Sidebar({ current, unread }: { current: string; unread: number }) {

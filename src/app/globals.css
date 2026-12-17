@@ -48,7 +48,7 @@ header { border-bottom:1px solid var(--border); }
 .bar nav { position:absolute; left:50%; transform:translateX(-50%); gap:28px; }
 button,[cmdk-item] { cursor:pointer; }
 .button,.themes button { border-radius:var(--sm); justify-content:center; min-height:40px; font-weight:500; font-size:15px; gap:10px; transition:transform 160ms var(--ease); }
-.button:active,.themes button:active { transform:scale(.97); }
+.button:active,.themes button:active { transform:scale(.98); }
 nav .button:hover,footer a:hover,.menu:hover,.close:hover { color:var(--accent); }
 .tools { gap:16px; }
 .search { color:var(--muted); min-width:32px; }
@@ -98,7 +98,7 @@ footer a { gap:8px; }
 [cmdk-input] { padding:12px; width:100%; background:var(--bg); border:1px solid var(--border); border-radius:var(--sm); }
 [cmdk-list] { overflow:auto; max-height:50dvh; }
 [cmdk-group-heading],[cmdk-empty] { font-size:13px; padding:12px 8px; color:var(--muted); }
-[cmdk-item] { text-transform:capitalize; }
+[cmdk-item] { cursor:pointer; }
 [cmdk-item][data-selected=true] { color:var(--on-accent); background:var(--accent); }
 @media (max-width:900px) {
   kbd { display:none; }

@@ -1,12 +1,12 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_8
-- Status: awaiting_review
-- Last approved phase: phase_7
-- Next action: await explicit Phase 8 approval before Phase 9
+- Current phase: phase_9
+- Status: approved
+- Last approved phase: phase_9
+- Next action: begin Phase 10
 - Last updated: 2026-12-17
-- Remaining phases: phase_8 through phase_11
+- Remaining phases: phase_10 through phase_11
 - Open blockers: none
 
 ## Phase history
@@ -231,7 +231,7 @@ Owner revised delivery to the private dashboard only, supplied public email olam
 
 ### Phase 5 — Revised milestone 2026-12-17 10:06 WAT
 
-- Status: awaiting_review. Owner removed automated email. Previous Resend handoff is obsolete. Updated portfolio_spec.yaml, portfolio_workflow.yml and Phase_5, Phase_8, Phase_10 and Phase_11 instructions accordingly. The site displays olamosob@gmail.com on Contact and in the footer. No email credentials required.
+- Status: approved. Owner removed automated email. Previous Resend handoff is obsolete. Updated portfolio_spec.yaml, portfolio_workflow.yml and Phase_5, Phase_8, Phase_10 and Phase_11 instructions accordingly. The site displays olamosob@gmail.com on Contact and in the footer. No email credentials required.
 - Normal local dev uses the configured cluster and database portfolio. Four projects verified by readback in portfolio.projects and browser. No publication dates, fabricated years or test submissions stored. API enabled using ignored .env.local. New messages go to portfolio.contactmessages for the private Phase 8 inbox. No inbox UI or unauthenticated message reads added.
 - Changes since previous checkpoint include owner-projects.ts, briefs.ts, development-projects.ts, project schema and media, case-study links, DB selection, contact route, storage, schema and model, site configuration, tests, E2E checks, docs/decisions.md and progress.md. Removed the unused email adapter and settings.
 - pnpm typecheck passed. pnpm test --maxWorkers=2 passed 34/34 after omitting missing application URLs. pnpm build passed with 15 static outputs including all four studies. A concurrent browser run reported a development prerender warning. A clean pnpm exec playwright test --reporter=list --workers=1 --timeout=180000 passed 7/7. Git diff check passed. Normal GET /api/contact verified enabled and signed. Contact writes tested with temporary MongoDB and browser interception only.
@@ -320,3 +320,38 @@ Reuse MongoDB contactmessages, existing session and JSON/origin guards, responsi
 - From olamosob-portfolio use pnpm.cmd dev --hostname localhost --port 3000 if stopped. The existing admin, contact and MongoDB configuration is sufficient. Visit http://localhost:3000/dashboard/messages after signing in. Open a genuine inquiry, search for the sender, mark read or unread and verify the count. Archive, filter Archived, restore and confirm it appears in Read. Reply by email should open a configured mail app. Send only if desired. Permanent deletion asks for confirmation.
 - To reproduce the full isolated workflow without changing real inquiries, run pnpm.cmd build then node scripts/check-admin.mjs with Chrome installed and local permission to run temporary MongoDB. Rebuild before serving the production artifact. No changes pushed or deployed. Phase 8 uncommitted until approved.
 - Final pnpm.cmd build after the isolated checks passed with 28 outputs using the configured public catalog. No blockers. Awaiting explicit Phase 8 approval.
+
+### Phase 8 — Approved 2026-12-17
+
+Owner instructed “Proceed to phase 9”. Phase 8 already committed as 6a31c2c. Clean working tree at entry.
+
+### Phase 9 — Started 2026-12-17
+
+Inspected the public shell, project readers, layouts, cards, study and theme styles, dependencies, testing and installed Next.js view transition guide. Next 16.5.2 and React 19.3.1 support ViewTransition directly. Reusing Radix, cmdk, existing motion primitives and published catalog. No new dependency planned.
+
+### Phase 9 — Scope and implementation checkpoint
+
+Initial public layout, transition pair and palette integration compiled. Owner supplied GitHub lancevd and LinkedIn winner-mosob and requested PDF upload from the dashboard. Implementing that specific addition in Phase 9. The real PDF will be supplied by the owner. No production test files or placeholder links.
+
+### Phase 9 — Résumé checkpoint
+
+Added owner profile URLs, dashboard PDF upload and removal, a public download route and conditional links. Uses existing R2 configuration and pdf-lib for validation. Corrected the initial SDK stream typing issue. Production build passed with 31 outputs. Typecheck and 50/50 unit and integration tests passed including in-memory PDF lifecycle and keyboard search. No real PDF supplied or published. Browser checks in progress.
+
+### Phase 9 — Browser evidence and connectivity 2026-12-17
+
+- Current owner database order starts with TenurePage and includes an uploaded TenurePage screenshot. Preserved these changes. Updated tests to follow the actual card title and URL rather than assume Nimmart is first. Standardized card aspect ratio and prioritized full case covers. Observed zero layout shifts in a local desktop Chrome sample on Home, Work and TenurePage. This is not the Phase 10 Lighthouse or field measurement.
+- Four focused Chrome checks passed against the configured catalog, including authenticated-free project navigation, paired cover and title animation events, reduced motion and missing View Transitions API. Verified missing /resume.pdf returns 404 and unauthenticated PDF writes return 401. No real résumé supplied.
+- The full public suite first encountered a slow remote cover and a suspended browser network. A repeat then lost Atlas access. Stopped that stalled run. Read-only connection checks reported TLS internal alerts from all three nodes. Owner asked to check current IP access. No credentials or network rules changed. Database-backed features can be unavailable on normal localhost until connectivity returns.
+- pnpm.cmd typecheck and pnpm.cmd test --maxWorkers=2 passed 51/51 including dashboard confirmation. An isolated Chrome run verified admin, draft visibility and inbox workflows, and showed the documented streamed not-found status for cold requests. Updated the public missing-route test to check noindex and absent project content before requiring HTTP 404 on follow-up.
+
+### Phase 9 - Ready for review 2026-12-17
+
+- Updated src/components/site, public layout, About, styles and src/content/site.ts for published project search, keyboard navigation, motion, social profiles and conditional downloads. Added dashboard/resume, api/admin/resume, resume.pdf, src/lib/resume.ts and storage support. Updated portfolio_spec.yaml, docs/decisions.md, package files, tests, e2e, playwright.config.ts and scripts/check-admin.mjs.
+- pnpm.cmd typecheck and pnpm.cmd test --maxWorkers=2 passed with 51 tests. node scripts/check-admin.mjs --build --public passed a production build (31 outputs), 11 Chrome checks and protected project, publication, search visibility, session and inbox checks with disposable MongoDB and the supplied briefs. No live data writes. git diff --check passed. Lint and formatting skipped per owner. Full Lighthouse measurement and cookie consent remain Phase 10.
+- Earlier live build and four motion checks passed. Sampled desktop layout shifts were zero on Home, Work and TenurePage. Later Atlas TLS failures persisted through a read-only retry at 20:15 WAT. Verify Atlas network access and run pnpm.cmd build against the normal catalog before serving production. The last build used isolated data. Normal dev settings unchanged.
+- From olamosob-portfolio run pnpm.cmd dev --hostname localhost --port 3000 if stopped. Visit http://localhost:3000/work. Open header search, Escape returns focus. Use Ctrl/Cmd+K, type Eval Hive and press Enter to open the case study. Open a project by card and repeat with reduced motion enabled to skip the transition.
+- With Atlas and R2 connected, sign in at http://localhost:3000/dashboard/resume and confirm upload of a real unencrypted PDF up to 3 MiB. Check Home, About, footer, palette and /resume.pdf download. Replace or remove only when intended. PDF lifecycle tested with in-memory storage. No real PDF supplied or uploaded. Await Phase 9 approval before committing or starting Phase 10.
+
+### Phase 9 approval 2026-12-17
+
+Owner directed "Proceed to phase 10". Read-only Atlas retry confirmed four published projects.

@@ -23,18 +23,17 @@ export const siteSchema = z.object({
   stackLine: z.array(text),
   aboutShort: text,
   testimonials: z.array(z.object({ quote: text, name: text, role: text, company: text })),
-  resume: z.object({ file: z.literal("/resume.pdf"), downloadName: text }).optional(),
 });
 
 export type Site = z.infer<typeof siteSchema>;
 
-// TODO: Supply verified links, PDF and testimonials.
+// Testimonials appear only after the owner supplies them.
 export const site = siteSchema.parse({
   name: "Olamide Winner Mosobalaje",
   title: "Full-stack Developer",
   location: "Nigeria",
   email: "olamosob@gmail.com",
-  socials: {},
+  socials: { github: "https://github.com/lancevd", linkedin: "https://www.linkedin.com/in/winner-mosob/" },
   hero: {
     headline: "Full-stack Developer",
     subhead: "I design interfaces and build the systems behind them, from learning platforms to marketplaces.",

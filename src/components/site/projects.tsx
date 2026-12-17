@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProjectImage, Shared, Spotlight } from "./project-motion";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import type { Media, Project } from "@/schemas/project";
@@ -6,7 +6,8 @@ import { Filter } from "./filter";
 
 export function Artwork({ media, wide = false }: { media: Media; wide?: boolean }) {
   return (
-    <Image className="art" src={media.url} alt={media.alt} width={media.width} height={media.height}
+    <ProjectImage className="art" src={media.url} alt={media.alt} width={media.width} height={media.height}
+      loading={wide ? "eager" : "lazy"} fetchPriority={wide ? "high" : "auto"}
       sizes={wide ? "(max-width: 1200px) 92vw, 1120px" : "(max-width: 760px) 92vw, 540px"}
       placeholder={media.blurDataURL ? "blur" : "empty"} blurDataURL={media.blurDataURL} unoptimized={!media.url.startsWith("/")} />
   );
@@ -28,8 +29,8 @@ export function Projects({ projects, filter = false }: { projects: Project[] | n
   const cards = projects.map((project) => (
     <article className="project" key={project.slug}>
       <Link href={`/work/${project.slug}`} className="project-link">
-        <div className="crop"><Artwork media={project.cover} /></div>
-        <h3>{project.title}<ArrowUpRight aria-hidden /></h3>
+        <Shared slug={project.slug} part="cover"><Spotlight><Artwork media={project.cover} /></Spotlight></Shared>
+        <h3><Shared slug={project.slug} part="title"><span>{project.title}</span></Shared><ArrowUpRight aria-hidden /></h3>
       </Link>
       <p>{project.tagline}</p>
       <Stack items={project.stack} />

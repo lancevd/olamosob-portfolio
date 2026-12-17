@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Toggle from "@radix-ui/react-toggle-group";
-import { Command } from "cmdk";
+import { Palette, type Summaries } from "./palette";
 import { ThemeProvider, useTheme } from "next-themes";
 import { ArrowRight, ArrowUpRight, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { brand, site } from "@/content/site";
+import { brand } from "@/content/site";
+import { ResumeAvailable, ResumeLink } from "./resume-link";
 
 const sections = ["Work", "About", "Contact"] as const;
 const modes = [["light", Sun], ["dark", Moon], ["system", Monitor]] as const;
@@ -33,9 +34,12 @@ function ThemeSwitch() {
 }
 
 function Navigation({ close }: { close?: () => void }) {
+  const segment = useSelectedLayoutSegment();
+  const active = sections.findIndex(name => name.toLowerCase() === segment);
   return (
-    <nav aria-label="Main">
-      {sections.map((name) => <Link className="button" key={name} href={"/" + name.toLowerCase()} onClick={close}>{name}</Link>)}
+    <nav aria-label="Main" data-active={active}>
+      {sections.map((name, index) => <Link className="button" key={name} href={"/" + name.toLowerCase()}
+        aria-current={active === index ? "page" : undefined} onClick={close}>{name}</Link>)}
     </nav>
   );
 }
@@ -45,45 +49,25 @@ export function Actions() {
     <div className="actions">
       <Link className="button primary" href="/work">View work <ArrowRight size={18} /></Link>
       <Link className="button secondary" href="/contact">Contact <ArrowUpRight size={18} /></Link>
-      {site.resume && <a href={site.resume.file} download={site.resume.downloadName}>Résumé</a>}
+      <ResumeLink />
     </div>
   );
 }
 
-function Palette({ close }: { close: () => void }) {
-  const router = useRouter();
-  const { setTheme } = useTheme();
-  return (
-    <Command label="Commands" loop>
-      <Command.Input autoFocus placeholder="Search commands…" />
-      <Command.List>
-        <Command.Empty>No matches</Command.Empty>
-        <Command.Group heading="Navigate">
-          <Command.Item onSelect={() => { close(); router.push("/"); }}>Home</Command.Item>
-          {sections.map((name) => <Command.Item key={name} onSelect={() => { close(); router.push("/" + name.toLowerCase()); }}>{name}</Command.Item>)}
-        </Command.Group>
-        <Command.Group heading="Theme">
-          {modes.map(([mode, Icon]) => (
-            <Command.Item key={mode} onSelect={() => { setTheme(mode); close(); }}>
-              <Icon size={16} /> {mode} theme
-            </Command.Item>
-          ))}
-        </Command.Group>
-      </Command.List>
-    </Command>
-  );
-}
-
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({ children, projects, resumeAvailable }: { children: ReactNode; projects: Summaries; resumeAvailable: boolean }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
+  const search = useRef<HTMLButtonElement>(null);
   function open(next: Panel) {
-    if (!panel && document.activeElement instanceof HTMLElement) trigger.current = document.activeElement;
+    if (!panel) {
+      const focused = document.activeElement;
+      trigger.current = focused instanceof HTMLElement && focused !== document.body ? focused : search.current;
+    }
     setPanel(next);
   }
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      if (!event.repeat && !event.isComposing && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         if (panel === "Commands") setPanel(null);
         else open("Commands");
@@ -95,7 +79,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      <>
+      <ResumeAvailable value={resumeAvailable}>
         <a className="skip" href="#main">Skip to content</a>
         <header id="top">
           <div className="wrap bar">
@@ -107,7 +91,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </Link>
             <Navigation />
             <div className="tools">
-              <Button className="search" aria-label="Open commands" aria-keyshortcuts="Control+k Meta+k" onClick={() => open("Commands")}>
+              <Button ref={search} className="search" aria-label="Open commands" aria-keyshortcuts="Control+k Meta+k" onClick={() => open("Commands")}>
                 <Search size={17} /><kbd>Ctrl K</kbd>
               </Button>
               <ThemeSwitch />
@@ -119,16 +103,16 @@ export function Shell({ children }: { children: ReactNode }) {
         <Dialog.Root open={!!panel} onOpenChange={(value) => { if (!value) setPanel(null); }}>
           <Dialog.Portal>
             <Dialog.Overlay className="overlay" />
-            <Dialog.Content className="panel" aria-describedby={undefined}
-              onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus(); }}>
-              <Dialog.Title>{panel}</Dialog.Title>
+            <Dialog.Content className={panel === "Commands" ? "panel command-panel" : "panel"} aria-describedby={undefined}
+              onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus({ preventScroll: true }); }}>
+              <Dialog.Title className={panel === "Commands" ? "sr-only" : undefined}>{panel}</Dialog.Title>
               <Dialog.Close asChild><Button className="close" aria-label="Close"><X size={20} /></Button></Dialog.Close>
-              {panel === "Commands" ? <Palette close={() => setPanel(null)} /> :
+              {panel === "Commands" ? <Palette projects={projects} close={() => setPanel(null)} /> :
                 <Navigation close={() => setPanel(null)} />}
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
-      </>
+      </ResumeAvailable>
     </ThemeProvider>
   );
 }
