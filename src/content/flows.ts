@@ -1,4 +1,4 @@
-// Product walkthroughs for the illustrated development briefs, based on owner notes.
+// Product walkthroughs for the illustrated case studies, based on owner notes.
 export const flows = {
   nimmart: {
     title: "A custom order",

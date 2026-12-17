@@ -1,13 +1,13 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_4
+- Current phase: phase_5
 - Status: awaiting_review
-- Last approved phase: phase_3
-- Next action: await explicit Phase 4 approval before Phase 5
-- Last updated: 2026-12-16
-- Remaining phases: phase_4 through phase_11
-- Open blockers: none recorded
+- Last approved phase: phase_4
+- Next action: await explicit Phase 5 approval before Phase 6
+- Last updated: 2026-12-17
+- Remaining phases: phase_5 through phase_11
+- Open blockers: none
 
 ## Phase history
 
@@ -17,7 +17,7 @@
 
 ### Phase 0 — Baseline and handoff — 2026-12-16 16:05 WAT
 
-- Status: awaiting_review. Inventory and implementation order are in [docs/decisions.md](docs/decisions.md), including the proposed project cutaway, provisional blue palette, missing owner content and service variable names. No Phase 0 blockers.
+- Status: blocked. Inventory and implementation order are in [docs/decisions.md](docs/decisions.md), including the proposed project cutaway, provisional blue palette, missing owner content and service variable names. No Phase 0 blockers.
 - Files changed: AGENTS.md merged with existing Next instructions. Copied START_HERE.md, portfolio_workflow.yml, portfolio_spec.yaml, progress.template.md and Phase_0.txt through Phase_11.txt into Git root. Created progress.md and docs/decisions.md. The initial copy selected no files, corrected by explicitly filtering the source directory and verifying hashes.
 - Inspection: git status -sb, git diff --stat, git diff package.json, git ls-files and git remote. Git required a per-command safe.directory override due to Windows ownership. No global trust change. Existing package edits remain unstaged. No application or config edits.
 - node -v returned v24.11.0 and pnpm.cmd -v returned 11.25.0. Local tsc passed. npm.cmd run build failed in the sandbox fetching both Geist fonts, then passed with network access (4/4 generated, / and /_not-found listed). Lint and test scripts absent, no Phase 0 test suite. No browser test or external service test required for documentation.
@@ -56,7 +56,7 @@ Owner instructed “In the instructions, ignore anything lint or prettier”. Th
 
 ### Phase 1 — Verification 2026-12-16 16:15 WAT
 
-- Status: awaiting_review. Moved app/ to src/app/, preserved favicon and font setup, replaced starter copy with a minimal Portfolio page and static layered SVG. Added api/health, src/instrumentation.ts, src/lib/env/{public,server}.ts, .env.example, .gitignore update, tsconfig.json alias, package.json, pnpm-lock.yaml, pnpm-workspace.yaml, tests/*.test.{ts,tsx}, vitest.config.mts and .github/workflows/ci.yml. Replaced package-lock.json after backing up original npm state. See docs/decisions.md for versions and integration switches.
+- Status: blocked. Moved app/ to src/app/, preserved favicon and font setup, replaced starter copy with a minimal Portfolio page and static layered SVG. Added api/health, src/instrumentation.ts, src/lib/env/{public,server}.ts, .env.example, .gitignore update, tsconfig.json alias, package.json, pnpm-lock.yaml, pnpm-workspace.yaml, tests/*.test.{ts,tsx}, vitest.config.mts and .github/workflows/ci.yml. Replaced package-lock.json after backing up original npm state. See docs/decisions.md for versions and integration switches.
 - pnpm install --frozen-lockfile passed after earlier registry retries. pnpm peers check passed after updating Node types. pnpm typecheck passed twice, pnpm test passed 11/11 across three files, pnpm build passed with five generated pages. Confirmed .env.local ignored and .env.example visible to Git. No remote CI run possible without a remote.
 - pnpm dev --port 3106 initially refused a second server. Existing port 3000 served stale 404s following the app move. Restarted this project's server with pnpm dev --port 3000. Direct GET / returned 200 with Portfolio heading and SVG. GET /api/health returned 200 and only {"status":"ok"}. Verified rendered markup and component behavior, no visual browser review.
 - No scaffold blockers. Personal content and live services remain pending for later phases. No Phase 1 commit until approval. Concurrent edits to workflow instructions and decisions remain unstaged. No push or deployment.
@@ -89,7 +89,7 @@ Shell, theme controls, site schema, visual preview, command dialog and responsiv
 
 ### Phase 2 — Review 2026-12-16 16:48 WAT
 
-- Status: awaiting_review. No Phase 2 blockers. See docs/decisions.md for versions, editable accent, provisional copy, missing credentials/content and preview limits.
+- Status: blocked. No Phase 2 blockers. See docs/decisions.md for versions, editable accent, provisional copy, missing credentials/content and preview limits.
 - Changes in src/app/{layout.tsx,page.tsx,globals.css,icon.svg}, src/components/site/{shell,footer,figure}.tsx, src/components/ui/button.tsx, src/content/site.ts, package.json, pnpm-lock.yaml, tests/home.test.tsx, tests/contrast.test.ts, playwright.config.ts, e2e/shell.spec.ts, docs/decisions.md and progress.md. Preserved existing owner workflow edits.
 - pnpm install --frozen-lockfile, pnpm typecheck, pnpm test (14/14 including both palettes), pnpm build (6/6 static pages) and pnpm exec playwright test --reporter=list (1/1 Chrome) passed. git diff --check on tracked source, tests, manifest and progress passed. No remote CI available.
 - Reviewed desktop light and mobile dark screenshots. Fixed 320px overflow from the rotated SVG by clipping the drawing area. Fresh dev server resolved repeated reloads. Final Chrome runs verified first-frame theme and persistence, system changes, keyboard skip, command search and focus restoration, figure control, mobile menu and horizontal fit at 320, 390, 760, 768, 1024 and 1440px with reduced motion enabled. No real-device or cross-browser audit yet.
@@ -153,7 +153,7 @@ pnpm.cmd seed
 
 Expect 4 then 0 inserts on an empty database. For UI regression run pnpm.cmd dev --port 3000 if needed, then pnpm.cmd exec playwright test --reporter=list in a second terminal with Chrome installed. http://localhost:3000/ still shows the shell, http://localhost:3000/api/health still returns status ok. No project routes until Phase 4.
 
-- Status: awaiting_review. No Phase 3 blockers. Owner approval pending. No Phase 3 commit, push or deployment. After explicit approval record the instruction and date, reconcile Git changes and follow Phase_4.txt only. Persistent development configuration and missing owner content remain for later work.
+- Status: blocked. No Phase 3 blockers. Owner approval pending. No Phase 3 commit, push or deployment. After explicit approval record the instruction and date, reconcile Git changes and follow Phase_4.txt only. Persistent development configuration and missing owner content remain for later work.
 
 ### Phase 3 — Approved 2026-12-16 20:30 WAT
 
@@ -189,8 +189,51 @@ pnpm.cmd dev:preview --port 3000
 
 In another terminal from the repo run pnpm.cmd exec playwright test --reporter=list --workers=2. Open http://localhost:3000/ and /work. Select Docker to see Nimmart. Open /work/nimmart, /work/eval-hive, /work/tenurepage and /work/kingdrumz-empire. Try each walkthrough and next project. Expect /work/private-preview and /work/missing-case to return 404. Check /about and /contact in both themes. Invalid email shows a validation message on blur. Sending stays disabled. Ctrl+C stops a foreground preview. Normal pnpm dev uses the configured database instead.
 
-- Status: awaiting_review. No Phase 4 blockers. No Phase 4 commit pending owner approval. Record explicit approval and reconcile Git before Phase_5.txt. Do not advance automatically.
+- Status: blocked. No Phase 4 blockers. No Phase 4 commit pending owner approval. Record explicit approval and reconcile Git before Phase_5.txt. Do not advance automatically.
 
 ### Phase 4 — Approved 2026-12-17 01:26 WAT
 
 Owner instructed “Proceed to phase 5”. Phase 4 approved.
+### Phase 5 — Started 2026-12-17 01:26 WAT
+
+Phase 4 commit b0351b2. Owner wants no dummy data or dates. Inspected environment presence, models, forms and tests. Requested live email configuration for required verification. Use isolated disposable test records only.
+
+### Phase 5 — Local verification 2026-12-17 WAT
+
+- Status: blocked on required owner verification. Owner chose “Finish local verification first” and “I’ll submit and verify it myself”. No real notification sent. No production test records or seed writes. No further phase started.
+- Implemented the signed timing ticket, validation, honeypot, atomic rate limiter, optional Turnstile, persistence, notification interface and Resend adapter. Form now reports availability, validation, submission, failure and success. Failures preserve drafts. No fabricated dates or placeholder contact information.
+- Changed .env.example, scripts/preview.ts, src/app/api/contact/route.ts, src/app/contact/page.tsx, src/app/pages.css, src/components/site/{contact-form,turnstile,footer}.tsx, src/content/site.ts, src/lib/contact/{email,protection,store}.ts, src/lib/env/server.ts, src/schemas/contact.ts, tests/contact-{api.test.ts,form.test.tsx}, e2e/contact.spec.ts, docs/decisions.md and progress.md. Generated IP_HASH_SALT in ignored .env.local, never logged. No dependencies added.
+- pnpm typecheck passed. pnpm test passed 34/34 including real temporary MongoDB writes, mocked email/Turnstile, timer checks, concurrent 5 accepted and 5 limited, retry state, DB failure and accessible form checks. pnpm build passed (12 static outputs and dynamic /api/contact). pnpm exec playwright test --reporter=list --workers=2 passed 7/7 on isolated preview including browser-intercepted contact requests. Git diff check passed. No external email or live Turnstile verification.
+- Replaced the isolated server with normal localhost:3000. Chrome confirmed the disabled state and zero published projects. No production deployment or push. No Phase 5 commit before approval.
+
+#### Owner verification
+
+Prerequisites are Node 24, pnpm 11.25.0, MongoDB with write and index privileges, a Resend sending key and a sender address on a verified domain. Keep the private salt and existing database configuration. Add RESEND_API_KEY, EMAIL_FROM and CONTACT_TO_EMAIL to ignored .env.local, then set ENABLE_CONTACT=true there. Do not send secrets in chat.
+
+From the workspace in PowerShell for a fresh server with port 3000 available
+
+~~~powershell
+Set-Location .\olamosob-portfolio
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd typecheck
+pnpm.cmd test
+pnpm.cmd build
+pnpm.cmd dev --hostname localhost --port 3000
+~~~
+
+Use normal dev for live verification, never dev:preview. Visit http://localhost:3000/contact and wait three seconds. Submit a genuine message from an email you control. Expect success and one saved contactmessages record. Check the recipient inbox, open Reply and confirm the destination matches the submitted address without sending. No visitor autoresponse is expected. Check emailNotified and emailError if delivery fails. Report the result only. For isolated browser regressions use the Phase 4 preview commands separately.
+
+Remaining work is owner confirmation of delivery and Reply-To. Record results, request Phase 5 approval and only after explicit approval begin Phase 6.
+
+### Phase 5 — Owner revision, 17 December 2026
+
+Owner revised delivery to the private dashboard only, supplied public email olamosob@gmail.com, authorized four real project inserts and selected database portfolio. The configured cluster connected. Initial automatic review rejected a proposed insert using the current time as publishedAt. Changed schema and import to omit publication dates and leave years null. Inserted and verified four owner-supplied projects in one transaction, with zero pre-existing projects and no test messages. Removed Resend from the implementation and subsequent workflow requirements. First browser rerun timed out and a development upsert serialized an undefined optional app link as null. Omit absent links and rerun checks.
+
+### Phase 5 — Revised milestone 2026-12-17 10:06 WAT
+
+- Status: awaiting_review. Owner removed automated email. Previous Resend handoff is obsolete. Updated portfolio_spec.yaml, portfolio_workflow.yml and Phase_5, Phase_8, Phase_10 and Phase_11 instructions accordingly. The site displays olamosob@gmail.com on Contact and in the footer. No email credentials required.
+- Normal local dev uses the configured cluster and database portfolio. Four projects verified by readback in portfolio.projects and browser. No publication dates, fabricated years or test submissions stored. API enabled using ignored .env.local. New messages go to portfolio.contactmessages for the private Phase 8 inbox. No inbox UI or unauthenticated message reads added.
+- Changes since previous checkpoint include owner-projects.ts, briefs.ts, development-projects.ts, project schema and media, case-study links, DB selection, contact route, storage, schema and model, site configuration, tests, E2E checks, docs/decisions.md and progress.md. Removed the unused email adapter and settings.
+- pnpm typecheck passed. pnpm test --maxWorkers=2 passed 34/34 after omitting missing application URLs. pnpm build passed with 15 static outputs including all four studies. A concurrent browser run reported a development prerender warning. A clean pnpm exec playwright test --reporter=list --workers=1 --timeout=180000 passed 7/7. Git diff check passed. Normal GET /api/contact verified enabled and signed. Contact writes tested with temporary MongoDB and browser interception only.
+- Open http://localhost:3000/work and http://localhost:3000/contact. If stopped, run pnpm.cmd dev --hostname localhost --port 3000 from the repo. Expect four projects, the public mailto link and an enabled submit button after three seconds. Only submit genuine inquiries. To verify receipt before Phase 8, inspect portfolio.contactmessages for status new. No automatic emails.
+- No commit, push or deployment for Phase 5 pending approval. On explicit approval record the instruction, reconcile changes and proceed with Phase_6.txt only.

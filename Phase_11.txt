@@ -22,7 +22,7 @@ frontend:
   usage.
 backend:
 - Write README setup, exact commands, env table without values, architecture Mermaid diagram, data models/API/auth/cache,
-  seed/test instructions, Vercel/R2/Atlas/Resend DNS setup and troubleshooting.
+  seed/test instructions, Vercel/R2/Atlas setup and troubleshooting.
 - Consolidate decisions, test evidence, outstanding owner TODOs and deployment notes; verify clean-clone setup
   in a separate safe directory if possible.
 - Audit every original requirement and phase approval; do not mark complete if mandatory checks remain blocked.

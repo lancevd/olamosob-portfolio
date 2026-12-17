@@ -28,7 +28,7 @@ backend:
   features behind flags.
 - Configure security headers/CSP compatible with actual integrations; validate production env, audit bundle
   separation and run full regression suite.
-- Document and verify Vercel/Atlas region, R2, Resend DNS and production configuration; deploy only with owner
+- Document and verify Vercel/Atlas region, R2 and production configuration; deploy only with owner
   authorization. Do not fabricate remote verification.
 verification:
   automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual

@@ -9,8 +9,6 @@ const schema = new Schema<ContactMessage>({
   status: { type: String, enum: ["new", "read", "archived"], default: "new" },
   ipHash: { type: String, required: true },
   userAgent: { type: String, default: "" },
-  emailNotified: { type: Boolean, default: false },
-  emailError: String,
 }, { timestamps: { createdAt: true, updatedAt: false } });
 
 schema.index({ status: 1, createdAt: -1 });

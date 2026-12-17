@@ -94,5 +94,5 @@ test("invalid documents fail and valid messages get defaults", async () => {
   await expect(ContactMessageModel.create({ ...message, ipHash: "127.0.0.1" })).rejects.toThrow();
   const saved = await ContactMessageModel.create({ ...message, ipHash: "a".repeat(64) });
   expect(saved.status).toBe("new");
-  expect(saved.emailNotified).toBe(false);
+  expect(saved.toObject()).not.toHaveProperty("emailNotified");
 });

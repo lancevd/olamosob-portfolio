@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <span>© 2026 {brand}</span>
+        <span>© {brand}</span>
         {site.socials.github && <a href={site.socials.github} rel="noopener noreferrer">GitHub</a>}
         {site.socials.linkedin && <a href={site.socials.linkedin} rel="noopener noreferrer">LinkedIn</a>}
         {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}

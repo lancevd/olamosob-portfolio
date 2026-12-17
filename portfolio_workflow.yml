@@ -102,15 +102,14 @@ phases:
     transition_condition: Explicit owner approval after milestone verification; never automatic.
   phase_5:
     name: Contact backend
-    goal: Connect the contact form to durable message storage and notification.
+    goal: Connect the contact form to durable dashboard inbox storage.
     instruction_file: Phase_5.txt
     prerequisite:
       phase_4 must be explicitly approved in progress.md; inspect existing codebase and owner edits
       before writing code.
     milestone:
       - Valid submission saves a message; invalid/spam/rate-limited requests follow documented responses.
-      - Email failure still returns visitor success after persistence; real notification and Reply-To verified
-        by owner with configured Resend.
+      - Valid messages appear as new in MongoDB without automated email.
     on_success: phase_6
     transition_condition: Explicit owner approval after milestone verification; never automatic.
   phase_6:
@@ -147,7 +146,7 @@ phases:
       before writing code.
     milestone:
       - A contact submission appears in inbox; read/archive/delete and filters work.
-      - Failed email can be retried; reply opens mail app and does not send from dashboard.
+      - Reply opens mail app and does not send from dashboard.
     on_success: phase_9
     transition_condition: Explicit owner approval after milestone verification; never automatic.
   phase_9:

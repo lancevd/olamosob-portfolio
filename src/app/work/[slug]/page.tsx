@@ -36,6 +36,7 @@ export default async function Study({ params }: PageProps<"/work/[slug]">) {
     <div className="meta">
       <span>{[project.role, project.ownership, project.year].filter(Boolean).join(" / ")}</span>
       {links.live && <External href={links.live}>Visit live site</External>}
+      {links.application && <External href={links.application}>Open app</External>}
       {links.repo && <External href={links.repo}>Repository</External>}
       {links.video && <External href={links.video}>Watch demo</External>}
     </div>

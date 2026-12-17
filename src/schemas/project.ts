@@ -19,7 +19,7 @@ export const mediaSchema = z.object({
   alt: text,
   width: z.int().positive(),
   height: z.int().positive(),
-  blurDataURL: z.string().regex(/^data:image\/(png|jpeg|webp|avif);base64,[A-Za-z0-9+/]+=*$/),
+  blurDataURL: z.string().regex(/^data:image\/(png|jpeg|webp|avif);base64,[A-Za-z0-9+/]+=*$/).optional(),
 });
 
 const mark = z.discriminatedUnion("type", [
@@ -76,7 +76,7 @@ export const projectSchema = z.object({
   role: text,
   ownership: text,
   stack: z.array(text),
-  links: z.object({ live: webUrl.optional(), repo: webUrl.optional(), video: webUrl.optional() }),
+  links: z.object({ live: webUrl.optional(), application: webUrl.optional(), repo: webUrl.optional(), video: webUrl.optional() }),
   cover: mediaSchema,
   gallery: z.array(mediaSchema),
   architectureDiagram: mediaSchema.optional(),
@@ -84,8 +84,6 @@ export const projectSchema = z.object({
   metrics: z.array(z.object({ label: text, value: text, note: text.optional() })),
   seo: z.object({ title: text.optional(), description: text.optional() }),
   publishedAt: z.date().optional(),
-}).refine((p) => p.status !== "published" || !!p.publishedAt, {
-  path: ["publishedAt"], message: "A published project needs its publication date",
 });
 
 export const projectInputSchema = z.preprocess((value) => {

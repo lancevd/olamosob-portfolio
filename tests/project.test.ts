@@ -13,11 +13,11 @@ test("slug generation normalizes titles and respects explicit kebab-case edits",
   }
 });
 
-test("validation rejects invalid covers, taglines, links and missing publication dates", () => {
+test("validation rejects invalid covers, taglines, links and malformed publication dates", () => {
   const [project] = developmentProjects();
   for (const invalid of [
     { cover: { ...project.cover, alt: " " } }, { tagline: "x".repeat(141) },
-    { links: { live: "javascript:alert(1)" } }, { publishedAt: undefined },
+    { links: { live: "javascript:alert(1)" } }, { publishedAt: "invalid" },
   ]) {
     expect(projectInputSchema.safeParse({ ...project, ...invalid }).success).toBe(false);
   }
@@ -28,5 +28,12 @@ test("rich text rejects nested unsafe links and unsupported node types", () => {
   for (const child of [{ type: "script" }, { type: "text", text: "click", marks: [link] }]) {
     const doc = { type: "doc", content: [{ type: "paragraph", content: [child] }] };
     expect(richTextSchema.safeParse(doc).success).toBe(false);
+  }
+});
+
+test("owner records do not invent years or publication dates", () => {
+  for (const project of developmentProjects()) {
+    expect(project.year).toBeNull();
+    expect(project).not.toHaveProperty("publishedAt");
   }
 });

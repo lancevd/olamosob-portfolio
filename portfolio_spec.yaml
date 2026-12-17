@@ -30,7 +30,7 @@ project:
     name: TODO
     title: TODO # e.g. "Fullstack Developer"
     location: TODO
-    public_email: TODO # shown on the site
+    public_email: olamosob@gmail.com # shown on the site
     domain: TODO
     socials:
       github: TODO
@@ -57,7 +57,6 @@ stack:
   auth: Auth.js (next-auth v5), Credentials provider, JWT sessions
   password_hashing: bcryptjs
   media_storage: Cloudflare R2 via @aws-sdk/client-s3 and presigned URLs
-  email: Resend, behind an EmailProvider interface so it can be swapped
   analytics: Google Analytics 4 via @next/third-parties
   testing: Vitest, Testing Library, mongodb-memory-server
   hosting: Vercel
@@ -284,7 +283,7 @@ models:
         results: RichText
       metrics: "{ label: string, value: string, note?: string }[]"
       seo: { "title?": string, "description?": string }
-      publishedAt: date
+      publishedAt: date when known, optional
       timestamps: createdAt, updatedAt
     indexes: ["slug unique", "status + order"]
   ContactMessage:
@@ -295,8 +294,6 @@ models:
       status: new | read | archived
       ipHash: string # sha256 with server salt, never the raw IP
       userAgent: string
-      emailNotified: boolean
-      emailError: string # optional
       createdAt: date
     indexes: ["status + createdAt desc"]
   RateLimit:
@@ -334,7 +331,6 @@ api:
       - PATCH /api/admin/projects/reorder
       - GET /api/admin/messages
       - PATCH, DELETE "/api/admin/messages/[id]"
-      - POST /api/admin/messages/[id]/resend # retry a failed notification email
       - POST /api/admin/uploads/presign
   misc:
     - GET /api/health
@@ -346,23 +342,9 @@ contact:
   steps:
     - Visitor submits the form.
     - Server validates with zod, checks the honeypot and minimum time-to-submit, then applies the rate limit.
-    - Save the message to MongoDB FIRST.
-    - Send a notification email to CONTACT_TO_EMAIL with Reply-To set to the visitor's address.
-    - Return success to the visitor.
-  failure_behaviour: >
-    If the email send fails, the message stays saved with emailNotified
-    false and the error recorded. The visitor still sees success. The
-    dashboard shows a "notification failed" badge with a resend action.
-  replies: >
-    Notify only. The owner replies from their own mail app. The dashboard
-    never sends mail to visitors. The message detail page offers a
-    "Reply by email" mailto: link with subject and recipient prefilled.
-  email:
-    provider: Resend
-    interface: EmailProvider { send({ to, replyTo, subject, html, text }) }
-    from: notifications@<owner domain> # requires SPF, DKIM, DMARC DNS records
-    to: CONTACT_TO_EMAIL # personal address now, business mailbox later
-    rules: escape all visitor content in the HTML body, always include a plain-text part
+    - Store the message with status new in the dashboard inbox.
+    - Return success only after persistence. Do not send automated email.
+  replies: The owner may use a mailto link in the dashboard to reply from their own mail app.
   spam_protection:
     - hidden honeypot field
     - minimum 3 seconds between render and submit
@@ -405,7 +387,7 @@ dashboard:
       actions: [save draft, publish, unpublish, delete with confirmation]
   messages:
     list: filters (new, read, archived), unread count, search
-    detail: full message, sender, time, notification status, status controls, "Reply by email" mailto link
+    detail: full message, sender, time, status controls, "Reply by email" mailto link
   ui: >
     Same design system as the public site, desktop-first but usable on
     mobile, keyboard accessible, toasts for every mutation result.
@@ -504,9 +486,6 @@ env:
   - AUTH_SECRET
   - ADMIN_EMAIL
   - ADMIN_PASSWORD_HASH
-  - RESEND_API_KEY
-  - EMAIL_FROM
-  - CONTACT_TO_EMAIL
   - R2_ACCOUNT_ID
   - R2_ACCESS_KEY_ID
   - R2_SECRET_ACCESS_KEY
@@ -524,7 +503,7 @@ testing:
   runner: Vitest
   must_cover:
     - zod schemas (contact, project, upload request)
-    - "POST /api/contact cases: valid, invalid, honeypot hit, rate limited, email failure still saves the message"
+    - "POST /api/contact cases: valid, invalid, honeypot hit, rate limited, database failure, no email"
     - rate limiter logic
     - slug generation and uniqueness handling
     - project data-access functions against mongodb-memory-server
@@ -575,7 +554,7 @@ repo_structure: |
       (dashboard)/dashboard/   login, projects, messages
       api/               contact, admin/*, auth, health
     components/          ui, site, dashboard, motion
-    lib/                 db, auth, email, storage, rate-limit, env, revalidate, richtext
+    lib/                 db, auth, storage, rate-limit, env, revalidate, richtext
     models/              Project, ContactMessage, RateLimit
     schemas/             zod schemas shared by client and server
     content/site.ts      typed site content
@@ -625,8 +604,8 @@ build_order:
     exit: all pages render from the database and are responsive
   - phase: 5
     name: Contact backend
-    do: POST /api/contact, rate limiter, honeypot, EmailProvider with Resend, failure handling
-    exit: contact tests pass and a real email arrives with the correct Reply-To
+    do: POST /api/contact, rate limiter, honeypot, inbox persistence, failure handling
+    exit: contact tests pass and a valid submission creates a new inbox record
   - phase: 6
     name: Auth and dashboard shell
     do: Auth.js Credentials, route protection, login page, dashboard layout
@@ -637,7 +616,7 @@ build_order:
     exit: publishing a project updates the public site without a redeploy
   - phase: 8
     name: Messages inbox
-    do: list, filters, detail view, status controls, resend notification, mailto reply link
+    do: list, filters, detail view, status controls, mailto reply link
     exit: a submitted contact message appears in the inbox
   - phase: 9
     name: Motion and command palette
@@ -649,7 +628,7 @@ build_order:
     exit: quality_bar met, deployed to Vercel with environment variables set
   - phase: 11
     name: Docs
-    do: README with setup steps, env table, architecture diagram (Mermaid), DNS notes for email, decisions log
+    do: README with setup steps, env table, architecture diagram (Mermaid), decisions log
     exit: a stranger can clone, configure, and run the project from the README alone
 
 # ---------------------------------------------------------------------
@@ -669,7 +648,7 @@ definition_of_done:
   - All phases complete and CI green.
   - Every route in pages works on desktop and mobile in light and dark themes.
   - Publishing from the dashboard updates the public site without a redeploy.
-  - A contact submission is saved, appears in the inbox, and sends a notification email.
+  - A contact submission is saved in the dashboard inbox without automated email.
   - quality_bar targets met and recorded in the README.
   - README lets a new developer run the project in under 15 minutes.
 

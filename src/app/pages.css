@@ -68,7 +68,14 @@ pre { overflow:auto; background:var(--surface); color:var(--text); font:15px/1.6
 .contact-form label { font-weight:500; margin-bottom:8px; }
 .contact-form small { min-height:32px; padding-block:4px; }
 .contact-form :is(input,textarea) { width:100%; min-width:0; }
-.contact-form button { padding:12px; cursor:not-allowed; background:var(--border); }
+.contact-form .button { padding:14px; }
+.contact-form .button:disabled { cursor:not-allowed; background:var(--border); color:var(--text); }
+.contact-form .inline-link { width:fit-content; margin-bottom:16px; }
+.form-status:not(:empty) { padding-bottom:16px; line-height:1.5; font-size:15px; }
+.contact-form [aria-invalid=true] { border:2px solid var(--accent); }
+.confirmation { gap:20px; }
+.confirmation svg { color:var(--accent); animation:enter 200ms var(--ease); }
+.confirmation p { font-size:24px; font-weight:600; letter-spacing:-.04em; }
 .notice { padding:18px; border-left:3px solid var(--accent); background:var(--surface); }
 .inner>.button { padding-inline:20px; }
 .panel nav a { justify-content:flex-start; }

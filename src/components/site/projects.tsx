@@ -8,7 +8,7 @@ export function Artwork({ media, wide = false }: { media: Media; wide?: boolean 
   return (
     <Image className="art" src={media.url} alt={media.alt} width={media.width} height={media.height}
       sizes={wide ? "(max-width: 1200px) 92vw, 1120px" : "(max-width: 760px) 92vw, 540px"}
-      placeholder="blur" blurDataURL={media.blurDataURL} unoptimized={!media.url.startsWith("/")} />
+      placeholder={media.blurDataURL ? "blur" : "empty"} blurDataURL={media.blurDataURL} unoptimized={!media.url.startsWith("/")} />
   );
 }
 

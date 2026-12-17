@@ -12,6 +12,8 @@ export function connectDB() {
     const { MONGODB_URI } = readServerEnv(process.env);
     if (!MONGODB_URI) throw new Error("MONGODB_URI is required for database access");
     globalThis.portfolioConnection = mongoose.connect(MONGODB_URI, {
+      // Respect explicit URI paths for isolated previews and tests.
+      dbName: new URL(MONGODB_URI).pathname.slice(1) ? undefined : "portfolio",
       maxPoolSize: 5,
       autoIndex: process.env.NODE_ENV !== "production",
       autoCreate: process.env.NODE_ENV !== "production",

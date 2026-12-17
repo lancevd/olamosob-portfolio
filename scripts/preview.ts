@@ -16,6 +16,8 @@ async function preview() {
     const args = process.argv.slice(2);
     const child = spawn(process.execPath, [next, "dev", "--hostname", "localhost", ...args], {
       stdio: "inherit",
+      // Never deliver real mail or accept visitor messages in a disposable preview.
+      env: { ...process.env, ENABLE_CONTACT: "false", ENABLE_TURNSTILE: "false" },
     });
     process.once("SIGINT", () => child.kill());
     process.once("SIGTERM", () => child.kill());

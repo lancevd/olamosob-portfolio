@@ -16,20 +16,18 @@ spec_sections:
 - models.ContactMessage
 - security
 frontend:
-- Build inbox list, search, filters, unread count and message detail, status controls and failure badge, resend
+- Build inbox list, search, filters, unread count and message detail, status controls
   and mailto reply. Update dashboard counts and recent messages.
 backend:
-- Implement GET messages, PATCH/DELETE by id and POST resend handlers; protect every endpoint, validate IDs,
+- Implement GET messages, PATCH/DELETE by id handlers; protect every endpoint, validate IDs,
   filters and mutations.
-- Reuse EmailProvider; resend only failed notifications, prevent concurrent duplicate sends where practical,
-  update notification fields without logging message body.
-- Test auth, filtering, status changes, delete, resend success/failure and safe mailto encoding.
+- Test auth, filtering, status changes, delete and safe mailto encoding.
 verification:
   automated: Run phase-specific tests plus available typecheck,  test and build checks; record actual
     outcomes. For phase 0 record not applicable where appropriate.
   manual_milestones:
   - A contact submission appears in inbox; read/archive/delete and filters work.
-  - Failed email can be retried; reply opens mail app and does not send from dashboard.
+  - Reply opens mail app and does not send from dashboard.
   owner_test_handoff: Provide exact setup commands, routes, steps, expected results and any external prerequisites.
 completion:
   update_progress: Follow workflow protocol; include evidence, files, remaining tasks and blockers.

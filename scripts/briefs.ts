@@ -1,4 +1,4 @@
-// Development copy derived from docs/project-notes.txt. No measured outcomes supplied.
+// Portfolio copy derived from docs/project-notes.txt. No measured outcomes supplied.
 export const briefs = [
   {
     title: "Nimmart",
@@ -18,6 +18,7 @@ export const briefs = [
     tagline: "An assessment workspace for writing questions, running exams and giving feedback.",
     stack: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Prisma"],
     live: "https://evalhive.ng/",
+    application: "https://app.evalhive.ng/",
     problem: "Tutors often switch tools to manage learners, deliver a test and return grades. Each handoff adds another place to track a cohort.",
     audience: "Independent tutors, bootcamps and training providers need their own workspaces. Learners need a clear way to take a timed assessment.",
     architecture: "I built a Next.js frontend and Node.js APIs with Express, Prisma and PostgreSQL. Each organization manages its tutors, learners, cohorts and assessments.",

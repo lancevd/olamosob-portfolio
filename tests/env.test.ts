@@ -8,7 +8,7 @@ test("blank example values do not require external services", () => {
 
 test.each([
   ["DATABASE", "MONGODB_URI"],
-  ["CONTACT", "RESEND_API_KEY"],
+  ["CONTACT", "IP_HASH_SALT"],
   ["AUTH", "ADMIN_PASSWORD_HASH"],
   ["STORAGE", "R2_BUCKET"],
   ["TURNSTILE", "TURNSTILE_SECRET_KEY"],

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// Run against pnpm dev:preview so the draft and seed fixtures are isolated.
+// Read-only checks for the owner catalog or the isolated development preview.
 for (const width of [390, 1280]) {
   for (const colorScheme of ["light", "dark"] as const) {
     test(`public pages at ${width}px in ${colorScheme}`, async ({ page }) => {
@@ -35,7 +35,11 @@ for (const width of [390, 1280]) {
           await expect(page.getByText("Next project")).toBeVisible();
         }
         if (path === "/contact") {
-          await expect(page.getByRole("button", { name: "Send message" })).toBeDisabled();
+          await expect(page.locator("main a[href='mailto:olamosob@gmail.com']")).toBeVisible();
+          const { enabled } = await (await page.request.get("/api/contact")).json();
+          const send = page.getByRole("button", { name: "Send message" });
+          if (enabled) await expect(send).toBeEnabled({ timeout: 10000 });
+          else await expect(send).toBeDisabled();
           await page.getByLabel("Email").fill("oops");
           await page.getByLabel("Message").focus();
           await expect(page.getByText("Enter a valid email address.")).toBeVisible();
