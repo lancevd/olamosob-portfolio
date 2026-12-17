@@ -1,12 +1,12 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_3
+- Current phase: phase_4
 - Status: awaiting_review
-- Last approved phase: phase_2
-- Next action: await explicit Phase 3 approval before Phase 4
+- Last approved phase: phase_3
+- Next action: await explicit Phase 4 approval before Phase 5
 - Last updated: 2026-12-16
-- Remaining phases: phase_3 through phase_11
+- Remaining phases: phase_4 through phase_11
 - Open blockers: none recorded
 
 ## Phase history
@@ -158,3 +158,39 @@ Expect 4 then 0 inserts on an empty database. For UI regression run pnpm.cmd dev
 ### Phase 3 — Approved 2026-12-16 20:30 WAT
 
 Owner instructed “Proceed to phase 4”. Phase 3 approved.
+### Phase 4 — Started 2026-12-16 20:30 WAT
+
+Phase 3 commit ea7632b. Reviewed owner notes, workflow, site, models and configuration. New .env database target is outside the seed allowlist. Keep it intact and isolate preview writes.
+
+### Phase 4 — Preview checkpoint 2026-12-16 20:43 WAT
+
+- Count-only check found zero published projects in the configured database. No seed writes there. Added pnpm dev:preview with a temporary MongoDB database, four public projects and a hidden draft. Normal dev continues to use configured data.
+- Implemented public routes, illustrations, navigation, contact preview, content validation and illustrated product walkthroughs. Initial 25 tests and 6 Chrome tests passed before the walkthroughs. Both missing and draft slugs returned HTTP 404. Rechecking after final interactions.
+
+### Phase 4 — Review 2026-12-16 20:45 WAT
+
+- Changed package.json and pnpm lock, scripts/{briefs,development-projects,preview}.ts, public/art/*.svg, src/app/{layout,page,error,not-found}.tsx, pages.css, work, work/[slug], about and contact pages, src/components/site/{shell,projects,filter,contact-form,cutaway,loading,rich-text}.tsx, src/content/{site,flows}.ts, src/lib/{db,projects/catalog}.ts, src/schemas/project.ts, tests/{home,rich-text}.test.tsx, e2e/{shell,public}.spec.ts, docs/decisions.md and progress.md.
+- Frozen install, typecheck, Vitest 25/25, Playwright 6/6 and git diff --check passed. Temporary seeded build generated 14/14 including the four studies. Final configured build generated 11/11 with empty-catalog fallback. No deployment or remote CI.
+- Chrome verified both themes at 390px and 1280px on all eight public URLs including every study, four projects, technology filtering, live link, walkthrough controls, local form validation and disabled sending. Verified 404 status for private-preview and missing-case. Tested mobile navigation through work, next project, Ctrl+K and contact. Reviewed screenshots. A screenshot taken before hydration introduced a caret style warning. Capturing after navigation with native caret styling was clean.
+- Limitations and future inputs recorded in docs/decisions.md. Case-study drafts and concept covers await review. Contact is preview-only. No configured database seed or owner credential changes.
+
+#### Review from the workspace
+
+The local preview is running on port 3000. To reproduce with that port free use Node 24, pnpm 11.25.0, Chrome and internet access for packages, Google Fonts and the initial MongoDB binary. No Atlas credentials needed for the preview.
+
+~~~powershell
+Set-Location .\olamosob-portfolio
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd typecheck
+pnpm.cmd test
+pnpm.cmd build
+pnpm.cmd dev:preview --port 3000
+~~~
+
+In another terminal from the repo run pnpm.cmd exec playwright test --reporter=list --workers=2. Open http://localhost:3000/ and /work. Select Docker to see Nimmart. Open /work/nimmart, /work/eval-hive, /work/tenurepage and /work/kingdrumz-empire. Try each walkthrough and next project. Expect /work/private-preview and /work/missing-case to return 404. Check /about and /contact in both themes. Invalid email shows a validation message on blur. Sending stays disabled. Ctrl+C stops a foreground preview. Normal pnpm dev uses the configured database instead.
+
+- Status: awaiting_review. No Phase 4 blockers. No Phase 4 commit pending owner approval. Record explicit approval and reconcile Git before Phase_5.txt. Do not advance automatically.
+
+### Phase 4 — Approved 2026-12-17 01:26 WAT
+
+Owner instructed “Proceed to phase 5”. Phase 4 approved.

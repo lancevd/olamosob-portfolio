@@ -3,56 +3,36 @@ import { connectDB } from "@/lib/db";
 import { ProjectModel } from "@/models/project";
 import { projectInputSchema, type RichText } from "@/schemas/project";
 
-const briefs = [
-  {
-    title: "Nimmart",
-    tagline: "A multi-vendor marketplace for ready-made and custom orders.",
-    stack: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Prisma", "Docker"],
-    live: "https://nimmart.com/",
-  },
-  {
-    title: "Eval Hive",
-    tagline: "An assessment platform for educators and training organizations.",
-    stack: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Prisma"],
-    live: "https://evalhive.ng/",
-  },
-  {
-    title: "TenurePage",
-    tagline: "A no-code academic website builder for researchers and educators.",
-    stack: ["Next.js", "PostgreSQL", "Prisma"],
-    live: "https://www.tenurepage.com/",
-  },
-  {
-    title: "KingDrumz Empire",
-    tagline: "An Afrobeats platform for live events, tours and multimedia.",
-    stack: ["Next.js", "MongoDB", "Mongoose"],
-    live: "https://www.kingdrumz.com/",
-  },
-];
+import { briefs } from "./briefs";
+import { slugify } from "@/schemas/project";
 
-const todo: RichText = {
-  type: "doc",
-  content: [{ type: "paragraph", content: [{ type: "text", text: "TODO: write this section" }] }],
-};
+function paragraph(text: string): RichText {
+  return { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text }] }] };
+}
 
 export function developmentProjects() {
   const publishedAt = new Date();
-  return briefs.map(({ title, tagline, stack, live }, order) => projectInputSchema.parse({
-    title, tagline: "[Placeholder] " + tagline, stack, links: { live },
-    status: "published", featured: true, order, year: null,
-    role: "Full-stack developer", ownership: "Solo",
-    cover: {
-      key: "placeholder", url: "/icon.svg", alt: "Placeholder cover for " + title,
-      width: 40, height: 40,
-      blurDataURL: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
-    },
-    gallery: [], metrics: [], seo: {},
-    sections: {
-      problem: todo, audience: todo, architecture: todo,
-      decisions: todo, challenges: todo, results: todo,
-    },
-    publishedAt,
-  }));
+  return briefs.map((brief, order) => {
+    const { title, tagline, stack, live, metrics } = brief;
+    const slug = slugify(title);
+    return projectInputSchema.parse({
+      title, tagline, stack, links: { live },
+      status: "published", featured: true, order, year: null,
+      role: "Full-stack developer", ownership: "Solo",
+      cover: {
+        key: "concept/" + slug, url: "/art/" + slug + ".svg",
+        alt: title + " concept illustration", width: 960, height: 600,
+        blurDataURL: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+      },
+      gallery: [], metrics, seo: {},
+      sections: {
+        problem: paragraph(brief.problem), audience: paragraph(brief.audience),
+        architecture: paragraph(brief.architecture), decisions: paragraph(brief.decisions),
+        challenges: paragraph(brief.challenges), results: paragraph(brief.results),
+      },
+      publishedAt,
+    });
+  });
 }
 
 export async function seedDevelopment() {

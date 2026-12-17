@@ -1,19 +1,19 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Toggle from "@radix-ui/react-toggle-group";
 import { Command } from "cmdk";
 import { ThemeProvider, useTheme } from "next-themes";
 import { ArrowRight, ArrowUpRight, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { brand, site } from "@/content/site";
 
 const sections = ["Work", "About", "Contact"] as const;
 const modes = [["light", Sun], ["dark", Moon], ["system", Monitor]] as const;
-type Section = typeof sections[number];
-type Panel = Section | "Menu" | "Commands";
-const OpenPanel = createContext<(panel: Panel) => void>(() => {});
+type Panel = "Menu" | "Commands";
 
 function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
@@ -32,28 +32,26 @@ function ThemeSwitch() {
   );
 }
 
-function Navigation() {
-  const open = useContext(OpenPanel);
+function Navigation({ close }: { close?: () => void }) {
   return (
     <nav aria-label="Main">
-      {sections.map((name) => <Button key={name} onClick={() => open(name)}>{name}</Button>)}
+      {sections.map((name) => <Link className="button" key={name} href={"/" + name.toLowerCase()} onClick={close}>{name}</Link>)}
     </nav>
   );
 }
 
 export function Actions() {
-  const open = useContext(OpenPanel);
   return (
     <div className="actions">
-      <Button className="primary" onClick={() => open("Work")}>View work <ArrowRight size={18} /></Button>
-      <Button className="secondary" onClick={() => open("Contact")}>Contact <ArrowUpRight size={18} /></Button>
+      <Link className="button primary" href="/work">View work <ArrowRight size={18} /></Link>
+      <Link className="button secondary" href="/contact">Contact <ArrowUpRight size={18} /></Link>
       {site.resume && <a href={site.resume.file} download={site.resume.downloadName}>Résumé</a>}
     </div>
   );
 }
 
 function Palette({ close }: { close: () => void }) {
-  const open = useContext(OpenPanel);
+  const router = useRouter();
   const { setTheme } = useTheme();
   return (
     <Command label="Commands" loop>
@@ -61,8 +59,8 @@ function Palette({ close }: { close: () => void }) {
       <Command.List>
         <Command.Empty>No matches</Command.Empty>
         <Command.Group heading="Navigate">
-          <Command.Item onSelect={() => { close(); window.location.hash = "top"; }}>Home</Command.Item>
-          {sections.map((name) => <Command.Item key={name} onSelect={() => open(name)}>{name}</Command.Item>)}
+          <Command.Item onSelect={() => { close(); router.push("/"); }}>Home</Command.Item>
+          {sections.map((name) => <Command.Item key={name} onSelect={() => { close(); router.push("/" + name.toLowerCase()); }}>{name}</Command.Item>)}
         </Command.Group>
         <Command.Group heading="Theme">
           {modes.map(([mode, Icon]) => (
@@ -74,16 +72,6 @@ function Palette({ close }: { close: () => void }) {
       </Command.List>
     </Command>
   );
-}
-
-function Preview({ name }: { name: Section }) {
-  if (name === "Contact" && site.email) return <a href={`mailto:${site.email}`}>{site.email}</a>;
-  if (name === "About" && site.aboutShort !== "TODO") return <p>{site.aboutShort}</p>;
-  return <p>{{
-    Work: "Project case studies are coming soon.",
-    About: "The developer profile is coming soon.",
-    Contact: "Contact details are coming soon.",
-  }[name]}</p>;
 }
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -107,16 +95,16 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      <OpenPanel.Provider value={open}>
+      <>
         <a className="skip" href="#main">Skip to content</a>
         <header id="top">
           <div className="wrap bar">
-            <a href="/" className="brand">
+            <Link href="/" className="brand" aria-label={brand + " home"}>
               <svg width="38" height="28" viewBox="0 0 38 28" aria-hidden="true">
                 <path fill="currentColor" d="M0 26 13 2h7L7 26zm11 0L24 2h7L18 26zm11 0L32 8l5 9-5 9z" />
               </svg>
-              {brand}
-            </a>
+              <span>{brand.split(" ")[0]}<span className="surname"> {brand.split(" ").at(-1)}</span></span>
+            </Link>
             <Navigation />
             <div className="tools">
               <Button className="search" aria-label="Open commands" aria-keyshortcuts="Control+k Meta+k" onClick={() => open("Commands")}>
@@ -136,11 +124,11 @@ export function Shell({ children }: { children: ReactNode }) {
               <Dialog.Title>{panel}</Dialog.Title>
               <Dialog.Close asChild><Button className="close" aria-label="Close"><X size={20} /></Button></Dialog.Close>
               {panel === "Commands" ? <Palette close={() => setPanel(null)} /> :
-                panel === "Menu" ? <Navigation /> : panel && <Preview name={panel} />}
+                <Navigation close={() => setPanel(null)} />}
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
-      </OpenPanel.Provider>
+      </>
     </ThemeProvider>
   );
 }
