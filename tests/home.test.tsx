@@ -2,7 +2,7 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { Projects } from "@/components/site/projects";
-import Home from "@/app/page";
+import Home from "@/app/(site)/page";
 import { site, siteSchema } from "@/content/site";
 
 vi.mock("@/lib/projects/catalog", () => ({ catalog: async () => [] }));

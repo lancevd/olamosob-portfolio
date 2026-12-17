@@ -12,7 +12,7 @@ const serverSchema = z.object({
   IP_HASH_SALT: required.optional(),
   ADMIN_EMAIL: z.email().optional(),
   ADMIN_PASSWORD_HASH: z.string().regex(/^\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}$/).optional(),
-  AUTH_SECRET: required.optional(),
+  AUTH_SECRET: required.min(32).optional(),
   R2_ACCOUNT_ID: required.optional(),
   R2_ACCESS_KEY_ID: required.optional(),
   R2_SECRET_ACCESS_KEY: required.optional(),

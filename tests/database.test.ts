@@ -1,3 +1,4 @@
+import { takeAttempt } from "@/lib/rate-limit";
 import { afterAll, beforeAll, expect, test, vi } from "vitest";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
@@ -10,6 +11,8 @@ import { RateLimitModel } from "@/models/rate-limit";
 import { developmentProjects, seedDevelopment } from "../scripts/development-projects";
 import { cacheTag } from "next/cache";
 
+const requireAdmin = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/auth/guard", () => ({ requireAdmin }));
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ cacheTag: vi.fn() }));
 
@@ -81,8 +84,9 @@ test("public reads order featured records, cap at four, tag results and hide dra
   expect(published?.title).toBe("Eval Hive");
   expect(published).not.toHaveProperty("_id");
   expect(cacheTag).toHaveBeenCalledWith("projects", "project:eval-hive");
-  await expect(listAdminProjects(async () => { throw new Error("Denied"); })).rejects.toThrow("Denied");
-  const admin = await listAdminProjects(async () => {});
+  requireAdmin.mockRejectedValueOnce(new Error("Denied"));
+  await expect(listAdminProjects()).rejects.toThrow("Denied");
+  const admin = await listAdminProjects();
   expect(admin.find((p) => p.slug === "hidden")?.status).toBe("draft");
 });
 
@@ -95,4 +99,13 @@ test("invalid documents fail and valid messages get defaults", async () => {
   const saved = await ContactMessageModel.create({ ...message, ipHash: "a".repeat(64) });
   expect(saved.status).toBe("new");
   expect(saved.toObject()).not.toHaveProperty("emailNotified");
+});
+
+test("concurrent login attempts share five slots and reset after 15 minutes", async () => {
+  const key = "login:isolated";
+  const results = await Promise.all(Array.from({ length: 9 }, () => takeAttempt(key, 900000)));
+  expect(results.filter(value => !value)).toHaveLength(5);
+  expect(Math.max(...results)).toBeGreaterThan(880);
+  await RateLimitModel.updateOne({ key }, { expiresAt: new Date(0) });
+  expect(await takeAttempt(key, 900000)).toBe(0);
 });

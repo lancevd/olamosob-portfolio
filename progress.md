@@ -1,12 +1,12 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_5
+- Current phase: phase_6
 - Status: awaiting_review
-- Last approved phase: phase_4
-- Next action: await explicit Phase 5 approval before Phase 6
+- Last approved phase: phase_5
+- Next action: await explicit Phase 6 approval before Phase 7
 - Last updated: 2026-12-17
-- Remaining phases: phase_5 through phase_11
+- Remaining phases: phase_6 through phase_11
 - Open blockers: none
 
 ## Phase history
@@ -237,3 +237,34 @@ Owner revised delivery to the private dashboard only, supplied public email olam
 - pnpm typecheck passed. pnpm test --maxWorkers=2 passed 34/34 after omitting missing application URLs. pnpm build passed with 15 static outputs including all four studies. A concurrent browser run reported a development prerender warning. A clean pnpm exec playwright test --reporter=list --workers=1 --timeout=180000 passed 7/7. Git diff check passed. Normal GET /api/contact verified enabled and signed. Contact writes tested with temporary MongoDB and browser interception only.
 - Open http://localhost:3000/work and http://localhost:3000/contact. If stopped, run pnpm.cmd dev --hostname localhost --port 3000 from the repo. Expect four projects, the public mailto link and an enabled submit button after three seconds. Only submit genuine inquiries. To verify receipt before Phase 8, inspect portfolio.contactmessages for status new. No automatic emails.
 - No commit, push or deployment for Phase 5 pending approval. On explicit approval record the instruction, reconcile changes and proceed with Phase_6.txt only.
+
+### Phase 5 — Approved 2026-12-17
+
+Owner instructed “Proceed to phase 6”. The working tree was clean with Phase 5 already committed as b35c1c1.
+
+### Phase 6 — Started 2026-12-17
+
+Existing Next 16 app has a shared public shell, MongoDB contact limiter and disabled auth settings. Owner selected the public Gmail address for the single administrator. No existing admin credentials configured.
+
+### Phase 6 — Implementation checkpoint
+
+Added the isolated dashboard shell, Credentials provider, protected overview reads, Next proxy, mutation guard and shared MongoDB rate limit. Public routes moved under (site) with the same URLs. First typecheck found an Auth.js wrapper overload mismatch. Explicitly selecting the NextFetchEvent signature and retesting.
+
+### Phase 6 — Verification and handoff 2026-12-17
+
+- Status awaiting_review. Phase 5 commit b35c1c1 preserved. Phase 6 uncommitted pending approval. No push or deployment. No owner credentials changed or live test submissions made.
+- Paths include package.json, pnpm-lock.yaml, .env.example, scripts/admin-setup.mjs, scripts/check-admin.mjs, src/auth.ts, src/proxy.ts, src/app layout and (site) group, dashboard, api/auth and api/admin/overview, src/lib/auth, rate-limit, contact/store, env/server, projects/admin, tests/auth.test.ts, database.test.ts, home.test.tsx, docs/decisions.md and progress.md.
+- pnpm.cmd typecheck passed after selecting the proxy overload. pnpm.cmd test --maxWorkers=2 passed 37/37 in 10 files including concurrent throttling, credential failures, direct unauthorized reads and mutation checks. pnpm.cmd build passed with 18 outputs. pnpm.cmd exec playwright test --reporter=list --workers=1 --timeout=180000 passed 7/7. No lint or formatting checks per owner.
+- node scripts/check-admin.mjs after build passed in headless Chrome with disposable MongoDB and generated credentials. Verified unauthenticated redirect and API 401, no-store/noindex, indistinguishable wrong and unknown login errors, login, protected counts, mobile layout, logout and API rejection. Initial hash expansion in the test environment fixed by escaping bcrypt dollar signs. Tested private setup in isolated scratch directories, corrected Windows terminal close timing and verified generated hash using Next env loading. The live local server returned 307 to /dashboard/login.
+- Owner setup from olamosob-portfolio requires the existing MONGODB_URI and IP_HASH_SALT. Run pnpm.cmd admin:setup in an interactive terminal. Choose a private password of 15+ characters up to 72 bytes, confirm, and press Enter once more if Windows pauses. Restart the dev server if needed with pnpm.cmd dev --hostname localhost --port 3000. Auth remains disabled until configured. Hosting needs separate environment configuration.
+- Visit http://localhost:3000/dashboard signed out. Expect /dashboard/login. Try one wrong password then sign in as olamosob@gmail.com with the local password. Expect real project and unread counts and recent messages or an empty state. Sign out and verify http://localhost:3000/api/admin/overview returns 401. No new message required. Await explicit owner approval before Phase 7.
+
+### Phase 6 — Sidebar revision
+
+Owner requested a conventional sidebar dashboard. Retain authentication and real data, add responsive navigation and read-only summaries within Phase 6.
+
+### Phase 6 — Revised sidebar ready for review 2026-12-17
+
+- Updated src/app/dashboard page, sidebar, controls, dashboard.css, src/lib/auth/overview.ts and scripts/check-admin.mjs. Persistent sidebar, active read-only views, linked counts, up to six project summaries, three recent messages and accessible mobile drawer. Editing and inbox management remain in later phases.
+- pnpm.cmd typecheck, pnpm.cmd test --maxWorkers=2 (37/37), pnpm.cmd build and node scripts/check-admin.mjs passed. Adjusted the isolated test hash for multiple environment files after an initial startup failure. Verified keyboard opening, Escape, focus restoration, active navigation, logout, desktop and mobile screenshots and four project links with owner content copied into temporary MongoDB. No live test writes. Public browser suite unchanged and not repeated for this sidebar revision.
+- Local sign-in now enabled (login page returned 200). Use existing credentials at http://localhost:3000/dashboard. Check Overview, Projects, Messages and Sign out. At phone width open navigation and close with Escape. No need to run setup again. Await approval.
