@@ -1,7 +1,5 @@
-import { readPublicEnv } from "@/lib/env/public";
-import { readServerEnv } from "@/lib/env/server";
+import { validateLaunch } from "@/lib/env/launch";
 
 export function register() {
-  readPublicEnv();
-  readServerEnv(process.env);
+  validateLaunch(process.env);
 }

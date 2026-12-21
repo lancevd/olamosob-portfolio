@@ -1,8 +1,10 @@
+import { pageMeta } from "@/lib/seo";
 import { ContactForm } from "@/components/site/contact-form";
 import { External } from "@/components/site/projects";
 import { site } from "@/content/site";
 
-export const metadata = { title: "Contact | Olamide Winner Mosobalaje" };
+
+export const metadata = pageMeta("/contact", "Contact", "Contact Olamide Winner Mosobalaje about software engineering roles or a project.");
 
 export default function Contact() {
   return <main id="main" tabIndex={-1} className="wrap inner contact">

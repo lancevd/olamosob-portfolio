@@ -1,3 +1,4 @@
+import { checkLaunch } from "./check-launch.mjs";
 import { checkInbox } from "./check-inbox.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
@@ -17,6 +18,9 @@ const listener = createServer().listen(0, "127.0.0.1");
 await once(listener, "listening");
 const port = String(listener.address().port);
 const origin = "http://127.0.0.1:" + port;
+const launch = process.argv.includes("--launch");
+if (launch && !process.argv.includes("--build")) throw new Error("Use --launch with --build");
+const settings = launch ? { NEXT_PUBLIC_SITE_URL: "https://portfolio.example.org", NEXT_PUBLIC_GA_ID: "G-ISOLATED" } : {};
 const email = "admin@example.org";
 const random = () => randomBytes(32).toString("hex");
 const password = random();
@@ -36,7 +40,7 @@ try {
     } finally { await buildDB.close(); }
     const build = spawn(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
       windowsHide: true, stdio: "inherit",
-      env: { ...process.env, MONGODB_URI: uri, ENABLE_STORAGE: "false" },
+      env: { ...process.env, ...settings, MONGODB_URI: uri, ENABLE_STORAGE: "false" },
     });
     const [status] = await once(build, "exit");
     if (status !== 0) throw new Error("Isolated build failed");
@@ -45,7 +49,7 @@ try {
   server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port], {
     windowsHide: true, stdio: ["ignore", "ignore", "pipe"],
     env: {
-      ...process.env, NODE_ENV: "production", MONGODB_URI: mongo.getUri("portfolio_test"),
+      ...process.env, ...settings, NODE_ENV: "production", MONGODB_URI: mongo.getUri("portfolio_test"),
       ADMIN_ORIGIN: origin, ENABLE_CONTACT: "true", ENABLE_TURNSTILE: "false", ENABLE_STORAGE: "false", ENABLE_AUTH: "true", ADMIN_EMAIL: email, ADMIN_PASSWORD_HASH: digest.replaceAll("$", "\\".repeat(expandsHash) + "$"),
       IP_HASH_SALT: random(), AUTH_SECRET: random(), AUTH_URL: origin, NEXTAUTH_URL: origin,
     },
@@ -97,6 +101,7 @@ try {
   } finally {
     await db.close();
   }
+  if (launch) await checkLaunch(browser, origin);
   if (process.argv.includes("--public")) {
     const suite = spawn(process.execPath, ["node_modules/@playwright/test/cli.js", "test", "--workers=1", "--reporter=list"], {
       windowsHide: true, stdio: "inherit", env: { ...process.env, PORTFOLIO_TEST_PORT: port },
@@ -139,6 +144,7 @@ try {
   await page.goto(editURL + "/preview");
   await expect(page.getByText("Private section")).toBeVisible();
   const anonymous = await browser.newPage({ baseURL: origin });
+  await anonymous.addInitScript(() => localStorage.setItem("portfolio.analytics.v1", "decline"));
   const denied = await anonymous.request.get(editURL + "/preview", { maxRedirects: 0 });
   expect(denied.status()).toBe(307);
   await page.goto(editURL);
@@ -172,6 +178,11 @@ try {
     } else {
       expect(response.status()).toBe(200);
       expect(html).toContain(live.tagline);
+    }
+    if (launch) {
+      const sitemap = await (await anonymous.request.get("/sitemap.xml")).text();
+      expect(sitemap.includes("/work/isolated-publication-check")).toBe(expected === 200);
+      expect(sitemap).not.toContain("/dashboard");
     }
     await anonymous.goto("/about");
     await anonymous.getByLabel("Open commands").click();

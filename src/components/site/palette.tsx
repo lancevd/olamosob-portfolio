@@ -17,7 +17,7 @@ const routes = [
   ["About", "/about", UserRound], ["Contact", "/contact", Mail],
 ] as const;
 
-export function Palette({ projects, close }: { projects: Summaries; close: () => void }) {
+export function Palette({ projects, close, preferences }: { preferences?: () => void; projects: Summaries; close: () => void }) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const [notice, setNotice] = useState("");
@@ -82,7 +82,7 @@ export function Palette({ projects, close }: { projects: Summaries; close: () =>
             window.open(href, "_blank", "noopener,noreferrer");
             close();
           }}><ArrowUpRight size={17}/>Open {name}</Command.Item>)}
-        <Command.Item value="Cookie preferences" onSelect={() => setNotice("No optional cookies are enabled on this site.")}>
+        <Command.Item value="Cookie preferences" onSelect={preferences}>
           <Cookie size={17}/>Cookie preferences
         </Command.Item>
       </Command.Group>

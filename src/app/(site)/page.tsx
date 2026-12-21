@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Actions } from "@/components/site/shell";
@@ -5,6 +6,8 @@ import { Figure } from "@/components/site/figure";
 import { Closing, External, Projects } from "@/components/site/projects";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/projects/catalog";
+
+export const metadata = pageMeta("/", site.title, site.hero.subhead);
 
 export default async function Home() {
   const projects = await catalog(true);

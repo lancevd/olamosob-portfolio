@@ -1,0 +1,50 @@
+import { expect } from "@playwright/test";
+
+export async function checkLaunch(browser, origin) {
+  const page = await browser.newPage({ baseURL: origin });
+  const canonical = "https://portfolio.example.org";
+  const tags = [];
+  await page.route(/https:\/\/[^/]*(googletagmanager|google-analytics|analytics\.google)\./, route => {
+    tags.push(route.request().url());
+    return route.fulfill({ contentType: "application/javascript", body: "" });
+  });
+  const home = await page.goto("/");
+  const headers = home.headers();
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["content-security-policy"]).not.toContain("unsafe-eval");
+  expect(headers["permissions-policy"]).toContain("camera=()");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute("href", canonical + "/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", canonical + "/share.png");
+  expect((await page.request.get("/share.png")).status()).toBe(200);
+  const robots = await (await page.request.get("/robots.txt")).text();
+  expect(robots).toContain("Disallow: /dashboard");
+  expect(robots).toContain(canonical + "/sitemap.xml");
+  const banner = page.locator(".cookie-banner");
+  await banner.getByText("Decline").click();
+  await page.reload();
+  await page.locator("footer .preferences").click();
+  await expect(page.getByRole("dialog").getByRole("status")).toContainText("off");
+  expect(tags).toEqual([]);
+  await page.getByRole("button", { name: "Accept" }).click();
+  await expect.poll(() => tags.length).toBe(1);
+  await page.goto("/dashboard/login");
+  await page.getByLabel("Email").waitFor();
+  expect(tags).toHaveLength(1);
+  await page.goto("/work/eval-hive");
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", canonical + "/work/eval-hive");
+  await expect.poll(() => tags.length).toBe(2);
+  await page.context().addCookies([{ name: "_ga", value: "test", url: origin }]);
+  await page.keyboard.press("Control+k");
+  await page.getByRole("combobox").fill("cookie preferences");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog").getByRole("status")).toContainText("on");
+  await Promise.all([page.waitForEvent("load"), page.getByRole("button", {name:"Decline"}).click()]);
+  await page.locator("footer .preferences").click();
+  await expect(page.getByRole("dialog").getByRole("status")).toContainText("off");
+  expect((await page.context().cookies()).some(c => c.name === "_ga")).toBe(false);
+  expect(tags).toHaveLength(2);
+  await page.close();
+  console.log("Launch headers, metadata, consent, dashboard exclusion and revocation passed");
+}

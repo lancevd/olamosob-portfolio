@@ -125,3 +125,14 @@ footer a { gap:8px; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
+
+@media(prefers-reduced-motion:no-preference) { .drawing svg { transition:transform .42s var(--ease); } }
+.preferences { min-height:32px; cursor:pointer; }
+.preferences:hover { color:var(--accent); }
+.cookie-banner { position:fixed; z-index:15; bottom:16px; right:16px; width:min(368px,100% - 32px);
+  padding:20px; border:1px solid var(--border); border-radius:var(--lg); background:var(--surface);
+  box-shadow:0 8px 40px #0002; max-height:70dvh; overflow:auto; }
+.cookie-banner p,.panel p[role=status] { font-size:14px; margin-top:8px; color:var(--muted); }
+.cookie-actions { display:flex; gap:12px; margin-top:16px; }
+.cookie-actions button { flex:1; border:1px solid var(--muted); }
+.cookie-actions button:hover { color:var(--accent); border-color:currentColor; }

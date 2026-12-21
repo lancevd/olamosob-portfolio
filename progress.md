@@ -1,13 +1,13 @@
 # Portfolio build progress
 
 ## Current state
-- Current phase: phase_9
-- Status: approved
+- Current phase: phase_10
+- Status: blocked
 - Last approved phase: phase_9
-- Next action: begin Phase 10
+- Next action: confirm production origin, hosting and launch inputs, then verify authorized deployment
 - Last updated: 2026-12-17
 - Remaining phases: phase_10 through phase_11
-- Open blockers: none
+- Open blockers: production origin, Vercel target and authorization, remote CI, R2 production delivery and CORS, GA choice, owner resume and live verification.
 
 ## Phase history
 
@@ -231,7 +231,7 @@ Owner revised delivery to the private dashboard only, supplied public email olam
 
 ### Phase 5 — Revised milestone 2026-12-17 10:06 WAT
 
-- Status: approved. Owner removed automated email. Previous Resend handoff is obsolete. Updated portfolio_spec.yaml, portfolio_workflow.yml and Phase_5, Phase_8, Phase_10 and Phase_11 instructions accordingly. The site displays olamosob@gmail.com on Contact and in the footer. No email credentials required.
+- Status: blocked. Owner removed automated email. Previous Resend handoff is obsolete. Updated portfolio_spec.yaml, portfolio_workflow.yml and Phase_5, Phase_8, Phase_10 and Phase_11 instructions accordingly. The site displays olamosob@gmail.com on Contact and in the footer. No email credentials required.
 - Normal local dev uses the configured cluster and database portfolio. Four projects verified by readback in portfolio.projects and browser. No publication dates, fabricated years or test submissions stored. API enabled using ignored .env.local. New messages go to portfolio.contactmessages for the private Phase 8 inbox. No inbox UI or unauthenticated message reads added.
 - Changes since previous checkpoint include owner-projects.ts, briefs.ts, development-projects.ts, project schema and media, case-study links, DB selection, contact route, storage, schema and model, site configuration, tests, E2E checks, docs/decisions.md and progress.md. Removed the unused email adapter and settings.
 - pnpm typecheck passed. pnpm test --maxWorkers=2 passed 34/34 after omitting missing application URLs. pnpm build passed with 15 static outputs including all four studies. A concurrent browser run reported a development prerender warning. A clean pnpm exec playwright test --reporter=list --workers=1 --timeout=180000 passed 7/7. Git diff check passed. Normal GET /api/contact verified enabled and signed. Contact writes tested with temporary MongoDB and browser interception only.
@@ -355,3 +355,26 @@ Added owner profile URLs, dashboard PDF upload and removal, a public download ro
 ### Phase 9 approval 2026-12-17
 
 Owner directed "Proceed to phase 10". Read-only Atlas retry confirmed four published projects.
+
+### Phase 10 start 2026-12-17
+
+Phase 9 recorded as d487ce4. Clean master after commit. No Git remote configured. Existing public layout, published project cache tags, sitemap invalidation, owner profiles and conditional R2 resume links remain in place. Confirm origin, analytics, region and deployment with owner. No email service per owner's dashboard change.
+
+### Phase 10 checkpoint 2026-12-17
+
+- Phase 10 initial live build and mobile audit on loopback showed Work 98 accessibility for skipping h2. Added a section heading and enabled Next image resizing only for local and configured R2 project images. Static share.png rendered with the existing hero illustration and type. No changes to portfolio records.
+- pnpm.cmd test --maxWorkers=2 passed 53/53 in 16 files. node scripts/check-admin.mjs --build --launch --public passed 11 Chrome tests and admin, inbox, publication, metadata, sitemap and consent checks on a temporary database. Google requests intercepted. Isolated launch test uses a reserved origin after public validation correctly rejected a numeric host. Origin and analytics test settings apply only to the disposable build.
+- Read-only Atlas lookup confirmed AWS EU_WEST_3 and four published projects on retry. Configure cdg1 in vercel.json. R2 preflight 204 for localhost, zero HTTPS PUT origins, development endpoint and no managed resume. No deployment or external writes. Awaiting origin, analytics choice, owner PDF and hosting details.
+
+### Phase 10 verification checkpoint 2026-12-17
+
+- Lighthouse 13.9.0 mobile defaults on local production Chrome with real content. Changing Work heading order resolved the sole accessibility audit failure. The initial Work image optimization run showed LCP 3.02s. Prioritized the first card and skipped its reveal delay. Three subsequent mobile runs gave Home performance 100/100/100 and LCP 0.98/0.92/0.91s, Work 99/99/100 and 1.68/1.44/1.66s. CLS zero and accessibility 100. About 99 and Contact 100 with LCP 0.93/0.92s and zero CLS, accessibility 100. Results vary by host load.
+- TenurePage cover 93/93/95 and LCP 3.09/3.23/2.77s triggered a study-only change to preload the cover and remove the blur placeholder. Previous 11 real-catalog Chrome checks passed, axe-core contrast scans passed eight routes in both themes. Public script marker audit found no dashboard, database, Tiptap or R2 SDK in 16 scripts. Event Timing showed variability including an earlier 288ms contact interaction. Local samples cannot establish field INP.
+
+### Phase 10 local results and launch handoff 2026-12-17
+
+- Final pnpm.cmd typecheck and pnpm.cmd build passed with 33 outputs using configured services. Chrome 11/11 passed against the rebuilt real catalog. node scripts/check-contrast.mjs with the Lighthouse axe.min.js file found no automated contrast violations on all eight routes in both themes. node scripts/check-public-assets.mjs checked 16 public scripts and measured maximum interaction durations of 152, 48, 64, 64 and 40ms on Home, Work, TenurePage, About and Contact respectively using Chrome Event Timing, command search and figure controls. Field INP remains unavailable.
+- Final TenurePage Lighthouse runs show mobile performance 100/99/99, LCP 1.38/1.68/1.66s, accessibility 100 and CLS 0. See previous checkpoint for Home and Work. Reproduce with pnpm.cmd start --hostname 127.0.0.1 --port 3120 after a normal build. Run npm.cmd exec --yes --package=lighthouse@13.9.0 -- lighthouse http://127.0.0.1:3120/work/tenurepage --only-categories=performance,accessibility --chrome-flags="--headless=new" three times per route including / and /work. Local results exclude live GA and deployed network conditions. Run $env:PORTFOLIO_TEST_PORT="3120" then pnpm.cmd exec playwright test --workers=1 --reporter=list --timeout=120000 to check the public routes.
+- Relevant files include .env.example, docs/decisions.md, src/lib/seo.ts, src/lib/env, src/instrumentation.ts, next.config.ts, vercel.json, src/app public routes, styles, robots and sitemap, src/components/site, public/share.png, package files, scripts/check-*.mjs, scripts/share-card.mjs, tests/launch.test.ts, playwright.config.ts and e2e. No lint or Prettier per owner.
+- Local review server running. Restart with pnpm.cmd dev --hostname localhost --port 3000 if needed. /work returned 200 with TenurePage and /dashboard/resume redirected to login as expected. Check http://localhost:3000/work and Ctrl+K then Cookie preferences. Development should load no Google analytics. Sign in at http://localhost:3000/dashboard/resume, upload the genuine unencrypted PDF up to 3 MiB and check /resume.pdf and the four download links. No real resume uploaded during checks.
+- Production pending. Follow docs/decisions.md for launch environment and R2. Confirm the actual domain, optional measurement ID, Vercel project, approved deployment and protected main CI. Verify deployed region, live contact with a genuine message, upload permissions, robots.txt, sitemap.xml, canonical and social previews and repeat the audits. No portfolio writes, Phase 10 commit, push, deployment or Phase 11 work.

@@ -8,5 +8,6 @@ export default defineConfig({
   testDir: "./e2e",
   outputDir: ".next/browser-tests",
   timeout: 60000,
-  use: { channel: "chrome", baseURL },
+  use: { channel: "chrome", baseURL,
+    storageState: { cookies: [], origins: [{ origin: baseURL, localStorage: [{ name: "portfolio.analytics.v1", value: "decline" }] }] } },
 });

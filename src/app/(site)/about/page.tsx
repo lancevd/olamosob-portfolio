@@ -1,9 +1,11 @@
+import { pageMeta } from "@/lib/seo";
 import { ResumeLink } from "@/components/site/resume-link";
 import { site } from "@/content/site";
 import { Figure } from "@/components/site/figure";
 import { Closing, Stack } from "@/components/site/projects";
 
-export const metadata = { title: "About | Olamide Winner Mosobalaje" };
+
+export const metadata = pageMeta("/about", "About", site.aboutShort);
 
 export default function About() {
   return <main id="main" tabIndex={-1} className="wrap inner">

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 
 const { sin, cos, PI, hypot, atan2 } = Math;
@@ -30,18 +29,17 @@ function rings(point: typeof forms[number]["point"]) {
 }
 
 function Sculpture({ index }: { index: number }) {
-  const reduced = useReducedMotion();
+
   return (
-    <m.svg viewBox="-320 -320 640 640" aria-hidden="true"
-      initial={false} animate={{ rotate: index * 120 }}
-      transition={{ duration: reduced ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}>
+    <svg viewBox="-320 -320 640 640" aria-hidden="true"
+      style={{ transform: "rotate(" + index * 120 + "deg)" }}>
       <g transform={index === 0 ? "translate(0 23) rotate(-23)" : "rotate(-25)"}
         fill="currentColor" stroke="var(--bg)" strokeWidth="1.8">
         {rings(forms[index].point).map(({ i, width, radius, transform }) => (
           <ellipse key={i} transform={transform} rx={width.toFixed(2)} ry={radius.toFixed(2)} />
         ))}
       </g>
-    </m.svg>
+    </svg>
   );
 }
 
@@ -53,7 +51,7 @@ export function Figure() {
   return (
     <figure>
       <div className="drawing">
-        <LazyMotion features={domAnimation}><Sculpture index={index} /></LazyMotion>
+        <Sculpture index={index} />
       </div>
       <figcaption>
         <span aria-live="polite">Fig. 0{index + 1} <span>/</span> {forms[index].title}</span>

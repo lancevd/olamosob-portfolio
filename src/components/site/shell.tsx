@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Preferences, useConsent } from "./consent";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Toggle from "@radix-ui/react-toggle-group";
 import { Palette, type Summaries } from "./palette";
@@ -14,7 +15,7 @@ import { ResumeAvailable, ResumeLink } from "./resume-link";
 
 const sections = ["Work", "About", "Contact"] as const;
 const modes = [["light", Sun], ["dark", Moon], ["system", Monitor]] as const;
-type Panel = "Menu" | "Commands";
+type Panel = "Menu" | "Commands" | "Cookie preferences";
 
 function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
@@ -55,6 +56,7 @@ export function Actions() {
 }
 
 export function Shell({ children, projects, resumeAvailable }: { children: ReactNode; projects: Summaries; resumeAvailable: boolean }) {
+  const consent = useConsent();
   const [panel, setPanel] = useState<Panel | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const search = useRef<HTMLButtonElement>(null);
@@ -99,7 +101,11 @@ export function Shell({ children, projects, resumeAvailable }: { children: React
             </div>
           </div>
         </header>
-        {children}
+        <Preferences value={() => open("Cookie preferences")}>{children}</Preferences>
+        {consent.analytics}
+        {consent.prompt && !panel && <aside className="cookie-banner" aria-label="Cookie preferences">
+          <strong>Analytics cookies</strong>{consent.controls()}
+        </aside>}
         <Dialog.Root open={!!panel} onOpenChange={(value) => { if (!value) setPanel(null); }}>
           <Dialog.Portal>
             <Dialog.Overlay className="overlay" />
@@ -107,7 +113,8 @@ export function Shell({ children, projects, resumeAvailable }: { children: React
               onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus({ preventScroll: true }); }}>
               <Dialog.Title className={panel === "Commands" ? "sr-only" : undefined}>{panel}</Dialog.Title>
               <Dialog.Close asChild><Button className="close" aria-label="Close"><X size={20} /></Button></Dialog.Close>
-              {panel === "Commands" ? <Palette projects={projects} close={() => setPanel(null)} /> :
+              {panel === "Commands" ? <Palette projects={projects} preferences={() => open("Cookie preferences")} close={() => setPanel(null)} /> :
+                panel === "Cookie preferences" ? consent.controls(() => setPanel(null)) :
                 <Navigation close={() => setPanel(null)} />}
             </Dialog.Content>
           </Dialog.Portal>

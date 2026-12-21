@@ -66,13 +66,13 @@
   .themes [data-state=on] svg { animation:icon-change 220ms var(--ease); }
   .availability { position:relative; }
   .availability::after { content:""; position:absolute; left:0; width:19px; height:19px; border:1px solid var(--accent); border-radius:50%; opacity:0; animation:availability-ring 1.6s ease-out 3; }
-  .art[data-loaded] { animation:resolve-image 220ms var(--ease); }
+  .art[data-loaded]:not([fetchpriority="high"]) { animation:resolve-image 220ms var(--ease); }
   .skeleton::after { animation:loading-sweep 1.4s ease-in-out infinite; }
   .confirmation svg { animation:confirm 220ms var(--ease); }
   .project-link,.project-link h3 svg,[cmdk-item],.inline-link { transition:transform 180ms var(--ease); }
   .crop::after { transition:opacity 200ms; }
   .project-link:active,.inline-link:active,[cmdk-item]:active { transform:scale(.98); }
-  .grid-shell .intro,.grid-shell .actions,.grid-shell .live,.study > .intro,.study > .meta,.contact-form,.cards > .project {
+  .grid-shell .intro,.grid-shell .actions,.grid-shell .live,.study > .intro,.study > .meta,.contact-form,.cards > .project:not(:first-child) {
     animation:page-in 380ms var(--ease) backwards;
   }
   .grid-shell .actions,.study > .meta,.cards > .project:nth-child(even) { animation-delay:55ms; }

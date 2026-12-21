@@ -27,7 +27,7 @@ test("command search, focus trap, verified profiles and keyboard project navigat
   await page.keyboard.press("Control+k");
   await search.fill("cookie preferences");
   await page.keyboard.press("Enter");
-  await expect(dialog.getByRole("status")).toContainText("No optional cookies");
+  await expect(dialog.getByRole("heading")).toHaveText("Cookie preferences");
   await page.keyboard.press("Escape");
 });
 

@@ -14,6 +14,7 @@ export async function checkInbox(page, browser, origin) {
   try {
     expect((await visitor.request.get("/api/admin/messages")).status()).toBe(401);
     await visitor.goto("/contact");
+    if (await visitor.locator(".cookie-banner").count()) await visitor.getByText("Decline", { exact: true }).click();
     await visitor.getByLabel("Name", { exact: true }).fill("Inbox Check");
     await visitor.getByLabel("Email", { exact: true }).fill(email);
     await visitor.getByLabel("Message", { exact: true }).fill(text);

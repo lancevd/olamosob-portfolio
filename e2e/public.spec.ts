@@ -38,7 +38,7 @@ for (const width of [390, 1280]) {
             await expect(step).toHaveAttribute("aria-expanded", "true");
             await expect(page.locator("#detail-1")).toBeVisible();
           } else {
-            await expect(page.locator(".cover img")).toHaveAttribute("src", /^https:\/\//);
+            await expect(page.locator(".cover img")).toHaveAttribute("src", /^(https:\/\/|\/_next\/image\?url=https%3A)/);
           }
           await expect(page.getByText("Next project")).toBeVisible();
         }
