@@ -47,12 +47,12 @@ test("MongoDB enforces the project, inbox and TTL indexes", async () => {
 });
 
 test("seed is repeatable, preserves owner changes and refuses other targets", async () => {
-  expect(await seedDevelopment()).toBe(4);
+  expect(await seedDevelopment()).toBe(5);
   await ProjectModel.updateOne({ slug: "nimmart" }, { title: "Edited" });
   const before = await ProjectModel.find().sort("slug").lean();
   expect(await seedDevelopment()).toBe(0);
   expect(await ProjectModel.find().sort("slug").lean()).toEqual(before);
-  expect(before).toHaveLength(4);
+  expect(before).toHaveLength(5);
   expect(before[0]).toHaveProperty("createdAt");
   await expect(ProjectModel.create(developmentProjects()[0])).rejects.toMatchObject({ code: 11000 });
   try {
@@ -77,7 +77,7 @@ test("public reads order featured records, cap at four, tag results and hide dra
   ]);
   const featured = await listPublishedProjects(true);
   expect(featured.map((p) => p.slug)).toEqual(["nimmart", "eval-hive", "tenurepage", "kingdrumz-empire"]);
-  expect(await listPublishedProjects()).toHaveLength(6);
+  expect(await listPublishedProjects()).toHaveLength(7);
   expect(await getPublishedProject("hidden")).toBeNull();
   expect(await getPublishedProject("missing")).toBeNull();
   expect(await getPublishedProject("../oops")).toBeNull();

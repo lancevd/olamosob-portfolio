@@ -35,11 +35,11 @@ export const site = siteSchema.parse({
   email: "olamosob@gmail.com",
   socials: { github: "https://github.com/lancevd", linkedin: "https://www.linkedin.com/in/winner-mosob/" },
   hero: {
-    headline: "Full-stack Developer",
-    subhead: "I design interfaces and build the systems behind them, from learning platforms to marketplaces.",
+    headline: "I design interfaces and build the systems behind them",
+    subhead: "I’m a full-stack developer in Nigeria (WAT, UTC+1). My work helps tutors run exams, professors publish their research and sellers take custom orders.",
   },
-  availability: { status: "available", label: "Open to full-time roles" },
-  stackLine: ["TypeScript", "React", "Next.js", "Node.js", "Express", "MongoDB", "PostgreSQL", "Tailwind CSS", "Docker", "Vercel", "Google Analytics", "GitHub Actions", "CI/CD"],
+  availability: { status: "available", label: "Open to remote and hybrid roles" },
+  stackLine: ["TypeScript", "React", "Next.js", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "Tailwind CSS", "Docker", "Vercel", "GitHub Actions", "CI/CD"],
   aboutShort: "I’m Olamide, a software engineer with a focus on frontend design and user experience. I build products from the first interface sketch through to the database and deployment.",
   testimonials: [],
 } satisfies Site);

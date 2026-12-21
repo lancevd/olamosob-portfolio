@@ -38,11 +38,11 @@ function Layers({ active }: { active: number }) {
 
 export function Cutaway({ flow }: { flow: Flow }) {
   const [active, setActive] = useState(0);
-  return <section className="cutaway" aria-label="Product walkthrough">
+  return <div className="cutaway" role="group" aria-label="Product walkthrough">
     <Layers active={active}/>
     <div>
       <p className="eyebrow">Product walkthrough</p>
-      <h2>{flow.title}</h2>
+      <h3>{flow.title}</h3>
       {flow.steps.map(([label, detail], index) => (
         <div key={label}>
           <button type="button" aria-expanded={active === index} aria-controls={"detail-" + index}
@@ -53,5 +53,5 @@ export function Cutaway({ flow }: { flow: Flow }) {
         </div>
       ))}
     </div>
-  </section>;
+  </div>;
 }

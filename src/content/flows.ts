@@ -1,27 +1,35 @@
-// Product walkthroughs for the illustrated case studies, based on owner notes.
+// Short walkthroughs based on the owner's case studies.
 export const flows = {
   nimmart: {
-    title: "A custom order",
+    title: "From payment to payout",
     steps: [
-      ["Agree on the details", "A buyer describes the piece in a conversation with a vendor. The vendor turns the specifications, price and delivery terms into a proposal."],
-      ["Place the order", "The buyer checks the proposal and pays through an escrow-protected checkout. Both parties can track fulfillment."],
-      ["Confirm delivery", "The buyer confirms receipt so funds can be released to the seller. If something went wrong, the marketplace also supports disputes and returns."],
+      ["Capture the payment", "Paystack verification and webhooks call the same service. It records the capture in escrow while the seller fulfils the order."],
+      ["Check for disputes", "Buyer confirmation or the end of the three-day window triggers a release check. An open dispute keeps the funds in escrow."],
+      ["Credit the seller", "One transaction records the release, the 10% commission, the seller’s wallet credit and the order completion event."],
     ],
   },
   "eval-hive": {
-    title: "An assessment",
+    title: "Inside a timed exam",
     steps: [
-      ["Build a test", "A tutor chooses questions from a reusable bank and assigns the assessment to a cohort in their organization."],
-      ["Take the assessment", "A learner works through the timed test. Responses save automatically, with controlled transfers between devices."],
-      ["Give feedback", "Tutors combine automatic grading with manual review and use rubrics to explain their scores."],
+      ["Resolve the workspace", "The learner’s browser calls /api on the organization’s subdomain. Next.js forwards that host to Express, which resolves the organization before checking the session."],
+      ["Save the attempt", "The server saves the questions, their shuffled order and the grading rules for this attempt. It calculates the remaining time on every read and write."],
+      ["Switch devices", "When the learner confirms a transfer, one transaction revokes the old session and issues the new one. The learner keeps the same answers, order and deadline."],
     ],
   },
   tenurepage: {
-    title: "An academic site",
+    title: "From subdomain to site",
     steps: [
-      ["Collect the material", "A researcher adds publications, teaching, grants and collaborators to one academic profile."],
-      ["Shape the page", "The researcher chooses a theme and arranges sections to emphasize the work they want visitors to see first."],
-      ["Publish the site", "Visitors can now find the academic website at its own subdomain. The researcher can make future edits from the dashboard."],
+      ["Resolve the handle", "The proxy reads the handle from the requested subdomain and routes it to the professor’s public page."],
+      ["Check publication", "A shared server check requires a published site, an active site and an active owner. A request for a draft returns a 404."],
+      ["Render the page", "Prisma loads the professor’s content from PostgreSQL. The server applies the saved section layouts and the theme’s own CSS variables."],
+    ],
+  },
+  healthforce24: {
+    title: "Applying for a shift",
+    steps: [
+      ["Find an opening", "The public listing shows published shifts that haven’t passed in UK time. A candidate selects a shift without retyping its details."],
+      ["Check the revision", "The server checks availability and compares the current revision to the one the candidate saw. A stale application cannot silently attach to a changed shift."],
+      ["Keep a snapshot", "The application stores the shift ID and the original details. The staffing team can review what the candidate applied for even if the listing changes."],
     ],
   },
   "kingdrumz-empire": {

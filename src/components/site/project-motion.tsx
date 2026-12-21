@@ -25,7 +25,14 @@ export function Shared({ slug, part, children }: {
 }
 
 export function ProjectImage(props: ImageProps) {
-  return <Image {...props} onLoad={event => {
+  return <Image {...props} onError={event => {
+    // Keep the original upload visible if the image optimizer times out.
+    const img = event.currentTarget;
+    if (typeof props.src === "string" && props.src.startsWith("https://") && img.srcset) {
+      img.removeAttribute("srcset");
+      img.src = props.src;
+    }
+  }} onLoad={event => {
     event.currentTarget.dataset.loaded = "true";
   }}/>;
 }

@@ -10,7 +10,7 @@ for (const width of [390, 1280]) {
       const errors: string[] = [];
       page.on("pageerror", (error) => errors.push(error.message));
       page.on("console", (log) => { if (log.type() === "error") errors.push(log.text().slice(0,200)); });
-      for (const path of ["/", "/work", "/work/nimmart", "/work/eval-hive", "/work/tenurepage", "/work/kingdrumz-empire", "/about", "/contact"]) {
+      for (const path of ["/", "/work", "/work/nimmart", "/work/eval-hive", "/work/tenurepage", "/work/kingdrumz-empire", "/work/healthforce24", "/about", "/contact"]) {
         const response = await page.goto(path);
         expect(response?.status()).toBe(200);
         await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
@@ -22,23 +22,26 @@ for (const width of [390, 1280]) {
           await expect(page.getByText("Visit " + first + " live")).toHaveAttribute("href", featured!.live);
         }
         if (path === "/work") {
-          await expect(page.locator(".project")).toHaveCount(4);
-          await page.getByLabel("Technology").selectOption("Docker");
-          await expect(page.locator(".project")).toHaveCount(1);
-          await expect(page.locator(".project")).toContainText("Nimmart");
+          await expect(page.locator(".project")).toHaveCount(briefs.length);
+          await expect(page.getByLabel("Technology")).toHaveCount(0);
+          await expect(page.locator(".project h3").filter({ hasText: "Nimmart" })).toHaveCount(1);
         }
         if (path.startsWith("/work/")) {
           await expect(page.locator(".study-body article section")).toHaveCount(6);
+          if (path !== "/work/healthforce24") {
+            await expect(page.locator(".metrics > div")).toHaveCount(3);
+            await expect(page.locator("#decisions h3").first()).toBeVisible();
+            await expect(page.locator(".study-body")).not.toContainText("[confirm]");
+          }
           await expect(page.locator(".cover img")).toBeVisible();
           await expect(page.locator(".cover img")).toHaveJSProperty("complete", true, { timeout: 15000 });
           expect(await page.locator(".cover img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-          if (await page.getByText("Concept illustration", { exact: true }).count()) {
+          await expect(page.locator(".cover img")).toHaveAttribute("src", /^(https:\/\/|\/_next\/image\?url=(?:https%3A|%2Fcovers%2F))/);
+          if (await page.locator(".cutaway").count()) {
             const step = page.locator(".cutaway button").nth(1);
             await step.click();
             await expect(step).toHaveAttribute("aria-expanded", "true");
             await expect(page.locator("#detail-1")).toBeVisible();
-          } else {
-            await expect(page.locator(".cover img")).toHaveAttribute("src", /^(https:\/\/|\/_next\/image\?url=https%3A)/);
           }
           await expect(page.getByText("Next project")).toBeVisible();
         }

@@ -15,7 +15,7 @@ export function slugify(title: string) {
 
 export const mediaSchema = z.object({
   key: text,
-  url: z.union([webUrl, z.enum(["/icon.svg", "/art/nimmart.svg", "/art/eval-hive.svg", "/art/tenurepage.svg", "/art/kingdrumz-empire.svg"])]),
+  url: z.union([webUrl, z.enum(["/icon.svg", "/art/nimmart.svg", "/art/eval-hive.svg", "/art/tenurepage.svg", "/art/kingdrumz-empire.svg", "/covers/healthforce24.webp"])]),
   alt: text,
   width: z.int().positive(),
   height: z.int().positive(),

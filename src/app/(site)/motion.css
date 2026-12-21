@@ -3,7 +3,7 @@
 .project h3 > span { min-width:0; overflow-wrap:anywhere; }
 .project h3 > svg { flex:none; }
 .crop { position:relative; isolation:isolate; aspect-ratio:1.6; }
-.crop .art { height:100%; object-fit:cover; object-position:top; }
+.crop .art { height:100%; object-fit:contain; background-color:var(--surface); }
 .crop::after { content:""; position:absolute; inset:0; border:2px solid var(--accent); border-radius:inherit; opacity:0; pointer-events:none; }
 .spotlight { display:none; }
 .project-link:focus-visible .crop::after { opacity:1; }
@@ -61,7 +61,7 @@
     animation-duration:420ms; animation-timing-function:var(--ease);
   }
   ::view-transition-image-pair(.shared-cover) { overflow:clip; border-radius:var(--lg); }
-  ::view-transition-old(.shared-cover),::view-transition-new(.shared-cover) { height:100%; object-fit:cover; }
+  ::view-transition-old(.shared-cover),::view-transition-new(.shared-cover) { height:100%; object-fit:contain; }
   .bar nav::before { transition:transform 220ms var(--ease),opacity 160ms; }
   .themes [data-state=on] svg { animation:icon-change 220ms var(--ease); }
   .availability { position:relative; }
@@ -72,15 +72,15 @@
   .project-link,.project-link h3 svg,[cmdk-item],.inline-link { transition:transform 180ms var(--ease); }
   .crop::after { transition:opacity 200ms; }
   .project-link:active,.inline-link:active,[cmdk-item]:active { transform:scale(.98); }
-  .grid-shell .intro,.grid-shell .actions,.grid-shell .live,.study > .intro,.study > .meta,.contact-form,.cards > .project:not(:first-child) {
+  .grid-shell .intro,.grid-shell .actions,.grid-shell .live,.study > .intro,.study > .meta,.contact-form {
     animation:page-in 380ms var(--ease) backwards;
   }
-  .grid-shell .actions,.study > .meta,.cards > .project:nth-child(even) { animation-delay:55ms; }
+  .grid-shell .actions,.study > .meta { animation-delay:55ms; }
   .grid-shell .live { animation-delay:110ms; }
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
   .project-link:hover:not(:active) { transform:translateY(-4px); }
-  .project-link:hover h3 svg { transform:translate(2px,-2px); }
+  .project-link:hover h3 svg { transform:translateX(3px); }
   .project-link:hover .crop::after { opacity:.8; }
   .spotlight { display:block; position:absolute; pointer-events:none; top:-160px; left:-160px; width:320px; height:320px;
     background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent); opacity:0; transition:opacity 220ms; }

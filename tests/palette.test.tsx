@@ -33,3 +33,12 @@ test("the résumé command requires a published PDF and project outages leave na
   expect(screen.getByText("Download résumé")).toBeTruthy();
   expect(screen.getByText("Work")).toBeTruthy();
 });
+
+
+test("the résumé shortcut outranks fuzzy matches in long project descriptions", async () => {
+  render(<ResumeAvailable value={true}><Palette projects={[{ title: "Project", slug: "project", tagline: "Resume a timed test" }]} close={vi.fn()}/></ResumeAvailable>);
+  for (const value of ["resume", "CV", "résumé"]) {
+    fireEvent.change(screen.getByRole("combobox"), { target: { value } });
+    await waitFor(() => expect(screen.getByRole("option", { name: "Download résumé" }).getAttribute("aria-selected")).toBe("true"));
+  }
+});

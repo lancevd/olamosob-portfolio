@@ -6,7 +6,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as Toggle from "@radix-ui/react-toggle-group";
 import { Palette, type Summaries } from "./palette";
 import { ThemeProvider, useTheme } from "next-themes";
-import { ArrowRight, ArrowUpRight, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowRight, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -49,7 +49,7 @@ export function Actions() {
   return (
     <div className="actions">
       <Link className="button primary" href="/work">View work <ArrowRight size={18} /></Link>
-      <Link className="button secondary" href="/contact">Contact <ArrowUpRight size={18} /></Link>
+      <Link className="button secondary" href="/contact">Contact <ArrowRight size={18} /></Link>
       <ResumeLink />
     </div>
   );
@@ -57,6 +57,7 @@ export function Actions() {
 
 export function Shell({ children, projects, resumeAvailable }: { children: ReactNode; projects: Summaries; resumeAvailable: boolean }) {
   const consent = useConsent();
+  const [shortcut, setShortcut] = useState("Ctrl K");
   const [panel, setPanel] = useState<Panel | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const search = useRef<HTMLButtonElement>(null);
@@ -67,6 +68,9 @@ export function Shell({ children, projects, resumeAvailable }: { children: React
     }
     setPanel(next);
   }
+  useEffect(() => {
+    if (/Mac|iPhone|iPad|iPod/.test(navigator.platform)) setShortcut("⌘K");
+  }, []);
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
       if (!event.repeat && !event.isComposing && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -89,12 +93,12 @@ export function Shell({ children, projects, resumeAvailable }: { children: React
               <svg width="38" height="28" viewBox="0 0 38 28" aria-hidden="true">
                 <path fill="currentColor" d="M0 26 13 2h7L7 26zm11 0L24 2h7L18 26zm11 0L32 8l5 9-5 9z" />
               </svg>
-              <span>{brand.split(" ")[0]}<span className="surname"> {brand.split(" ").at(-1)}</span></span>
+              <span>{brand}</span>
             </Link>
             <Navigation />
             <div className="tools">
               <Button ref={search} className="search" aria-label="Open commands" aria-keyshortcuts="Control+k Meta+k" onClick={() => open("Commands")}>
-                <Search size={17} /><kbd>Ctrl K</kbd>
+                <Search size={17} /><kbd>{shortcut}</kbd>
               </Button>
               <ThemeSwitch />
               <Button className="menu" aria-label="Open menu" onClick={() => open("Menu")}><Menu size={22} /></Button>

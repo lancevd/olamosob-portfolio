@@ -12,7 +12,7 @@ try {
     const heading = document.createElement("div");
     heading.textContent = name.replace(" Mosobalaje", "\nMosobalaje");
     const role = document.createElement("div");
-    role.textContent = document.querySelector("h1").innerText.replace(/\s+/g," ");
+    role.textContent = "Full-stack Developer.";
     brand.style.cssText = "position:absolute;left:72px;top:72px;color:var(--accent);width:72px;height:54px";
     heading.style.cssText = "position:absolute;left:68px;top:222px;font-size:78px;line-height:1.02;letter-spacing:-.068em;font-weight:650;white-space:pre";
     role.style.cssText = "position:absolute;left:72px;bottom:72px;font:28px var(--font-geist-mono);color:var(--accent)";

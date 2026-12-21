@@ -36,7 +36,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-geist-san
 ::selection { background:var(--accent); color:var(--on-accent); }
 :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .skip { position:fixed; z-index:10; top:12px; left:12px; padding:12px; background:var(--surface); }
-.skip:not(:focus) { transform:translateY(-160%); }
+.skip:not(:focus-visible) { clip-path:inset(50%); width:1px; height:1px; padding:0; overflow:hidden; white-space:nowrap; }
 .wrap { width:min(1120px,90%); margin-inline:auto; }
 header { border-bottom:1px solid var(--border); }
 .bar,.brand,nav,.tools,.themes,.button,.actions,figcaption,figcaption div,footer .wrap,footer a {
@@ -45,11 +45,12 @@ header { border-bottom:1px solid var(--border); }
 .bar { min-height:88px; justify-content:space-between; position:relative; }
 .brand { gap:12px; font-size:22px; font-weight:700; letter-spacing:-.055em; }
 .brand svg,h1 span { color:var(--accent); }
-.bar nav { position:absolute; left:50%; transform:translateX(-50%); gap:28px; }
+.bar nav { position:relative; gap:28px; }
 button,[cmdk-item] { cursor:pointer; }
 .button,.themes button { border-radius:var(--sm); justify-content:center; min-height:40px; font-weight:500; font-size:15px; gap:10px; transition:transform 160ms var(--ease); }
 .button:active,.themes button:active { transform:scale(.98); }
-nav .button:hover,footer a:hover,.menu:hover,.close:hover { color:var(--accent); }
+nav .button:hover:not([aria-current]) { background:var(--surface); }
+footer a:hover,.menu:hover,.close:hover { color:var(--accent); }
 .tools { gap:16px; }
 .search { color:var(--muted); min-width:32px; }
 .search:hover { color:var(--text); }
@@ -102,6 +103,7 @@ footer a { gap:8px; }
 [cmdk-item][data-selected=true] { color:var(--on-accent); background:var(--accent); }
 @media (max-width:900px) {
   kbd { display:none; }
+  .brand { font-size:17px; gap:6px; }
   .bar nav { gap:16px; }
 }
 @media (max-width:760px) {
@@ -118,8 +120,17 @@ footer a { gap:8px; }
   .actions { margin-top:24px; }
   .actions .button { min-height:48px; padding-inline:16px; gap:10px; }
 }
+@media(max-width:540px) {
+  .brand { font-size:15px; line-height:1.04; max-width:125px; letter-spacing:-.04em; }
+  .brand svg { display:none; }
+  .tools { gap:3px; }
+  .themes button { width:30px; }
+}
+@media(max-width:359px) {
+  .brand > span { display:none; }
+  .brand svg { display:block; }
+}
 @media (max-width:380px) {
-  .brand { font-size:0; }
   .actions .button { padding-inline:12px; }
 }
 @media (prefers-reduced-motion:reduce) {

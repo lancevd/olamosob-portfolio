@@ -6,10 +6,10 @@ import { catalog } from "@/lib/projects/catalog";
 
 
 async function WorkGrid() {
-  return <Projects projects={await catalog()} filter />;
+  return <Projects projects={await catalog()} listing />;
 }
 
-export const metadata = pageMeta("/work", "Work", "Explore my software projects, from academic websites and assessments to commerce and entertainment.");
+export const metadata = pageMeta("/work", "Work", "Explore my software projects, from healthcare staffing and education to commerce and entertainment.");
 
 export default function Work() {
   return <main id="main" tabIndex={-1} className="wrap inner">

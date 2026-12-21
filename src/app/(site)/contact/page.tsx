@@ -10,8 +10,9 @@ export default function Contact() {
   return <main id="main" tabIndex={-1} className="wrap inner contact">
     <section>
       <p className="availability">{site.availability.label}</p>
+      <p className="eyebrow mt-4">{site.location} · WAT (UTC+1)</p>
       <h1>Let’s talk<span>.</span></h1>
-      <p className="intro">I’m interested in full-time software engineering roles with a focus on product and user experience.</p>
+      <p className="intro">I’m interested in full-time software engineering roles. For a private code walkthrough, tell me which project you’d like to explore.</p>
       <div className="meta">
         {site.email && <a className="inline-link" href={"mailto:" + site.email}>{site.email}</a>}
         {site.socials.github && <External href={site.socials.github}>GitHub</External>}

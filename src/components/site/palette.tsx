@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext, useState } from "react";
-import { Command } from "cmdk";
+import { Command, defaultFilter } from "cmdk";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, ArrowRight, Check, Copy, Download, FileText, FolderOpen,
@@ -41,7 +41,13 @@ export function Palette({ projects, close, preferences }: { preferences?: () => 
       setNotice("Copy this address manually — " + email);
     }
   }
-  return <Command label="Commands" loop>
+  return <Command label="Commands" loop filter={(value, query, keywords) => {
+    const term = query.trim().normalize("NFD").replace(/\p{Mark}/gu, "").toLowerCase();
+    if (available && ["cv", "resume", "download resume"].includes(term)) {
+      return value === "Download résumé" ? 1 : 0;
+    }
+    return defaultFilter(value, query, keywords);
+  }}>
     <div className="command-search">
       <Search size={19} aria-hidden />
       <Command.Input autoFocus placeholder="Search projects and commands…" onValueChange={() => setNotice("")} />

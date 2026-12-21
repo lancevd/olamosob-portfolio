@@ -5,9 +5,9 @@
 - Status: blocked
 - Last approved phase: phase_9
 - Next action: confirm production origin, hosting and launch inputs, then verify authorized deployment
-- Last updated: 2026-12-17
+- Last updated: 2026-12-21
 - Remaining phases: phase_10 through phase_11
-- Open blockers: production origin, Vercel target and authorization, remote CI, R2 production delivery and CORS, GA choice, owner resume and live verification.
+- Open blockers: production origin, Vercel target and authorization, remote CI verification, R2 production delivery and CORS, GA choice and live verification.
 
 ## Phase history
 
@@ -378,3 +378,28 @@ Phase 9 recorded as d487ce4. Clean master after commit. No Git remote configured
 - Relevant files include .env.example, docs/decisions.md, src/lib/seo.ts, src/lib/env, src/instrumentation.ts, next.config.ts, vercel.json, src/app public routes, styles, robots and sitemap, src/components/site, public/share.png, package files, scripts/check-*.mjs, scripts/share-card.mjs, tests/launch.test.ts, playwright.config.ts and e2e. No lint or Prettier per owner.
 - Local review server running. Restart with pnpm.cmd dev --hostname localhost --port 3000 if needed. /work returned 200 with TenurePage and /dashboard/resume redirected to login as expected. Check http://localhost:3000/work and Ctrl+K then Cookie preferences. Development should load no Google analytics. Sign in at http://localhost:3000/dashboard/resume, upload the genuine unencrypted PDF up to 3 MiB and check /resume.pdf and the four download links. No real resume uploaded during checks.
 - Production pending. Follow docs/decisions.md for launch environment and R2. Confirm the actual domain, optional measurement ID, Vercel project, approved deployment and protected main CI. Verify deployed region, live contact with a genuine message, upload permissions, robots.txt, sitemap.xml, canonical and social previews and repeat the audits. No portfolio writes, Phase 10 commit, push, deployment or Phase 11 work.
+
+### Phase 10 review revisions
+
+- Reconciled master at 0b3276e with the existing Phase 10 work. The owner requested case study rewrites and the wider portfolio review. No new phase started. The attachment covers TenurePage, Eval Hive and Nimmart. The owner confirmed replacing Clerk with custom authentication and the effect of the Nimmart login issue on Eval Hive. Original project notes support Docker. Omitted editorial prompts and unconfirmed motivations. No inferred usage counts.
+- Compared the three published Atlas records against the original briefs before writing. Validated the updated projects with publishSchema, preserved a local ignored snapshot, applied only sections, metrics, tagline and stack in one revision-guarded transaction, and verified every field on readback. Revisions now Nimmart 1, Eval Hive 2 and TenurePage 2. KingDrumz copy untouched. Updated scripts/briefs.ts and scripts/owner-projects.ts to match. No project resets or test writes.
+- Updated public project presentation, headline, About, shell, theme styles, keyboard hint, gallery and architecture walkthroughs. Captured real project homepages at 1440 by 900 for comparison. Initial pnpm.cmd typecheck and pnpm.cmd test --maxWorkers=2 passed all 53 tests.
+
+### Phase 10 owner-approved content and assets
+
+- The owner confirmed remote and hybrid availability in WAT, private repositories and walkthroughs. No portrait or new KingDrumz engineering notes were supplied. Updated About, Contact, navigation, hero and project actions. Resolved the skip link and thumbnail issues and removed the public technology dropdown. Four featured items remain on Home.
+- Uploaded four approved full-frame homepage captures to new R2 keys after validating their public bytes. Updated the four original covers in a guarded transaction, leaving old objects intact. Published the supplied three-page resume with the managed R2 storage function, without overwriting any existing record. Read-back matched all 141691 bytes.
+- The owner approved Healthforce24 separately after identifying the additional brief. Automatic review rejected an initial write containing a publication timestamp. Omitted the date fields and saved a fifth published project at order 4 with a verified R2 screenshot. No usage metrics supplied. Nimmart received a verified 1440 by 246 screenshot of only the account summary, excluding account holder names and order references. Both records passed schema validation and readback. Original source files moved intact from public/Files to ignored .owner-source to avoid serving raw documents or personal details. No deployment, push or commit.
+- pnpm.cmd test --maxWorkers=2 passed all 53 tests with the five-project seed. Review the real portfolio at /work, /work/healthforce24, /work/nimmart, /work/tenurepage, /work/eval-hive and /work/kingdrumz-empire. Check the gallery captions, private walkthrough CTA, section anchors and résumé management at /dashboard/resume.
+
+### Phase 10 follow-up — 2026-12-21
+
+- The owner subsequently supplied the KingDrumz engineering log. Moved it intact into .owner-source alongside the other private originals. Used its event model, ticket rules, redirect tests, cache strategy, build issue and measured k6 results. A separate revision-guarded transaction updated only its four copy fields and audit metadata. KingDrumz readback verified at revision 3. No visitor counts inferred. No portrait found.
+- Verified the three-page PDF from R2 byte-for-byte through the download links on Home, About and the footer. Fixed a fuzzy match for resume in Ctrl/Cmd+K and verified that pressing Enter downloads identical bytes. Header widths checked at 320–1440px. An upstream gallery timeout prompted a direct original-image fallback. All nine gallery images decoded at 1120px on desktop. The walkthrough CTA reached Contact. Production preview on port 3167 avoids a previous server on 3120.
+- 54/54 tests including the new keyboard search regression passed. A first mobile Lighthouse simulation while other checks were running returned 89 performance, 100 accessibility, LCP 0.99s and CLS 0. Repeat without other browser work before reporting. No physical phone or field data.
+
+### Final local checks for the review
+
+- pnpm.cmd build passed with 34 outputs, including all five database-backed case studies. $env:PORTFOLIO_TEST_PORT="3167" followed by pnpm.cmd exec playwright test --workers=1 --reporter=list --timeout=150000 passed 11/11. Additional Chrome checks on all nine public routes at 390 and 1440 confirmed no horizontal overflow, visible covers, correct navigation states and the Mac shortcut. git diff --check passed. No lint or Prettier.
+- Two independent Lighthouse 13.9 mobile Home runs on the local production server scored 99 and 88 performance, 100 accessibility, 916ms and 1005ms LCP, CLS 0. The >=95 performance goal is inconsistent. With 4x CPU throttling at 390px, six figure changes took 169, 186, 83, 93, 76 and 86ms from programmatic click to the second animation frame. This measures local response only, not physical-device INP. No changes deployed to a host.
+- Review http://127.0.0.1:3167/work while this production server is running. To restart after stopping, run pnpm.cmd start --hostname 127.0.0.1 --port 3167. Use http://localhost:3000/dashboard/resume for normal dashboard changes. A real portrait is still needed for About. Keep the existing production launch blockers open.
