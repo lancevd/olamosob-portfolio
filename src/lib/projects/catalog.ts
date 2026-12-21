@@ -3,6 +3,7 @@ import { listPublishedProjects, getPublishedProject } from "./public";
 
 // Keep failures distinct from a successful empty query and out of the page payload.
 export async function catalog(featured = false) {
+  if (!process.env.MONGODB_URI) return null;
   try {
     return await listPublishedProjects(featured);
   } catch {
@@ -11,6 +12,7 @@ export async function catalog(featured = false) {
 }
 
 export async function caseStudy(slug: string) {
+  if (!process.env.MONGODB_URI) return undefined;
   try {
     return await getPublishedProject(slug);
   } catch {

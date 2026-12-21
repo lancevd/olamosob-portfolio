@@ -408,3 +408,8 @@ Phase 9 recorded as d487ce4. Clean master after commit. No Git remote configured
 
 - Production now accepts Vercel's stable project domain over HTTPS when NEXT_PUBLIC_SITE_URL is empty. An explicit site setting takes priority. SEO and dashboard requests use the same resolved origin. No fallback to the generated deployment address or a request header. Other production checks remain enabled.
 - Updated src/lib/env/public.ts, src/lib/env/launch.ts, src/lib/auth/guard.ts, tests/launch.test.ts, tests/auth.test.ts, .env.example and docs/decisions.md. pnpm.cmd typecheck passed. pnpm.cmd test --maxWorkers=2 passed all 56 tests. Simulated Vercel production pnpm.cmd build passed and the generated Home, Work, sitemap and robots files included the expected origin. Normal local rebuild also passed. No hosted configuration changes, push or deployment. Verify the next authorized Vercel build.
+
+### Phase 10 — Production feature flags
+
+- Made full preflight opt-in with VERIFY_LAUNCH=true. Enabled integrations still require credentials. Documented production settings in decisions.md.
+- All 57 tests passed. Simulated Vercel production without integration settings passed with four sitemap entries and the unavailable catalog message. The configured local production build passed with 34 outputs including five case studies. Vercel deployment remains unverified.

@@ -15,7 +15,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Olamide Winner Mosobalaje | Full-stack Developer",
-  description: "Software engineering projects in education, commerce and entertainment.",
+  description: "Software Engineer | Full-stack Developer | React.js | Next.js | Node.js | TypeScript | Tailwind CSS | MongoDB | PostgreSQL",
+  icons: {
+    icon: "/favicon.ico",
+  }, 
+  
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
