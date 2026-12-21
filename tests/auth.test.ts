@@ -60,3 +60,16 @@ test("direct handler and mutation checks reject missing and stale sessions", asy
   vi.stubEnv("ENABLE_AUTH", "false");
   expect((await GET()).status).toBe(401);
 });
+
+test("production accepts only the resolved Vercel project origin for dashboard writes", async () => {
+  vi.stubEnv("ADMIN_ORIGIN", "");
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+  vi.stubEnv("VERCEL_ENV", "production");
+  vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "portfolio.vercel.app");
+  auth.mockResolvedValue({ user: { email } });
+  const request = (origin: string) => new Request("https://portfolio.vercel.app/api/admin/projects", {
+    method: "POST", headers: { origin, "content-type": "application/json" },
+  });
+  expect(await guardMutation(request("https://portfolio.vercel.app"))).toBeNull();
+  expect((await guardMutation(request("https://other.vercel.app")))?.status).toBe(403);
+});

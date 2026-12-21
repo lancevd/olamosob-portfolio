@@ -1,5 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { readPublicEnv } from "@/lib/env/public";
 import { auth } from "@/auth";
 import { denied, isAdmin } from "./access";
 
@@ -14,7 +15,7 @@ export async function requireAdmin() {
 export async function guardMutation(request: Request) {
   if (!await hasSession()) return denied();
   const origin = request.headers.get("origin");
-  const site = process.env.ADMIN_ORIGIN || process.env.NEXT_PUBLIC_SITE_URL;
+  const site = process.env.ADMIN_ORIGIN || readPublicEnv().NEXT_PUBLIC_SITE_URL;
   const trusted = site ? new URL(site).origin : process.env.NODE_ENV === "development"
     ? "http://localhost:3000" : undefined;
   if (!trusted || origin !== trusted) return denied(403);
