@@ -1,12 +1,13 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, FileText, FolderOpen, Inbox, LayoutDashboard, Menu, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, FileText, FolderOpen, Inbox, LayoutDashboard, Menu, X } from "lucide-react";
 import { Logout } from "./controls";
 
 const links = [
   ["Overview", "/dashboard", LayoutDashboard],
   ["Projects", "/dashboard/projects", FolderOpen],
+  ["Experience", "/dashboard/experience", BriefcaseBusiness],
   ["Messages", "/dashboard/messages", Inbox],
   ["Résumé", "/dashboard/resume", FileText],
 ] as const;

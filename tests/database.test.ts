@@ -110,3 +110,14 @@ test("concurrent login attempts share five slots and reset after 15 minutes", as
   await RateLimitModel.updateOne({ key }, { expiresAt: new Date(0) });
   expect(await takeAttempt(key, 900000)).toBe(0);
 });
+
+test("experience updates reject stale versions and allow clearing the section", async () => {
+  const { readExperience, saveExperience } = await import("@/lib/experience");
+  const first = await readExperience();
+  const entries = [{organization:"Linguistics Island",role:"Software Engineer",start:"2025-05",end:null}];
+  expect(await saveExperience({...first,entries})).toBe(true);
+  expect(await saveExperience(first)).toBe(false);
+  expect(await readExperience()).toEqual({version:1,entries});
+  expect(await saveExperience({version:1,entries:[]})).toBe(true);
+  expect(await readExperience()).toEqual({version:2,entries:[]});
+});

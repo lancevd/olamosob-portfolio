@@ -35,6 +35,14 @@ h2 span,.inline-link,.project-link:hover h3,.closing:hover h2 { color:var(--acce
 .bio,.study-body,.contact { display:grid; grid-template-columns:4fr 7fr; gap:6%; }
 .bio p { font-size:clamp(19px,2vw,26px); letter-spacing:-.03em; line-height:1.5; margin-bottom:20px; }
 .bio .tags { margin:0; }
+.career { scroll-margin-top:88px; }
+.career ol { list-style:none; padding:0; margin:0; min-width:0; }
+.career li { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:10px 20px; line-height:1.5; overflow-wrap:anywhere; }
+.career li + li { margin-top:24px; border-top:1px solid var(--border); padding-top:24px; }
+.career h3 { font-size:clamp(20px,1.8vw,26px); letter-spacing:-.035em; font-weight:600; margin-bottom:4px; }
+.career h3 + div,.career small { color:var(--muted); }
+.career small { font:13px/1.5 var(--font-geist-mono),monospace; }
+.career strong { color:var(--accent); font-weight:500; }
 .bio .tags li { font-size:16px; padding:8px 16px; }
 .closing h2 svg { width:1em; height:1em; }
 .inner .closing { margin-top:72px; padding-bottom:0; }

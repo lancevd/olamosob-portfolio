@@ -34,7 +34,7 @@ export default async function Home() {
       <p className="stack-line">{site.stackLine.slice(0, 7).join("  /  ")}</p>
       <section className="bio">
         <h2>About me<span>.</span></h2>
-        <div><p>{site.aboutShort}</p><Link className="inline-link" href="/about">More about me <ArrowRight size={18}/></Link></div>
+        <div><p>{site.aboutShort}</p><Link className="inline-link" href="/about">My approach and experience <ArrowRight size={18}/></Link></div>
       </section>
       {site.testimonials.map((item) => <blockquote key={item.quote}>{item.quote}
         <cite>{item.name}, {item.role} at {item.company}</cite></blockquote>)}
